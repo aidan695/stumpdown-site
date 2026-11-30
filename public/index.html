@@ -164,7 +164,7 @@ legend{font:30px/1 "Bebas Neue";color:var(--forest2);margin-bottom:6px;padding:0
 .checks{padding-left:1.1em;margin:0}.checks li{margin:0 0 10px}
 .cta-band{background:var(--forest);color:#fff}.cta-band h2{color:#fff}.cta-band p{color:#d6e6da}
 .btn.ghost-dark{border:2px solid currentColor;background:transparent}
-.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start;margin:8px 0 22px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;margin:8px 0 16px;padding:14px 16px !important;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 @media(max-width:820px){.pl{grid-template-columns:minmax(0,1fr)}}
 [data-page][hidden]{display:none!important}
 #model .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start}
@@ -305,7 +305,8 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .wkdlg-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted)}
 
 .wk-cats{margin:0 0 10px;gap:6px}.wk-cats .chip{min-height:36px}.wk-cats .n{opacity:.65;font-weight:500;margin-left:2px}
-.wk-cats .chip[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.wk-cats .chip[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--forest2)}.wk-cats .chip[data-cats][aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.wk-cats .chip[aria-pressed=false]{opacity:.5;text-decoration:line-through;background:transparent}
 .wk-cats .chip[data-cats][aria-pressed=false]{text-decoration:none}
 
 /* compact calendar controls */
@@ -1403,7 +1404,7 @@ fetch("data/playlist.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(
  if(!lists.today)document.querySelector('#plseg [data-pl="today"]').remove();
  let cur=lists.today&&new Date().getHours()>=10?"today":"week";
  const show=k=>{cur=k;document.querySelectorAll("#plseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pl===k));
-  $("plembed").innerHTML=`<iframe title="${k==="today"?"Today":"This week"} in Portland playlist on Spotify" src="https://open.spotify.com/embed/playlist/${lists[k]}?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:12px"></iframe>`;
+  $("plembed").innerHTML=`<iframe title="${k==="today"?"Today":"This week"} in Portland playlist on Spotify" src="https://open.spotify.com/embed/playlist/${lists[k]}?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:12px"></iframe>`;
   $("plnote").innerHTML=`${k==="today"?"Today's artists":"Updated weekly"} · <a href="https://open.spotify.com/playlist/${lists[k]}" target="_blank" rel="noopener">Follow on Spotify</a>`};
  $("playlist").hidden=false;show(cur);
  $("plseg").addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b)show(b.dataset.pl)})}).catch(()=>{});
