@@ -477,8 +477,6 @@ function onbView(){const s=st.onb;const dots=`<div class="steps">${[0,1,2,3,4].m
     ${list}
     <p class="tiny">${OB.path?"Pathway: "+esc(PATHS.find(p=>p.k===OB.path).n):"No pathway yet"}${nf?` · following ${nf}`:""}</p>
     <button class="btn next" data-odone="1" ${OB.path||nf?"":"disabled"}>Start the weekend →</button></div>`}
-    ${PATHS.map(p=>`<button class="opt" data-path="${p.k}" aria-pressed="${OB.path===p.k}"><span class="ic">🌲</span><span><b>${p.n}</b><span>${p.d}</span></span><span class="pr">${pathStops(p.k).length}</span></button>`).join("")}
-    <button class="btn next" data-odone="1" ${OB.path?"":"disabled"}>Start the weekend →</button></div>`}
   return ""}
 function questsView(){const stops=pathStops(OB.path);const P=PATHS.find(p=>p.k===OB.path);
   const camps=[...new Set(E.filter(e=>e[6]!=="Music").map(e=>e[6]))];
