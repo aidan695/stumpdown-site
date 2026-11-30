@@ -373,7 +373,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <p class="count" id="wkcount" style="margin:0 0 12px"></p>
     <div class="wk-list" id="wklist"></div>
     <div class="pl" id="playlist" hidden>
-      <div><h3 style="margin:0 0 6px">This week's playlist</h3><p style="margin:0 0 10px">Two songs from each artist we could find on Spotify among this week's shows, refreshed every morning. Like what you hear? Go see them.</p><p class="note" id="plnote" style="margin:0"></p></div>
+      <div><h3 style="margin:0 0 6px">This week's playlist</h3><p style="margin:0 0 10px">Songs from artists playing Portland rooms this week. Like what you hear? Go see them.</p><p class="note" id="plnote" style="margin:0"></p></div>
       <div id="plembed"></div>
     </div>
     <p class="note" id="wknote" style="margin-top:14px">Listings come from each venue's public calendar and update daily; check the venue's site before you go. Venue missing or wrong? <a href="#survey">Tell us</a>. Not every venue publishes a calendar we can read yet; the <a href="#radar">full venue list</a> links to all of them.</p>
@@ -817,7 +817,7 @@ document.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",e=
 fetch("data/playlist.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(p=>{if(!p||!/^[A-Za-z0-9]{10,}$/.test(p.playlist||""))return;
  $("playlist").hidden=false;
  $("plembed").innerHTML=`<iframe title="This week in Portland playlist on Spotify" src="https://open.spotify.com/embed/playlist/${p.playlist}?utm_source=generator" width="100%" height="380" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:12px"></iframe>`;
- const n=(p.artists||[]).length;$("plnote").innerHTML=`${n} artists this week · <a href="https://open.spotify.com/playlist/${p.playlist}" target="_blank" rel="noopener">Follow on Spotify</a>`}).catch(()=>{});
+ const n=(p.artists||[]).length;$("plnote").innerHTML=`${p.mode==="manual"?"Updated weekly":n+" artists this week, refreshed daily"} · <a href="https://open.spotify.com/playlist/${p.playlist}" target="_blank" rel="noopener">Follow on Spotify</a>`}).catch(()=>{});
 const PAGE_ALIAS={survey:"involved",gform:"involved"};
 function pageOf(h){if(!h)return"home";if(h==="radar")return"radar";const el=document.getElementById(h);const p=el&&el.closest("[data-page]");return p?p.dataset.page:(PAGE_ALIAS[h]||"home")}
 let curPage=null;

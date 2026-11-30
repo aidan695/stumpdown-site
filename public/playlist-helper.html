@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Playlist helper · Stumpdown</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#1b2a22;background:#f7f5ef}
+h1{font-size:26px;margin:0 0 4px}p{margin:6px 0}
+ol{padding-left:1.4em}li{padding:8px 0;border-bottom:1px solid #dfe3dc}
+.w{color:#5d6b63;font-size:14px}a{color:#c2410c}.s{font-weight:600;margin-right:10px}
+.box{background:#fff;border:1px solid #dfe3dc;border-radius:12px;padding:14px;margin:14px 0}
+code{background:#eef3e8;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<h1>This week's playlist: artist list</h1>
+<p class="w" id="meta">Loading…</p>
+<div class="box">
+<p><b>Weekly routine (about 10 minutes):</b> sign in to Spotify as hello@stumpdown.org, open the Stumpdown playlist, remove last week's songs, then for each artist below click <b>Find on Spotify</b> and add one or two songs. Skip any result that isn't clearly the same act.</p>
+<p>The list refreshes every morning from the venue calendar. The site shows the playlist automatically once its ID is saved in <code>data/spotify.json</code> in the site repo.</p>
+</div>
+<ol id="list"></ol>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("data/playlist.json",{cache:"no-cache"}).then(r=>r.json()).then(p=>{
+ const w=p.week||[];
+ document.getElementById("meta").textContent=`${w.length} artists from music venues over the next 7 days · list updated ${new Date(p.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`+(p.playlist?" · playlist connected":" · playlist not connected yet");
+ document.getElementById("list").innerHTML=w.map(a=>{const d=new Date(a.when);return `<li><span class="s">${esc(a.name)}</span><a href="https://open.spotify.com/search/${encodeURIComponent(a.name)}/artists" target="_blank" rel="noopener">Find on Spotify</a><div class="w">${esc(a.venue)} · ${d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}${a.event?` · <a href="${esc(a.event)}" target="_blank" rel="noopener">listing</a>`:""}</div></li>`}).join("")||"<li>No artists found this week.</li>";
+}).catch(()=>{document.getElementById("meta").textContent="Couldn't load the list."});
+</script>
+</body></html>

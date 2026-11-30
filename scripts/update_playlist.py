@@ -108,11 +108,19 @@ def main():
     data = json.loads((ROOT / "public/data/events-live.json").read_text())
     venues = json.loads((ROOT / "data/venues.json").read_text())
     cands = week_artists(data, venues)
-    out = {"updated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "playlist": os.environ.get("SPOTIFY_PLAYLIST_ID", ""),
-           "candidates": len(cands), "artists": []}
+    manual = {}
+    try:
+        manual = json.loads((ROOT / "data/spotify.json").read_text())
+    except (OSError, ValueError):
+        pass
+    out = {"updated": dt.datetime.now(TZ).isoformat(timespec="minutes"),
+           "playlist": os.environ.get("SPOTIFY_PLAYLIST_ID", "") or manual.get("playlist", ""),
+           "mode": "auto", "candidates": len(cands), "artists": [],
+           "week": [{"name": c["name"], "venue": c["venue"], "when": c["when"], "event": c["url"]} for c in cands]}
     tok = token()
     if not tok or not out["playlist"]:
-        print(f"{len(cands)} artist candidates; Spotify not configured, skipping playlist update")
+        out["mode"] = "manual"
+        print(f"{len(cands)} artist candidates; no Spotify API access, wrote list for manual curation")
         (ROOT / "public/data/playlist.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
         return
     uris = []
