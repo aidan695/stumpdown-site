@@ -172,6 +172,16 @@ nav.tabs svg{width:22px;height:22px}
 .qrow.done{background:#eef6ea;border-color:#b9d8b0}.qrow .t{font:600 14px Oswald}.qrow .m{font-size:12.5px;color:var(--mute)}
 .qrow .ck{all:unset;cursor:pointer;font:600 12px Oswald;padding:6px 10px;border-radius:999px;border:1.5px solid var(--forest);color:var(--forest);white-space:nowrap}
 .qrow.done .ck{background:#3f8f4f;border-color:#3f8f4f;color:#fff}
+
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg3 button{all:unset;cursor:pointer;text-align:center;padding:7px 4px;border-radius:9px;font:600 13px Oswald;color:var(--mute)}
+.seg3 button[aria-pressed=true]{background:var(--forest);color:#fff}
+.howto{background:rgba(251,245,230,.07);border:1px solid rgba(251,245,230,.16);border-radius:18px;padding:12px 14px;color:#dfe8de}
+.howto summary{cursor:pointer;font:500 15px Oswald;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::after{content:"+";font-size:20px;color:var(--amber)}.howto[open] summary::after{content:"–"}
+.howto ol{margin:10px 0 2px;padding-left:20px;display:grid;gap:7px;font-size:14px;line-height:1.4}
+.howto b{color:#fff;font-weight:600}
 </style>
 </head>
 <body><a href="/" class="backlink" style="position:fixed;top:10px;left:12px;z-index:50;font:600 14px system-ui,sans-serif;color:#9bc46a;background:rgba(20,40,30,.85);padding:6px 10px;border-radius:999px;text-decoration:none">← stumpdown.org</a>
@@ -180,6 +190,14 @@ nav.tabs svg{width:22px;height:22px}
     <h1>Stumpdown app demo</h1>
     <p class="lede">Walk through the whole festival: get a pass or volunteer, link your wristband, plan your shows, find your friends, pick a pathway, then run the weekend and play the quests.</p>
     <div class="journey" id="journey"></div>
+    <details class="howto" id="howto" open><summary>How to run the weekend</summary><ol>
+      <li><b>Pick a day</b> (Thu to Sun) under Festival day.</li>
+      <li><b>Press ▶ play</b> to run the clock. Change the speed with the button next to it, or <b>drag the slider</b> to jump to any time.</li>
+      <li><b>Use the moments</b> below the clock to jump straight to a busy point, like doors opening or a sold-out room.</li>
+      <li><b>Watch the phone:</b> Now shows what's on and which rooms are filling, Map shows crowds and friends moving, Plan tracks your stars.</li>
+      <li><b>Play the Quests tab:</b> pathway and followed sets tick off as they end, and camp stamps unlock once each camp opens.</li>
+      <li><b>Tap any show</b> in the phone to see details, star it or reroute when a room is full.</li>
+    </ol></details>
     <div class="clock">
       <span class="lab">Festival day</span>
       <div class="days" id="days" role="group" aria-label="Festival day"></div>
@@ -401,7 +419,12 @@ function rcSheet(){const live=st.t>=720&&st.t<750;return `<h4>Daily Camp Roll Ca
   <div class="card"><span class="t">Today's asks</span><span class="m">Volunteers needed at the Kids Camp 1–3pm. Starday Tavern has room tonight. Ride TriMet; parking downtown is full.</span></div>`}
 
 // ---------- guided start: get in, link band, plan, friends, pathway ----------
-const OB=store.get("sd-app-ob",{step:0,pass:"",shifts:[],linked:false,share:{},path:""});
+const OB=store.get("sd-app-ob",{step:0,pass:"",shifts:[],linked:false,share:{},path:"",follow:[]});if(!OB.follow)OB.follow=[];
+const curOf=e=>{const m=/invited curator: ([^(]+?)\s*(\(|$)/.exec(e[9]||"");return m?m[1].trim():null};
+const CURS=[...new Set(E.filter(e=>e[6]==="Music").map(curOf).filter(Boolean))].map(c=>{const ev=E.find(e=>curOf(e)===c);return {k:"c:"+c,n:c,d:(ev[9].split(" · ")[0]),cnt:E.filter(e=>curOf(e)===c).length}}).sort((a,b)=>b.cnt-a.cnt);
+const STAGES=[...new Set(E.filter(e=>e[6]==="Music").map(e=>e[4]))].map(v=>({k:"v:"+v,n:V[v].n,d:V[v].h+" · "+V[v].c.toLocaleString()+" cap",cnt:E.filter(e=>e[4]===v&&e[6]==="Music").length})).sort((a,b)=>b.cnt-a.cnt);
+const followSets=k=>E.filter(e=>e[6]==="Music"&&(k.startsWith("c:")?curOf(e)===k.slice(2):String(e[4])===k.slice(2))).sort((a,b)=>DAYK.indexOf(a[1])-DAYK.indexOf(b[1])||a[2]-b[2]);
+const followName=k=>(k.startsWith("c:")?CURS:STAGES).find(x=>x.k===k)?.n||k;
 st.onb=OB.step>=5?5:OB.step;
 const Q=store.get("sd-app-q",{stamps:{},found:{},tasks:{}});
 const saveOB=()=>{OB.step=st.onb;store.set("sd-app-ob",OB)};const saveQ=()=>store.set("sd-app-q",Q);
@@ -423,7 +446,7 @@ function pathStops(k){const P=PATHS.find(p=>p.k===k);if(!P)return[];
 function journey(){const steps=["Get in: pass or volunteer","Link your wristband","Build your plan","Share with friends","Pick a pathway","Live weekend + quests"];
   const done=st.onb;
   $("journey").innerHTML=`<span class="lab">Your festival, start to finish</span><ol>${steps.map((x,i)=>`<li class="${i<done?"done":""} ${i===Math.min(done,5)?"cur":""}"><button data-jstep="${i}" ${i>done?"disabled":""}>${x}</button></li>`).join("")}</ol>${done<5?'<button class="skip" data-jskip="1">Skip to the weekend →</button>':'<button class="skip" data-jrestart="1">↺ Start the walkthrough again</button>'}`;
-  document.querySelector(".clock").style.display=done<5?"none":"";$("presets").style.display=done<5?"none":""}
+  document.querySelector(".clock").style.display=done<5?"none":"";$("howto").style.display=done<5?"none":"";$("presets").style.display=done<5?"none":""}
 function onbView(){const s=st.onb;const dots=`<div class="steps">${[0,1,2,3,4].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>`;
   if(s===0){const opts=[["4day","🎟","4-day pass","Every room, Thursday to Sunday","$200"],["day","☀","Day pass","Pick your day; price drops as the weekend goes","$75"],["vol","🙌","Volunteer","Work 12 hours and your pass is free; extra hours are paid","Free"]];
     const ok=OB.pass&&(OB.pass!=="vol"||OB.shifts.length);
@@ -445,7 +468,15 @@ function onbView(){const s=st.onb;const dots=`<div class="steps">${[0,1,2,3,4].m
     ${FR.map(f=>`<button class="tog" data-share="${esc(f.n)}" aria-pressed="${!!OB.share[f.n]}"><span style="display:flex;gap:10px;align-items:center"><span class="avatar" style="background:${f.c}">${esc(f.n[0])}</span><b style="font:600 15px Oswald">${esc(f.n)}</b></span><span class="sw"></span></button>`).join("")}
     <div class="card"><span class="t">Sharing ends at 2am</span><span class="m">Location sharing switches off every night automatically. Tag a show to meet there.</span></div>
     <button class="btn next" data-onext="1">Next: pick a pathway →</button></div>`}
-  if(s===4){return `<div class="onb">${dots}<h2>Pick a pathway</h2><p>A route through the weekend, with shows, a camp and quests. You can still go anywhere.</p>
+  if(s===4){const tab=st.ptab||"path";const segs=[["path","Pathways"],["stage","Stages"],["cur","Curators"]];
+    const list=tab==="path"?PATHS.map(p=>`<button class="opt" data-path="${p.k}" aria-pressed="${OB.path===p.k}"><span class="ic">🌲</span><span><b>${p.n}</b><span>${p.d}</span></span><span class="pr">${pathStops(p.k).length}</span></button>`).join("")
+      :(tab==="stage"?STAGES:CURS).map(x=>{const on=OB.follow.includes(x.k);return `<button class="tog" data-follow="${esc(x.k)}" aria-pressed="${on}"><span><b style="font:600 14px Oswald">${esc(x.n)}</b><br><span class="tiny">${esc(x.d)} · ${x.cnt} sets</span></span><span class="sw"></span></button>`}).join("");
+    const nf=OB.follow.length;
+    return `<div class="onb">${dots}<h2>Pick your path</h2><p>Choose a pathway, and follow any stages or curators you trust. Followed sets show up in Quests and you get a nudge before each one.</p>
+    <div class="seg3">${segs.map(([k,l])=>`<button data-ptab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</div>
+    ${list}
+    <p class="tiny">${OB.path?"Pathway: "+esc(PATHS.find(p=>p.k===OB.path).n):"No pathway yet"}${nf?` · following ${nf}`:""}</p>
+    <button class="btn next" data-odone="1" ${OB.path||nf?"":"disabled"}>Start the weekend →</button></div>`}
     ${PATHS.map(p=>`<button class="opt" data-path="${p.k}" aria-pressed="${OB.path===p.k}"><span class="ic">🌲</span><span><b>${p.n}</b><span>${p.d}</span></span><span class="pr">${pathStops(p.k).length}</span></button>`).join("")}
     <button class="btn next" data-odone="1" ${OB.path?"":"disabled"}>Start the weekend →</button></div>`}
   return ""}
@@ -454,11 +485,12 @@ function questsView(){const stops=pathStops(OB.path);const P=PATHS.find(p=>p.k==
   const hoods=new Set(Object.values(plan).flat().map(i=>EV[i]).filter(e=>e&&past(e)).map(e=>V[e[4]].h));
   const HUNT=[["h1","Find the gig-poster press at Art Camp","Pull a print with the festival stump"],["h2","Spot the record-stump at Pioneer Courthouse Square","Snap it for the Roll Call wall"],["h3","Hear a band you'd never heard of","Any local act under 10k followers"],["h4","Tap in across three neighborhoods",`${Math.min(hoods.size,3)} of 3 so far`,hoods.size>=3],["h5","Ride TriMet to a show","Your pass rides free until 3am"],["h6","Find the hidden open-mic stage","Hint: The Off Beat, North Portland"]];
   const TASKS=[["t1","Volunteer a 2-hour shift",20,"Volunteer Camp has open slots"],["t2","Bring a can for the Oregon Food Bank bins",5,"At every park stage"],["t3","Pick up 10 cups after Sunday in the park",10,"Grab a bag at the info tent"],["t4","Help someone find step-free entry",10,"Door staff can show you how"],["t5","Donate a working instrument",25,"Kids Camp instrument library"],["t6","Tell a band what their set meant to you",5,"Merch tables, after the show"]];
-  const pts=Object.keys(Q.tasks).reduce((s,k)=>s+((TASKS.find(t=>t[0]===k)||[0,0,0])[2]),0)+Object.keys(Q.stamps).length*5+HUNT.filter(h=>Q.found[h[0]]||h[3]).length*5+stops.filter(past).length*5;
+  const pts=Object.keys(Q.tasks).reduce((s,k)=>s+((TASKS.find(t=>t[0]===k)||[0,0,0])[2]),0)+Object.keys(Q.stamps).length*5+HUNT.filter(h=>Q.found[h[0]]||h[3]).length*5+stops.filter(past).length*5+[...new Set(OB.follow.flatMap(k=>followSets(k).filter(past).map(e=>e[0])))].filter(i=>(plan[EV[i][1]]||[]).includes(i)).length*5;
   const badge=pts>=120?"Stump Legend":pts>=60?"Trailblazer":pts>=20?"Sprout":"Seedling";
   return `<div class="hdr"><h2>Quests</h2><small>${esc(P?P.n:"No pathway yet")}</small></div><div class="sec">
   <div class="qhead"><span>Your rank<br><b>${badge}</b></span><span style="text-align:right">Points<br><b>${pts}</b></span></div></div>
   <div class="sec"><h3>Your pathway${P?": "+esc(P.n):""}</h3>${P?stops.map(e=>`<div class="qrow ${past(e)?"done":""}"><span><span class="t">${esc(e[5])}</span><br><span class="m">${DAYS.find(d=>d[0]===e[1])[1]} ${fmtShort(e[2])} · ${esc(V[e[4]].n)}</span></span><span class="ck">${past(e)?"Tapped in":started(e)?"On now":"Upcoming"}</span></div>`).join(""):'<div class="card"><span class="m">Pick a pathway in the walkthrough.</span></div>'}</div>
+  ${OB.follow.length?`<div class="sec"><h3>Following</h3>${OB.follow.map(k=>{const L=followSets(k);const nx=L.find(e=>!past(e));const done=L.filter(past).length;return `<div class="qrow ${!nx?"done":""}"><span><span class="t">${esc(followName(k))}</span><br><span class="m">${nx?`${started(nx)?"On now":"Next"}: ${esc(nx[5])} · ${DAYS.find(d=>d[0]===nx[1])[1]} ${fmtShort(nx[2])} · ${esc(V[nx[4]].n)}`:"All sets done"}</span></span><span class="ck">${done}/${L.length}</span></div>`}).join("")}</div>`:""}
   <div class="sec"><h3>Camp passport · ${Object.keys(Q.stamps).length} of ${camps.length}</h3><p class="tiny" style="margin:0 0 8px">Tap in at each camp to collect its stamp. Collect them all for a limited-run patch.</p><div class="stamps">${camps.map(c=>{const ev=E.find(e=>e[6]===c);const can=ev&&started(ev);const on=!!Q.stamps[c];return `<button class="stamp ${on?"on":""}" data-stamp="${esc(c)}" ${!on&&!can?"disabled":""} title="${can||on?"":"Opens "+(ev?DAYS.find(d=>d[0]===ev[1])[1]+" "+fmtShort(ev[2]):"")}">${esc(c.replace(" Camp","").replace("Daily ",""))}${on?"<br>✓":""}</button>`}).join("")}</div></div>
   <div class="sec"><h3>Scavenger hunt</h3>${HUNT.map(([k,t,m,auto])=>{const d=auto||Q.found[k];return `<div class="qrow ${d?"done":""}"><span><span class="t">${t}</span><br><span class="m">${m}</span></span>${auto!==undefined&&k==="h4"?`<span class="ck">${d?"Done":"Auto"}</span>`:`<button class="ck" data-found="${k}">${d?"Found ✓":"Found it"}</button>`}</div>`}).join("")}</div>
   <div class="sec"><h3>Community quests</h3>${TASKS.map(([k,t,p,m])=>`<div class="qrow ${Q.tasks[k]?"done":""}"><span><span class="t">${t}</span><br><span class="m">${m} · ${p} pts</span></span><button class="ck" data-task="${k}">${Q.tasks[k]?"Done ✓":"Accept"}</button></div>`).join("")}</div>`}
@@ -471,7 +503,10 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-onext]")){st.onb=Math.min(4,st.onb+1);saveOB();render(false);return}
   if(e.target.closest("[data-olink]")){st.linking=true;render(true);setTimeout(()=>{st.linking=false;OB.linked=true;saveOB();render(true)},1300);return}
   const sr=e.target.closest("[data-share]");if(sr){const k=sr.dataset.share;OB.share[k]=!OB.share[k];saveOB();render(true);return}
-  const pp=e.target.closest("[data-path]");if(pp){OB.path=pp.dataset.path;saveOB();render(true);return}
+  const pp=e.target.closest("[data-path]");if(pp){OB.path=OB.path===pp.dataset.path?"":pp.dataset.path;saveOB();render(true);return}
+  const pt=e.target.closest("[data-ptab]");if(pt){st.ptab=pt.dataset.ptab;render(true);return}
+  const fo=e.target.closest("[data-follow]");if(fo){const k=fo.dataset.follow;OB.follow=OB.follow.includes(k)?OB.follow.filter(x=>x!==k):[...OB.follow,k];saveOB();render(true);return}
+  if(e.target.closest("[data-howto]")){const h=$("howto");if(h)h.open=!h.open;return}
   if(e.target.closest("[data-odone]")){st.onb=5;saveOB();st.tab="now";if(st.t<1080)st.t=1125,st.day="fri";render(false);return}
   const stp=e.target.closest("[data-stamp]");if(stp&&!stp.disabled){Q.stamps[stp.dataset.stamp]=true;saveQ();render(true);return}
   const fd=e.target.closest("[data-found]");if(fd){const k=fd.dataset.found;Q.found[k]?delete Q.found[k]:Q.found[k]=true;saveQ();render(true);return}
