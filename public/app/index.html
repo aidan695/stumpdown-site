@@ -188,16 +188,8 @@ nav.tabs svg{width:22px;height:22px}
 <div class="stage">
   <section class="ctl" aria-label="Demo controls">
     <h1>Stumpdown app demo</h1>
-    <p class="lede">Walk through the whole festival: get a pass or volunteer, link your wristband, plan your shows, find your friends, pick a pathway, then run the weekend and play the quests.</p>
+    <p class="lede">Walk through the whole festival: get a pass or volunteer, link your wristband, plan your shows, find your friends, pick a pathway or follow stages and curators, then press play to run the weekend and play the quests.</p>
     <div class="journey" id="journey"></div>
-    <details class="howto" id="howto" open><summary>How to run the weekend</summary><ol>
-      <li><b>Pick a day</b> (Thu to Sun) under Festival day.</li>
-      <li><b>Press ▶ play</b> to run the clock. Change the speed with the button next to it, or <b>drag the slider</b> to jump to any time.</li>
-      <li><b>Use the moments</b> below the clock to jump straight to a busy point, like doors opening or a sold-out room.</li>
-      <li><b>Watch the phone:</b> Now shows what's on and which rooms are filling, Map shows crowds and friends moving, Plan tracks your stars.</li>
-      <li><b>Play the Quests tab:</b> pathway and followed sets tick off as they end, and camp stamps unlock once each camp opens.</li>
-      <li><b>Tap any show</b> in the phone to see details, star it or reroute when a room is full.</li>
-    </ol></details>
     <div class="clock">
       <span class="lab">Festival day</span>
       <div class="days" id="days" role="group" aria-label="Festival day"></div>
@@ -207,6 +199,14 @@ nav.tabs svg{width:22px;height:22px}
       <div class="ticks"><span>9am</span><span>noon</span><span>3pm</span><span>6pm</span><span>9pm</span><span>mid</span></div>
     </div>
     <div class="presets" id="presets"></div>
+    <details class="howto" id="howto" open><summary>How to run the weekend</summary><ol>
+      <li><b>Pick a day</b> (Thu to Sun) under Festival day.</li>
+      <li><b>Press ▶ play</b> to run the clock. Change the speed with the button next to it, or <b>drag the slider</b> to jump to any time.</li>
+      <li><b>Use the moments</b> below the clock to jump straight to a busy point, like doors opening or a sold-out room.</li>
+      <li><b>Watch the phone:</b> Now shows what's on and which rooms are filling, Map shows crowds and friends moving, Plan tracks your stars.</li>
+      <li><b>Play the Quests tab:</b> pathway and followed sets tick off as they end, and camp stamps unlock once each camp opens.</li>
+      <li><b>Tap any show</b> in the phone to see details, star it or reroute when a room is full.</li>
+    </ol></details>
     <p class="fine hide-s">Illustrative: the lineup is the sample poster (nobody is booked); set times, friends and door counts are simulated. Venue locations and capacities come from the Stumpdown venue index.</p>
   </section>
 
@@ -443,7 +443,7 @@ function pathStops(k){const P=PATHS.find(p=>p.k===k);if(!P)return[];
   const pick=[];const seenDay={};for(const e of music){if((seenDay[e[1]]||0)<2&&!pick.some(x=>x[5]===e[5])){pick.push(e);seenDay[e[1]]=(seenDay[e[1]]||0)+1}if(pick.length>=6)break}
   const c=E.find(e=>e[6]===P.camp);if(c)pick.push(c);
   return pick.sort((a,b)=>DAYK.indexOf(a[1])-DAYK.indexOf(b[1])||a[2]-b[2])}
-function journey(){const steps=["Get in: pass or volunteer","Link your wristband","Build your plan","Share with friends","Pick a pathway","Live weekend + quests"];
+function journey(){const steps=["Get in: pass or volunteer","Link your wristband","Build your plan","Share with friends","Pick your path: pathway, stages, curators","Live weekend + quests"];
   const done=st.onb;
   $("journey").innerHTML=`<span class="lab">Your festival, start to finish</span><ol>${steps.map((x,i)=>`<li class="${i<done?"done":""} ${i===Math.min(done,5)?"cur":""}"><button data-jstep="${i}" ${i>done?"disabled":""}>${x}</button></li>`).join("")}</ol>${done<5?'<button class="skip" data-jskip="1">Skip to the weekend →</button>':'<button class="skip" data-jrestart="1">↺ Start the walkthrough again</button>'}`;
   document.querySelector(".clock").style.display=done<5?"none":"";$("howto").style.display=done<5?"none":"";$("presets").style.display=done<5?"none":""}
@@ -487,7 +487,7 @@ function questsView(){const stops=pathStops(OB.path);const P=PATHS.find(p=>p.k==
   const badge=pts>=120?"Stump Legend":pts>=60?"Trailblazer":pts>=20?"Sprout":"Seedling";
   return `<div class="hdr"><h2>Quests</h2><small>${esc(P?P.n:"No pathway yet")}</small></div><div class="sec">
   <div class="qhead"><span>Your rank<br><b>${badge}</b></span><span style="text-align:right">Points<br><b>${pts}</b></span></div></div>
-  <div class="sec"><h3>Your pathway${P?": "+esc(P.n):""}</h3>${P?stops.map(e=>`<div class="qrow ${past(e)?"done":""}"><span><span class="t">${esc(e[5])}</span><br><span class="m">${DAYS.find(d=>d[0]===e[1])[1]} ${fmtShort(e[2])} · ${esc(V[e[4]].n)}</span></span><span class="ck">${past(e)?"Tapped in":started(e)?"On now":"Upcoming"}</span></div>`).join(""):'<div class="card"><span class="m">Pick a pathway in the walkthrough.</span></div>'}</div>
+  ${P||!OB.follow.length?`<div class="sec"><h3>Your pathway${P?": "+esc(P.n):""}</h3>`:"<div>"}${P?stops.map(e=>`<div class="qrow ${past(e)?"done":""}"><span><span class="t">${esc(e[5])}</span><br><span class="m">${DAYS.find(d=>d[0]===e[1])[1]} ${fmtShort(e[2])} · ${esc(V[e[4]].n)}</span></span><span class="ck">${past(e)?"Tapped in":started(e)?"On now":"Upcoming"}</span></div>`).join(""):OB.follow.length?"":'<div class="card"><span class="m">Pick a pathway in the walkthrough.</span></div>'}</div>
   ${OB.follow.length?`<div class="sec"><h3>Following</h3>${OB.follow.map(k=>{const L=followSets(k);const nx=L.find(e=>!past(e));const done=L.filter(past).length;return `<div class="qrow ${!nx?"done":""}"><span><span class="t">${esc(followName(k))}</span><br><span class="m">${nx?`${started(nx)?"On now":"Next"}: ${esc(nx[5])} · ${DAYS.find(d=>d[0]===nx[1])[1]} ${fmtShort(nx[2])} · ${esc(V[nx[4]].n)}`:"All sets done"}</span></span><span class="ck">${done}/${L.length}</span></div>`}).join("")}</div>`:""}
   <div class="sec"><h3>Camp passport · ${Object.keys(Q.stamps).length} of ${camps.length}</h3><p class="tiny" style="margin:0 0 8px">Tap in at each camp to collect its stamp. Collect them all for a limited-run patch.</p><div class="stamps">${camps.map(c=>{const ev=E.find(e=>e[6]===c);const can=ev&&started(ev);const on=!!Q.stamps[c];return `<button class="stamp ${on?"on":""}" data-stamp="${esc(c)}" ${!on&&!can?"disabled":""} title="${can||on?"":"Opens "+(ev?DAYS.find(d=>d[0]===ev[1])[1]+" "+fmtShort(ev[2]):"")}">${esc(c.replace(" Camp","").replace("Daily ",""))}${on?"<br>✓":""}</button>`}).join("")}</div></div>
   <div class="sec"><h3>Scavenger hunt</h3>${HUNT.map(([k,t,m,auto])=>{const d=auto||Q.found[k];return `<div class="qrow ${d?"done":""}"><span><span class="t">${t}</span><br><span class="m">${m}</span></span>${auto!==undefined&&k==="h4"?`<span class="ck">${d?"Done":"Auto"}</span>`:`<button class="ck" data-found="${k}">${d?"Found ✓":"Found it"}</button>`}</div>`}).join("")}</div>
