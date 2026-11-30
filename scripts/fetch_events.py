@@ -155,7 +155,7 @@ DATE_RES = [
 TIME_RE = re.compile(r"(?:show(?:time)?|starts?|music)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m", re.I)
 ANY_TIME_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b", re.I)
 EVENT_CLASS = re.compile(r"(^|[\s_-])(event|show|gig|listing|performance|concert)s?([\s_-]|item|card|row|$)", re.I)
-GENERIC = re.compile(r"^(buy )?tickets?|more info|details|rsvp|sold out|learn more|read more|view event|free$", re.I)
+GENERIC = re.compile(r"^((buy |get )?tickets?|more info|details|rsvp|sold out|learn more|read more|view (event|details)|free|events?|tonight|today|upcoming( events| shows)?|calendar|(mon|tues|wednes|thurs|fri|satur|sun)day|(jan|febr)uary|march|april|may|june|july|august|(sept|nov|dec)ember|october)$", re.I)
 MONTH_N = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 
 
@@ -319,7 +319,7 @@ def main():
         evs, method, note = venue_events(v)
         kept = 0
         for e in evs:
-            if start_of_today <= e["start"] < horizon and e["title"]:
+            if start_of_today <= e["start"] < horizon and e["title"] and not GENERIC.search(e["title"].strip()):
                 vid = v["id"]
                 txt = (e.get("_text") or e["title"]).lower()
                 if v["name"].lower() not in txt:
