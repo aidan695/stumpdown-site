@@ -172,7 +172,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const EV={};E.forEach(e=>EV[e[0]]=e);
-(function(){const hs=EV[(DATA.HOT||[])[1]];if(hs)PRESETS[2]=[hs[1],hs[2]+15,fmt(hs[2]+15),"A room sells out",hs[5]+" packs "+V[hs[4]].n+"; the app reroutes you"];
+(function(){const fmt=m=>{let h=Math.floor(m/60)%24,mm=m%60;const ap=h>=12?"pm":"am";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+ap};const hs=EV[(DATA.HOT||[])[1]];if(hs)PRESETS[2]=[hs[1],hs[2]+15,fmt(hs[2]+15),"A room sells out",hs[5]+" packs "+V[hs[4]].n+"; the app reroutes you"];
  const park=E.filter(e=>e[1]==="sun"&&e[6]==="Music"&&/Park/.test(V[e[4]].s)).sort((a,b)=>a[2]-b[2])[0];if(park)PRESETS[4]=["sun",park[2]+30,fmt(park[2]+30),"Sunday in the park",park[5]+" on the "+V[park[4]].n];})();
 // e = [id,day,start,end,venue,title,camp,genre,origin,curator,desc]
 const st={day:"sat",t:1145,tab:"now",sel:null,filter:"all",playing:false,speed:10,sheet:null};
