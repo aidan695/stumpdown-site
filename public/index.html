@@ -288,7 +288,10 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <h2>Where you fit</h2>
     <p style="max-width:46em">Stumpdown would be run by a nonprofit with a board of local stakeholders, which hires a professional producer and approves the budget. These are the roles we're asking partners to consider. Nothing is set yet; your feedback shapes it.</p>
     <div class="roles" id="roles"></div>
-    <div class="deep"><div><h3>Want the deep dive?</h3><p>The full plan covers the research behind every part of this: the venue index, comparable festivals, the staged cost model, city funding, pay, transit and safety, governance, and the questions we most want partners to answer. It's a working draft, so we share it with partners on request and invite comments on any section.</p></div><div class="btns" style="margin-top:0"><a class="btn primary" href="mailto:hello@stumpdown.org?subject=Request%20access%3A%20Stumpdown%20full%20plan&amp;body=Name%3A%0AOrganization%3A%0AWhat%20you%27d%20like%20to%20review%20or%20comment%20on%3A%0A">Request the full plan</a><a class="btn dark" href="/app/">Try the app demo</a></div></div>
+    <div class="deep"><div><h3>Want the deep dive?</h3><p>The full plan covers the research behind every part of this: the venue index, comparable festivals, the staged cost model, city funding, pay, transit and safety, governance, and the questions we most want partners to answer. It's a working draft, so we share it with partners on request and invite comments on any section.</p></div><div class="btns" style="margin-top:0"><button class="btn primary" type="button" data-req>Request the full plan</button><a class="btn dark" href="/app/">Try the app demo</a></div><div id="reqbox" hidden style="margin-top:14px;padding:16px;border-radius:14px;background:#fbf7ec;border:1px solid #d9cfb5;color:#1f2a24;max-width:40em">
+<p style="margin:0 0 8px;color:#1f2a24"><b>Request the full plan.</b> Email <b>hello@stumpdown.org</b> with your name, your organization and what you'd like to review or comment on. We'll share the working draft with you.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" id="reqcopy">Copy email address</button><a class="btn" style="border:2px solid #1f3b2c;color:#1f3b2c;background:transparent" href="mailto:hello@stumpdown.org?subject=Request%20access%3A%20Stumpdown%20full%20plan&amp;body=Name%3A%0AOrganization%3A%0AWhat%20you%27d%20like%20to%20review%20or%20comment%20on%3A%0A">Open in my email app</a></div>
+<p class="note" id="reqmsg" style="margin:8px 0 0;color:#4a5a50"></p></div></div>
   </div>
 </section>
 
@@ -372,7 +375,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><div><b style="font:24px 'Bebas Neue';color:#fff">Stumpdown</b><br>A proposal for a citywide Portland music &amp; culture festival. Draft for partner feedback, November 2026.</div><div>Questions: hello@stumpdown.org<br><a href="mailto:hello@stumpdown.org?subject=Request%20access%3A%20Stumpdown%20full%20plan&amp;body=Name%3A%0AOrganization%3A%0AWhat%20you%27d%20like%20to%20review%20or%20comment%20on%3A%0A" style="color:#9bc46a">Request the full plan</a> · <a href="/app/" style="color:#9bc46a">App demo</a> · <a href="#radar" style="color:#9bc46a">Venues on our radar</a></div></div></footer>
+<footer class="band"><div class="wrap"><div><b style="font:24px 'Bebas Neue';color:#fff">Stumpdown</b><br>A proposal for a citywide Portland music &amp; culture festival. Draft for partner feedback, November 2026.</div><div>Questions: hello@stumpdown.org<br><a href="#involved" data-req style="color:#9bc46a">Request the full plan</a> · <a href="/app/" style="color:#9bc46a">App demo</a> · <a href="#radar" style="color:#9bc46a">Venues on our radar</a></div></div></footer>
 
 <script>
 {
@@ -547,6 +550,9 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
  fetch("data/events-live.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{data=j;render()}).catch(()=>render());
 })();
 
+
+document.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=$("reqbox");box.hidden=false;box.scrollIntoView({block:"center",behavior:"smooth"})}));
+$("reqcopy").addEventListener("click",()=>{const t="hello@stumpdown.org";(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("reqmsg").textContent="Copied hello@stumpdown.org",()=>$("reqmsg").textContent="Address: hello@stumpdown.org")});
 function route(){const r=location.hash==="#radar";const was=$("mainview").hidden;$("radarview").hidden=!r;$("mainview").hidden=r;if(r){window.scrollTo(0,0);radarInit()}else if(was){const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo(0,0)}}
 window.addEventListener("hashchange",route);route();
 
