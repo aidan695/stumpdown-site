@@ -1295,7 +1295,8 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   const cards=vs.map(v=>{const r=RVN[v];let mine=evs.filter(e=>e.v===v);const hid=hideEnded?mine.filter(ended).length:0;if(hideEnded)mine=mine.filter(e=>!ended(e));
    return {v,mine,hid,html:`<div class="wk-v"><h3>${r&&r[6]?`<a href="${esc(r[6])}" target="_blank" rel="noopener">${esc(r[0])}</a>`:esc(r?r[0]:"Venue")}</h3><div class="ar">${esc(r?r[3]:"")}${r&&r[2]?" · "+esc(r[2]):""}</div>${mine.map(evLine).join("")||'<p class="note" style="margin:4px 0">Nothing left tonight.</p>'}${hid?`<p class="note" style="margin:6px 0 0">${hid} earlier ${hid>1?"shows":"show"} ended</p>`:""}</div>`}});
   cards.sort((a,b)=>(a.mine.length?0:1)-(b.mine.length?0:1)||((a.mine[0]||{}).st??-1)-((b.mine[0]||{}).st??-1));
-  $("wklist").innerHTML=`<div class="wk-grid">${cards.map(c=>c.html).join("")}</div>`}
+  const done=hideEnded?cards.filter(c=>!c.mine.length):[];const live=hideEnded?cards.filter(c=>c.mine.length):cards;
+  $("wklist").innerHTML=(live.length?`<div class="wk-grid">${live.map(c=>c.html).join("")}</div>`:`<div class="wk-empty">That's everything for today. Check tomorrow's listings.</div>`)+(done.length?`<p class="note" style="margin-top:12px">Done for today: ${done.map(c=>esc(venueName(c.v))).join(" · ")}. <button class="linkbtn" id="wkshowall">Show their earlier shows</button></p>`:"")}
  function list(){const dl=new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   const shown=hideEnded?evs.filter(e=>!ended(e)):evs;const hid=evs.length-shown.length;
   $("wklist").innerHTML=(hid?`<p class="note" style="margin:0 0 8px">${hid} earlier ${hid>1?"shows have":"show has"} ended. <button class="linkbtn" id="wkshowall">Show them</button></p>`:"")+(shown.length?`<div class="cl">${shown.map(e=>{const v=RVN[e.v]||null;const vn=v?v[0]:"Venue";const ar=v?v[3]:"";
