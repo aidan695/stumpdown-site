@@ -115,8 +115,11 @@ def main():
         pass
     out = {"updated": dt.datetime.now(TZ).isoformat(timespec="minutes"),
            "playlist": os.environ.get("SPOTIFY_PLAYLIST_ID", "") or manual.get("playlist", ""),
+           "today": manual.get("today", ""),
            "mode": "auto", "candidates": len(cands), "artists": [],
-           "week": [{"name": c["name"], "venue": c["venue"], "when": c["when"], "event": c["url"]} for c in cands]}
+           "week": [{"name": c["name"], "venue": c["venue"], "when": c["when"], "event": c["url"]} for c in cands],
+           "todayList": [{"name": c["name"], "venue": c["venue"], "when": c["when"], "event": c["url"]} for c in cands
+                         if c["when"][:10] == dt.datetime.now(TZ).strftime("%Y-%m-%d")]}
     tok = token()
     if not tok or not out["playlist"]:
         out["mode"] = "manual"

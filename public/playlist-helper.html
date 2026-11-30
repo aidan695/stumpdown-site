@@ -13,15 +13,25 @@ code{background:#eef3e8;padding:1px 5px;border-radius:4px}
 <h1>This week's playlist: artist list</h1>
 <p class="w" id="meta">Loading…</p>
 <div class="box">
-<p><b>Weekly routine (about 10 minutes):</b> sign in to Spotify as hello@stumpdown.org, open the Stumpdown playlist, remove last week's songs, then for each artist below click <b>Find on Spotify</b> and add one or two songs. Skip any result that isn't clearly the same act.</p>
+<p><b>Weekly routine (about 10 minutes):</b> sign in to Spotify as hello@stumpdown.org, open the Stumpdown playlist, remove the old songs, rename it with the new date, then for each artist below click <b>Find on Spotify</b> and add one or two songs. Skip any result that isn't clearly the same act.</p>
 <p>The list refreshes every morning from the venue calendar. The site shows the playlist automatically once its ID is saved in <code>data/spotify.json</code> in the site repo.</p>
 </div>
+<h2 style="font-size:20px;margin:18px 0 4px">Today</h2>
+<p class="w" id="tname"></p>
+<ol id="tlist"></ol>
+<h2 style="font-size:20px;margin:18px 0 4px">This week</h2>
+<p class="w" id="wname"></p>
 <ol id="list"></ol>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 fetch("data/playlist.json",{cache:"no-cache"}).then(r=>r.json()).then(p=>{
  const w=p.week||[];
  document.getElementById("meta").textContent=`${w.length} artists from music venues over the next 7 days · list updated ${new Date(p.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`+(p.playlist?" · playlist connected":" · playlist not connected yet");
+ const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const now=new Date(),end=new Date(now.getTime()+6*864e5);
+ document.getElementById("tname").innerHTML=`Rename the Today playlist to: <b>Today in Portland · ${D[now.getDay()]} ${M[now.getMonth()]} ${now.getDate()} · Stumpdown</b>`;
+ document.getElementById("wname").innerHTML=`Rename the weekly playlist to: <b>This Week in Portland · ${M[now.getMonth()]} ${now.getDate()}–${end.getMonth()===now.getMonth()?"":M[end.getMonth()]+" "}${end.getDate()} · Stumpdown</b>`;
+ const row=a=>{const d=new Date(a.when);return `<li><span class="s">${esc(a.name)}</span><a href="https://open.spotify.com/search/${encodeURIComponent(a.name)}/artists" target="_blank" rel="noopener">Find on Spotify</a><div class="w">${esc(a.venue)} · ${d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}${a.event?` · <a href="${esc(a.event)}" target="_blank" rel="noopener">listing</a>`:""}</div></li>`};
+ document.getElementById("tlist").innerHTML=(p.todayList||[]).map(row).join("")||"<li>No music listings found for today.</li>";
  document.getElementById("list").innerHTML=w.map(a=>{const d=new Date(a.when);return `<li><span class="s">${esc(a.name)}</span><a href="https://open.spotify.com/search/${encodeURIComponent(a.name)}/artists" target="_blank" rel="noopener">Find on Spotify</a><div class="w">${esc(a.venue)} · ${d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}${a.event?` · <a href="${esc(a.event)}" target="_blank" rel="noopener">listing</a>`:""}</div></li>`}).join("")||"<li>No artists found this week.</li>";
 }).catch(()=>{document.getElementById("meta").textContent="Couldn't load the list."});
 </script>
