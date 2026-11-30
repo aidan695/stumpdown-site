@@ -1,0 +1,6 @@
+{
+ "_note": "Optional: venue name -> list of extra URLs to try first (an .ics feed, or a ticketing page with schema.org event data such as a DICE or Etix venue page). Add entries as venues share feeds.",
+ "Crystal Ballroom": [
+  "https://www.crystalballroompdx.com/events/?ical=1"
+ ]
+}
