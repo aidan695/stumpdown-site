@@ -1265,7 +1265,8 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   if(view==="grid")grid();else if(view==="venue")byVenue();else list();
  }
  function grid(){const timed=evs.filter(e=>e.st!=null),allday=evs.filter(e=>e.st==null);
-  const vs=[...new Set(evs.map(e=>e.v))].sort((a,b)=>{const fa=Math.min(...evs.filter(e=>e.v===a).map(e=>e.st??9999)),fb=Math.min(...evs.filter(e=>e.v===b).map(e=>e.st??9999));return fa-fb||venueName(a).localeCompare(venueName(b))});
+  const key=v=>{const l=evs.filter(e=>e.v===v);const live=l.filter(e=>!ended(e)&&e.st!=null);return [live.length?0:1,live.length?Math.min(...live.map(e=>e.st)):Math.min(...l.map(e=>e.st??9999))]};
+  const vs=[...new Set(evs.map(e=>e.v))].sort((a,b)=>{const ka=key(a),kb=key(b);return ka[0]-kb[0]||ka[1]-kb[1]||venueName(a).localeCompare(venueName(b))});
   let t0=timed.length?Math.floor(Math.min(...timed.map(e=>e.st))/60)*60:600,t1=timed.length?Math.ceil(Math.max(...timed.map(e=>e.en))/60)*60:1380;
   if(isToday()){const n=nowMin();t0=Math.min(t0,Math.floor(n/60)*60);t1=Math.max(t1,Math.ceil((n+30)/60)*60)}
   const H=(t1-t0)*PXM;
