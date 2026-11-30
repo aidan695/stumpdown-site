@@ -671,7 +671,8 @@ function venueHTML(v,fallback){if(!v)return fallback?`<div class="vb"><h5>Venue<
  const map=v[4]?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v[0]+", "+v[4])}`:"";
  return `<div class="vb"><h5>Venue</h5><h4>${esc(v[0])}</h4><p style="color:var(--muted);font-size:14px">${esc(meta)}</p>${v[4]?`<p style="font-size:14px">${esc(v[4])}</p>`:""}${v[13]&&v[13]!=="Open"?`<p style="font-size:14px">${esc(v[13])}</p>`:""}
  <div class="links">${v[6]?`<a href="${esc(v[6])}" target="_blank" rel="noopener">Website</a>`:""}${v[7]?`<a href="${esc(v[7])}" target="_blank" rel="noopener">Full calendar</a>`:""}${map?`<a href="${map}" target="_blank" rel="noopener">Directions</a>`:""}${v[8]?`<a href="https://instagram.com/${esc(v[8])}" target="_blank" rel="noopener">Instagram</a>`:""}</div></div>`}
-function toggleRow(list,btn){const open=btn.getAttribute("aria-expanded")==="true";list.querySelectorAll('.cr-row[aria-expanded="true"]').forEach(b=>{b.setAttribute("aria-expanded","false");b.closest(".cr").querySelector(".cr-more").hidden=true});
+function toggleRow(list,btn){const y0=btn.getBoundingClientRect().top;toggleRow0(list,btn);const d=btn.getBoundingClientRect().top-y0;if(Math.abs(d)>1)window.scrollBy(0,d)}
+function toggleRow0(list,btn){const open=btn.getAttribute("aria-expanded")==="true";list.querySelectorAll('.cr-row[aria-expanded="true"]').forEach(b=>{b.setAttribute("aria-expanded","false");b.closest(".cr").querySelector(".cr-more").hidden=true});
  if(!open){btn.setAttribute("aria-expanded","true");btn.closest(".cr").querySelector(".cr-more").hidden=false}}
 // calendar
 const st={day:store.get("sd-day","sat"),camp:"",genre:"",area:"",size:"",q:"",local:false,vis:false,aa:false,mine:false};
