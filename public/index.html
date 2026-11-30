@@ -264,6 +264,43 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .wb-spec dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 22px}
 .wb-spec dt{font:600 13px Oswald;text-transform:uppercase;letter-spacing:.08em;color:var(--orange-ink)}
 .wb-spec dd{margin:2px 0 0;font-size:15px}
+
+/* this week: views */
+.wk-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:600 14px Oswald;padding:8px 16px;border:0;background:none;color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.wk-hide{font-size:14px;display:flex;gap:6px;align-items:center;color:var(--muted)}
+.wk-hide[hidden]{display:none}
+.tg{position:relative;overflow:auto;max-height:74vh;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;grid-template-columns:62px repeat(var(--cols),var(--colw));overscroll-behavior:contain}
+.tg-corner{position:sticky;top:0;left:0;z-index:4;background:var(--card);border-bottom:1px solid var(--line)}
+.tg-vh{position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:8px 8px 6px;min-height:52px}
+.tg-vh b{display:block;font:600 14px/1.15 Oswald;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tg-vh span{font-size:12px;color:var(--muted)}
+.tg-adl{position:sticky;left:0;z-index:2;background:var(--card);font:600 11px Oswald;color:var(--muted);padding:6px;border-bottom:1px solid var(--line)}
+.tg-adc{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:3px}
+.tg-ad{all:unset;cursor:pointer;font-size:12px;line-height:1.2;background:var(--chip);border-radius:6px;padding:4px 6px}
+.tg-axis{position:sticky;left:0;z-index:2;background:var(--card)}
+.tg-hr{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.tg-hr span{position:absolute;top:2px;right:6px;font:600 11px Oswald;color:var(--muted)}
+.tg-col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 83px,var(--line) 83px,var(--line) 84px)}
+.tg-ev{all:unset;box-sizing:border-box;position:absolute;margin:0 2px;cursor:pointer;background:#ffe7da;border-left:4px solid var(--orange);border-radius:8px;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column;gap:1px;transition:opacity .3s}
+:root[data-theme=dark] .tg-ev{background:#3a2a20}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tg-ev{background:#3a2a20}}
+.tg-ev time{font:600 11px Oswald;color:var(--orange-ink)}.tg-ev b{font:600 13px/1.2 Oswald;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tg-ev:hover,.tg-ev:focus-visible{outline:2px solid var(--orange);z-index:1}
+.tg-ev.past,.wk-item.past,.cr.past{opacity:.42}
+.tg-ev.now{background:var(--forest);color:#fff;border-left-color:var(--moss)}.tg-ev.now time{color:var(--moss)}
+.tg-now{position:absolute;left:0;width:calc(62px + var(--cols) * var(--colw));height:0;border-top:2px solid #d62d20;z-index:2;pointer-events:none}
+.tg-now span{position:sticky;left:4px;display:inline-block;transform:translateY(-50%);background:#d62d20;color:#fff;font:600 11px Oswald;padding:1px 6px;border-radius:99px}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.wk-item{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:6px 4px;border-top:1px solid var(--line);width:100%;font-size:15px}
+.wk-item:hover{background:var(--chip)}.wk-item time{font:600 14px Oswald;color:var(--orange-ink)}
+.wk-item.now{background:var(--chip);border-radius:6px}
+.live{font:600 11px Oswald;font-style:normal;color:#fff;background:#d62d20;border-radius:99px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.linkbtn{all:unset;cursor:pointer;color:var(--orange-ink);text-decoration:underline}
+.wkdlg{border:0;border-radius:16px;padding:20px;max-width:760px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.wkdlg::backdrop{background:rgba(10,20,15,.55)}
+.wkdlg .cr-more{padding:4px 0 0}
+.wkdlg-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -384,10 +421,15 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="thisweek" data-page="thisweek" style="padding-top:110px">
   <div class="wrap">
     <h2>This week in Portland</h2>
-    <p style="max-width:48em">Stumpdown is a year-round idea: the festival week only works because these rooms are busy every other week too. Here's what's on at the venues on our radar, pulled from their own websites every morning. Tap a show for venue details and the ticket link.</p>
+    <p style="max-width:48em">Stumpdown is a year-round idea: the festival week only works because these rooms are busy every other week too. Here's what's on at the venues on our radar, pulled from their own websites every morning. Switch between a timeline, venues and a list; tap any show for venue details and the ticket link.</p>
     <div class="wk-days" id="wkdays" role="group" aria-label="Day"></div>
+    <div class="wk-bar">
+      <div class="seg" id="wkview" role="group" aria-label="View"><button data-view="grid">Timeline</button><button data-view="venue">By venue</button><button data-view="list">List</button></div>
+      <label class="wk-hide" id="wkhidebox"><input type="checkbox" id="wkhide"> Hide shows that have ended</label>
+    </div>
     <p class="count" id="wkcount" style="margin:0 0 12px"></p>
     <div class="wk-list" id="wklist"></div>
+    <dialog class="wkdlg" id="wkdlg" aria-label="Show details"><button class="wkdlg-x" aria-label="Close">✕</button><div id="wkdlgbody"></div></dialog>
     <div class="pl" id="playlist" hidden>
       <div><h3 style="margin:0 0 6px">This week's playlist</h3><p style="margin:0 0 10px">Songs from artists playing Portland rooms this week. Like what you hear? Go see them.</p><p class="note" id="plnote" style="margin:0"></p></div>
       <div id="plembed"></div>
@@ -1194,24 +1236,81 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
  const up=()=>drag=null;m.addEventListener("pointerup",up);m.addEventListener("pointercancel",up);m.addEventListener("wheel",e=>{e.preventDefault();rzoom(e.deltaY>0?1.12:.9)},{passive:false});
  new ResizeObserver(()=>rpins()).observe(m)}
 
-// this week (live venue calendar)
+// this week (live venue calendar): timeline grid, by venue, list; live now-line on today
 (function(){const RVN=RV;const D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
- const ymd=d=>d.toLocaleDateString("en-CA",{timeZone:"America/Los_Angeles"});
- let data=null,day=null;
+ const TZ="America/Los_Angeles";const ymd=d=>d.toLocaleDateString("en-CA",{timeZone:TZ});
+ const nowMin=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());return +p.find(x=>x.type==="hour").value*60+ +p.find(x=>x.type==="minute").value};
+ const PXM=1.4,COLW=164;
+ let data=null,day=null,view=store.get("sd-wk-view","grid"),hideEnded=store.get("sd-wk-hide",true),evs=[];
+ const tm=m=>{if(m==null)return"All day";const h=Math.floor(m/60)%24,mm=m%60;return `${(h%12)||12}${mm?":"+String(mm).padStart(2,"0"):""}${h<12?"am":"pm"}`};
+ function prep(){const raw=data.events.filter(e=>e.s.slice(0,10)===day);
+  const out=raw.map(e=>{const h=+e.s.slice(11,13),m=+e.s.slice(14,16);const allday=h===0&&m===0;return {...e,st:allday?null:h*60+m}});
+  // end time: next show at the same venue, capped at 3h; otherwise 2.5h
+  const byV={};out.forEach(e=>{(byV[e.v]=byV[e.v]||[]).push(e)});
+  Object.values(byV).forEach(l=>{l.sort((a,b)=>(a.st??-1)-(b.st??-1));l.forEach((e,i)=>{if(e.st==null){e.en=null;return}const nx=l.slice(i+1).find(x=>x.st!=null&&x.st>e.st);e.en=Math.min(e.st+(nx?Math.max(45,Math.min(180,nx.st-e.st)):150),e.st+180)})});
+  return out.sort((a,b)=>(a.st??-1)-(b.st??-1))}
+ const isToday=()=>day===ymd(new Date());
+ const ended=e=>isToday()&&e.en!=null&&e.en<=nowMin();
+ const onNow=e=>isToday()&&e.st!=null&&e.st<=nowMin()&&nowMin()<e.en;
+ function venueName(v){const r=RVN[v];return r?r[0]:"Venue"}
  function render(){if(!data||!data.events.length){$("wklist").innerHTML=`<div class="wk-empty">The live calendar fills in once the site is running at stumpdown.org; it refreshes every morning from venue websites.</div>`;$("wkdays").innerHTML="";$("wkcount").textContent="";return}
   const days=[];const t0=new Date();for(let i=0;i<7;i++){const d=new Date(t0.getTime()+i*864e5);days.push(ymd(d))}
-  if(!day)day=days[0];
-  $("wkdays").innerHTML=days.map((k,i)=>{const d=new Date(k+"T12:00:00");const n=data.events.filter(e=>e.s.slice(0,10)===k).length;return `<button data-wk="${k}" aria-pressed="${k===day}">${i===0?"Tonight":i===1?"Tomorrow":D[d.getDay()]+" "+M[d.getMonth()]+" "+d.getDate()} · ${n}</button>`}).join("");
-  const ev=data.events.filter(e=>e.s.slice(0,10)===day);const by=new Map();ev.forEach(e=>{if(!by.has(e.v))by.set(e.v,[]);by.get(e.v).push(e)});
-  $("wkcount").textContent=`${ev.length} listings at ${by.size} venues · updated ${new Date(data.updated).toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`;
-  const tm=s=>{const h=+s.slice(11,13),m=s.slice(14,16);return h===0&&m==="00"?"All day":`${(h%12)||12}${m!=="00"?":"+m:""}${h<12?"am":"pm"}`};
-  const sorted=ev.map((e,i)=>({...e,i})).sort((a,b)=>a.s.localeCompare(b.s));
-  const dl=new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-  $("wklist").innerHTML=sorted.length?`<div class="cl">${sorted.map(e=>{const v=RVN[e.v]||null;const vn=v?v[0]:"Venue";const ar=v?v[3]:"";
-   return `<div class="cr"><button class="cr-row" aria-expanded="false"><time>${tm(e.s)}</time><span class="cr-main"><b>${esc(e.t)}</b><span class="cr-v">${esc(vn)}${ar?" · "+esc(ar):""}</span></span><span class="cr-side">${v&&v[2]?`<span class="tag">${esc(v[2])}</span>`:""}<span class="chev" aria-hidden="true">▼</span></span></button>
-   <div class="cr-more" hidden><div><h5>${esc(dl)} · ${tm(e.s)}</h5><p style="font:600 20px/1.25 Oswald">${esc(e.t)}</p><p class="note" style="margin:4px 0">Listing from ${esc(vn)}'s own calendar. Check their page for tickets, age limits and set times.</p>${e.u?`<a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Tickets &amp; details ↗</a>`:""}</div>${venueHTML(v,vn)}</div></div>`}).join("")}</div>`:`<div class="wk-empty">No listings found for this day yet.</div>`}
+  if(!day||!days.includes(day))day=days[0];
+  $("wkdays").innerHTML=days.map((k,i)=>{const d=new Date(k+"T12:00:00");const n=data.events.filter(e=>e.s.slice(0,10)===k).length;return `<button data-wk="${k}" aria-pressed="${k===day}">${i===0?"Today":i===1?"Tomorrow":D[d.getDay()]+" "+M[d.getMonth()]+" "+d.getDate()} · ${n}</button>`}).join("");
+  document.querySelectorAll("#wkview button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
+  $("wkhide").checked=hideEnded;$("wkhidebox").hidden=!isToday()||view==="grid";
+  evs=prep();const nV=new Set(evs.map(e=>e.v)).size;const gone=evs.filter(ended).length;
+  $("wkcount").textContent=`${evs.length} listings at ${nV} venues${isToday()&&gone?` · ${gone} already ended`:""} · updated ${new Date(data.updated).toLocaleString("en-US",{timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`;
+  if(!evs.length){$("wklist").innerHTML=`<div class="wk-empty">No listings found for this day yet.</div>`;return}
+  if(view==="grid")grid();else if(view==="venue")byVenue();else list();
+ }
+ function grid(){const timed=evs.filter(e=>e.st!=null),allday=evs.filter(e=>e.st==null);
+  const vs=[...new Set(evs.map(e=>e.v))].sort((a,b)=>{const fa=Math.min(...evs.filter(e=>e.v===a).map(e=>e.st??9999)),fb=Math.min(...evs.filter(e=>e.v===b).map(e=>e.st??9999));return fa-fb||venueName(a).localeCompare(venueName(b))});
+  let t0=timed.length?Math.floor(Math.min(...timed.map(e=>e.st))/60)*60:600,t1=timed.length?Math.ceil(Math.max(...timed.map(e=>e.en))/60)*60:1380;
+  if(isToday()){const n=nowMin();t0=Math.min(t0,Math.floor(n/60)*60);t1=Math.max(t1,Math.ceil((n+30)/60)*60)}
+  const H=(t1-t0)*PXM;
+  let rows="";for(let m=t0;m<=t1;m+=60)rows+=`<div class="tg-hr" style="top:${(m-t0)*PXM}px"><span>${tm(m)}</span></div>`;
+  const cols=vs.map(v=>{const r=RVN[v];const mine=timed.filter(e=>e.v===v);
+   // lanes for overlapping shows at one venue
+   const lanes=[];mine.forEach(e=>{let k=lanes.findIndex(end=>end<=e.st);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=e.en;e.lane=k});const L=Math.max(1,lanes.length);
+   const blocks=mine.map(e=>`<button class="tg-ev ${ended(e)?"past":""} ${onNow(e)?"now":""}" data-ei="${evs.indexOf(e)}" style="top:${(e.st-t0)*PXM}px;height:${Math.max(28,(e.en-e.st)*PXM-3)}px;left:${e.lane/L*100}%;width:calc(${100/L}% - 4px)"><time>${tm(e.st)}</time><b>${esc(e.t)}</b></button>`).join("");
+   const ad=allday.filter(e=>e.v===v).map(e=>`<button class="tg-ad ${""}" data-ei="${evs.indexOf(e)}">${esc(e.t)}</button>`).join("");
+   return {head:`<div class="tg-vh"><b>${esc(r?r[0]:"Venue")}</b><span>${esc(r?r[3]:"")}</span></div>`,ad,body:`<div class="tg-col" style="height:${H}px">${blocks}</div>`}});
+  const hasAD=allday.length>0;
+  $("wklist").innerHTML=`<div class="tg" id="tg" style="--cols:${vs.length};--colw:${COLW}px">
+   <div class="tg-corner"></div>${cols.map(c=>c.head).join("")}
+   ${hasAD?`<div class="tg-adl">All day</div>${cols.map(c=>`<div class="tg-adc">${c.ad}</div>`).join("")}`:""}
+   <div class="tg-axis" style="height:${H}px">${rows}</div>${cols.map(c=>c.body).join("")}
+   ${isToday()?`<div class="tg-now" id="tgnow" style="--h:${H}px"><span id="tgnowl"></span></div>`:""}
+  </div>`;
+  const g=$("tg");g.dataset.t0=t0;g.dataset.hasad=hasAD?1:0;placeNow(true)}
+ function placeNow(scroll){const g=$("tg"),n=$("tgnow");if(!g||!n)return;const t0=+g.dataset.t0;const m=nowMin();
+  const axis=g.querySelector(".tg-axis");const y=axis.offsetTop+(m-t0)*PXM;n.style.top=y+"px";$("tgnowl").textContent="Now "+tm(m);
+  g.querySelectorAll(".tg-ev").forEach(b=>{const e=evs[+b.dataset.ei];b.classList.toggle("past",ended(e));b.classList.toggle("now",onNow(e))});
+  if(scroll)g.scrollTop=Math.max(0,y-g.querySelector(".tg-vh").offsetHeight-90)}
+ function evLine(e){const r=RVN[e.v];return `<button class="wk-item ${ended(e)?"past":""} ${onNow(e)?"now":""}" data-ei="${evs.indexOf(e)}"><time>${tm(e.st)}</time><span><b>${esc(e.t)}</b>${onNow(e)?'<i class="live">On now</i>':""}</span></button>`}
+ function byVenue(){const vs=[...new Set(evs.map(e=>e.v))];
+  const cards=vs.map(v=>{const r=RVN[v];let mine=evs.filter(e=>e.v===v);const hid=hideEnded?mine.filter(ended).length:0;if(hideEnded)mine=mine.filter(e=>!ended(e));
+   return {v,mine,hid,html:`<div class="wk-v"><h3>${r&&r[6]?`<a href="${esc(r[6])}" target="_blank" rel="noopener">${esc(r[0])}</a>`:esc(r?r[0]:"Venue")}</h3><div class="ar">${esc(r?r[3]:"")}${r&&r[2]?" · "+esc(r[2]):""}</div>${mine.map(evLine).join("")||'<p class="note" style="margin:4px 0">Nothing left tonight.</p>'}${hid?`<p class="note" style="margin:6px 0 0">${hid} earlier ${hid>1?"shows":"show"} ended</p>`:""}</div>`}});
+  cards.sort((a,b)=>(a.mine.length?0:1)-(b.mine.length?0:1)||((a.mine[0]||{}).st??-1)-((b.mine[0]||{}).st??-1));
+  $("wklist").innerHTML=`<div class="wk-grid">${cards.map(c=>c.html).join("")}</div>`}
+ function list(){const dl=new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  const shown=hideEnded?evs.filter(e=>!ended(e)):evs;const hid=evs.length-shown.length;
+  $("wklist").innerHTML=(hid?`<p class="note" style="margin:0 0 8px">${hid} earlier ${hid>1?"shows have":"show has"} ended. <button class="linkbtn" id="wkshowall">Show them</button></p>`:"")+(shown.length?`<div class="cl">${shown.map(e=>{const v=RVN[e.v]||null;const vn=v?v[0]:"Venue";const ar=v?v[3]:"";
+   return `<div class="cr ${ended(e)?"past":""}"><button class="cr-row" aria-expanded="false"><time>${tm(e.st)}</time><span class="cr-main"><b>${esc(e.t)}</b><span class="cr-v">${esc(vn)}${ar?" · "+esc(ar):""}</span></span><span class="cr-side">${onNow(e)?'<i class="live">On now</i>':v&&v[2]?`<span class="tag">${esc(v[2])}</span>`:""}<span class="chev" aria-hidden="true">▼</span></span></button>
+   <div class="cr-more" hidden>${detailHTML(e,dl)}</div></div>`}).join("")}</div>`:`<div class="wk-empty">That's everything for today. Check tomorrow's listings.</div>`)}
+ function detailHTML(e,dl){const v=RVN[e.v]||null;const vn=v?v[0]:"Venue";
+  return `<div><h5>${esc(dl)} · ${tm(e.st)}</h5><p style="font:600 20px/1.25 Oswald">${esc(e.t)}</p><p class="note" style="margin:4px 0">Listing from ${esc(vn)}'s own calendar. End times are estimated; check their page for tickets, age limits and set times.</p>${e.u?`<a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Tickets &amp; details ↗</a>`:""}</div>${venueHTML(v,vn)}`}
+ function openDetail(e){const dl=new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  $("wkdlgbody").innerHTML=`<div class="cr-more">${detailHTML(e,dl)}</div>`;const d=$("wkdlg");if(d.showModal)d.showModal();else d.setAttribute("open","")}
  $("wkdays").addEventListener("click",e=>{const b=e.target.closest("[data-wk]");if(b){day=b.dataset.wk;render()}});
- $("wklist").addEventListener("click",e=>{const r=e.target.closest(".cr-row");if(r)toggleRow($("wklist"),r)});
+ $("wkview").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b){view=b.dataset.view;store.set("sd-wk-view",view);render()}});
+ $("wkhide").addEventListener("change",e=>{hideEnded=e.target.checked;store.set("sd-wk-hide",hideEnded);render()});
+ $("wklist").addEventListener("click",e=>{if(e.target.id==="wkshowall"){hideEnded=false;store.set("sd-wk-hide",false);render();return}
+  const r=e.target.closest(".cr-row");if(r){toggleRow($("wklist"),r);return}
+  const b=e.target.closest("[data-ei]");if(b)openDetail(evs[+b.dataset.ei])});
+ $("wkdlg").addEventListener("click",e=>{if(e.target.id==="wkdlg"||e.target.closest(".wkdlg-x"))$("wkdlg").close()});
+ setInterval(()=>{if(!data||!isToday())return;if(view==="grid")placeNow(false);else render()},60000);
  fetch("data/events-live.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{data=j;render()}).catch(()=>render());
 })();
 
