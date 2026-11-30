@@ -365,6 +365,17 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
  .al-ph{flex:none;width:54px;height:96px;border-radius:12px;background:#0f1612;padding:4px;box-sizing:border-box}
  .al-ph i{display:block;width:100%;height:100%;border-radius:8px;background:linear-gradient(#F3EAD3 0 18%,#d9c9a3 18% 22%,#F3EAD3 22% 80%,#2f5a44 80%)}
 }
+
+.mpie{display:none}
+@media(max-width:600px){.split{display:none}
+ .mpie{display:flex;flex-direction:column;align-items:center;gap:16px;margin:14px 0 6px}
+ .mpie-c{width:min(240px,70vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(#c2410c 0 38%,#6b4a2e 38% 59%,#2f6e8f 59% 78%,#3f7d3a 78% 96%,#7a5ea8 96% 100%);display:grid;place-items:center}
+ .mpie-c span{width:56%;aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center;font-size:13px;color:var(--muted)}
+ .mpie-c b{display:block;font:400 30px/1 "Bebas Neue",Impact,sans-serif;color:var(--ink)}
+ .mpie ul{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px}
+ .mpie li{display:flex;align-items:center;gap:10px;font-size:15px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+ .mpie li i{width:14px;height:14px;border-radius:4px;flex:none}.mpie li b{margin-left:auto;font-family:Oswald,sans-serif}
+}
 </style>
 </head>
 <body>
@@ -450,6 +461,8 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <div class="split" role="img" aria-label="Year one funding: passes 38%, patrons and foundations 21%, corporate sponsors 19%, public sources 18%, merch and market 4%">
       <span style="flex:38;background:#c2410c">Passes 38%</span><span style="flex:21;background:#6b4a2e">Patrons &amp; foundations 21%</span><span style="flex:19;background:#2f6e8f">Sponsors 19%</span><span style="flex:18;background:#3f7d3a">Public 18%</span><span style="flex:4;background:#7a5ea8" title="Merch and market 4%"></span>
     </div>
+    <div class="mpie" aria-hidden="true"><div class="mpie-c"><span><b>$2.25M</b>year one</span></div>
+      <ul><li><i style="background:#c2410c"></i>Passes<b>38%</b></li><li><i style="background:#6b4a2e"></i>Patrons &amp; foundations<b>21%</b></li><li><i style="background:#2f6e8f"></i>Corporate sponsors<b>19%</b></li><li><i style="background:#3f7d3a"></i>Public sources<b>18%</b></li><li><i style="background:#7a5ea8"></i>Merch &amp; market<b>4%</b></li></ul></div>
     <p class="note">Public money (City, Prosper Portland, Travel Portland, Travel Oregon) never tops about a fifth of the budget, and its share falls to about 11% at full scale as pass sales grow. City money is startup runway, not a permanent subsidy. In-kind help such as permits and transit comes on top.</p>
   </div>
 </section>
