@@ -1308,7 +1308,7 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
  $("wkcats").addEventListener("click",e=>{const b=e.target.closest("button[data-cats]");if(!b)return;
   if(b.dataset.cats==="all"){off=new Set();voff=new Set()}else{off=new Set(CATS.map(c=>c[0]).filter(k=>k!=="music"));voff=new Set()}wkSave()});
  $("wkcats").addEventListener("change",e=>{const i=e.target;if(i.dataset.cat){const k=i.dataset.cat;i.checked?off.delete(k):off.add(k)}else if(i.dataset.vt){const k=i.dataset.vt;i.checked?voff.delete(k):voff.add(k)}wkSave()});
- document.addEventListener("click",e=>{const d=$("wkdd");if(d&&d.open&&!d.contains(e.target))d.open=false});
+ document.addEventListener("click",e=>{const d=$("wkdd");if(d&&d.open&&e.target.isConnected&&!d.contains(e.target))d.open=false});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("wkdd");if(d&&d.open){d.open=false;d.querySelector("summary").focus()}}});
  $("wkhide").addEventListener("change",e=>{hideEnded=e.target.checked;store.set("sd-wk-hide",hideEnded);render()});
  $("wklist").addEventListener("click",e=>{if(e.target.id==="wkshowall"){hideEnded=false;store.set("sd-wk-hide",false);render();return}
