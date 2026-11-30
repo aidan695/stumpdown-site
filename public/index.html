@@ -1196,10 +1196,10 @@ const PATCHES={
  "Volunteer Camp":{c:"#c0457a",r:"#f4d2e2",i:'<path d="M50 66s-18-10-18-22c0-6 5-10 10-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 10 4 10 10 0 12-18 22-18 22z" fill="currentColor"/>'}
 };
 function patchSVG(name,size){const p=PATCHES[name]||PATCHES["Music"];const id="pt"+Math.random().toString(36).slice(2,8);
- return `<svg class="patch" viewBox="0 0 100 100" width="${size||64}" height="${size||64}" role="img" aria-label="${String(name)} patch"><defs><path id="${id}" d="M17 50a33 33 0 0 0 66 0"/></defs>
+ return `<svg class="patch" viewBox="0 0 100 100" width="${size||64}" height="${size||64}" role="img" aria-label="${String(name)} patch"><defs><path id="${id}" d="M21 50a29 29 0 0 1 58 0"/></defs>
  <circle cx="50" cy="50" r="48" fill="${p.c}"/><circle cx="50" cy="50" r="44.5" fill="none" stroke="${p.r}" stroke-width="1.6" stroke-dasharray="2.6 2"/>
  <circle cx="50" cy="50" r="41" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
- <g transform="translate(50 42) scale(.92) translate(-50 -49)" fill="none" stroke="${p.r}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" color="${p.r}">${p.i}</g>
+ <g transform="translate(50 61) scale(.8) translate(-50 -49)" fill="none" stroke="${p.r}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" color="${p.r}">${p.i}</g>
  <text font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="11" letter-spacing="2" fill="${p.r}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">STUMPDOWN</textPath></text></svg>`}
 
 $("campgrid").innerHTML=CAMPS.map(([n,d,b])=>`<div class="camp"><div class="ch">${patchSVG(n,72)}<h3>${esc(n)}</h3></div><p>${esc(d)}</p><div class="b">${esc(b)}</div></div>`).join("")+`<div class="camp crewc"><div class="ch">${patchSVG("Crew",72)}<h3>Crew</h3></div><p>Every crew member and volunteer gets the Crew patch along with their festival shirt. Collect a patch at each camp you visit; find all of them and you earn the Stumpdown passport patch.</p><div class="b">Patches: free at each camp</div></div>`;
