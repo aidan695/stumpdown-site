@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stumpdown App Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working festival app in someone's hand, with a stage manager's clock beside it.
+   IDEA: the phone is the product; the festival clock is the demo — scrub time and the city fills and empties.
+   PICTURE: the phone itself, live: map pins filling amber then rust as rooms pack out, friends moving between shows.
+   COLOUR and TYPE: Stumpdown field-map palette (cream paper, forest, bark, rust, amber, river blue); Bebas Neue + Oswald + Work Sans.
+   LAYOUT: desktop = clock panel left, phone right; phone width = clock strip on top, app fills the screen. */
+:root{color-scheme:light;--cream:#F3E9D2;--paper:#FBF5E6;--ink:#22301f;--forest:#2F4A3A;--forest2:#24392d;--bark:#6B4A2E;--rust:#B5532F;--amber:#E0A33A;--water:#9fc3c4;--hills:#dfe3c4;--street:#e2d3b0;--line:#d9cba8;--mute:#6B4A2E;--ok:#2F4A3A;--blue:#2F6E8F}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(900px 600px at 70% 20%,#3a5a48,#1b2b22 70%);color:var(--ink);font:15px/1.45 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.stage{min-height:100%;display:grid;grid-template-columns:minmax(300px,420px) auto;gap:40px;justify-content:center;align-items:center;padding:28px 20px}
+/* control panel */
+.ctl{color:#eef0e6;display:flex;flex-direction:column;gap:18px;max-width:420px}
+.ctl h1{font:400 54px/0.95 "Bebas Neue",Impact,sans-serif;margin:0;color:var(--cream);letter-spacing:.5px}
+.ctl .lede{margin:0;color:#c9d6c9;font-size:16px}
+.clock{background:rgba(251,245,230,.07);border:1px solid rgba(251,245,230,.16);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.clock .lab{font:500 13px Oswald,sans-serif;color:#b9c9bb}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.days button{min-height:52px;border-radius:12px;border:1.5px solid rgba(251,245,230,.25);background:transparent;color:#eef0e6;font:500 13px/1.1 Oswald,sans-serif}
+.days button b{display:block;font:24px/1 "Bebas Neue"}
+.days button[aria-pressed=true]{background:var(--cream);color:var(--forest);border-color:var(--cream)}
+.timerow{display:flex;align-items:center;gap:12px}
+.big{font:400 52px/1 "Bebas Neue";color:var(--amber);min-width:150px;white-space:nowrap}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--amber);color:#2b2216;font-size:20px;flex:none}
+.speed{border:1.5px solid rgba(251,245,230,.3);background:transparent;color:#eef0e6;border-radius:999px;padding:6px 12px;font:500 13px Oswald;min-height:40px}
+input[type=range]{width:100%;accent-color:var(--amber);height:32px}
+.ticks{display:flex;justify-content:space-between;font:500 11px Oswald;color:#9fb3a3;margin-top:-6px}
+.presets{display:grid;gap:8px}
+.presets button{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(251,245,230,.06);border:1px solid rgba(251,245,230,.14);border-radius:12px;padding:10px 12px;color:#eef0e6;min-height:52px}
+.presets button b{font:600 14px Oswald;display:block}
+.presets button span{font-size:13px;color:#b9c9bb}
+.presets button i{font:400 22px/1 "Bebas Neue";color:var(--amber);font-style:normal;min-width:66px}
+.fine{font-size:12px;color:#93a897;margin:0}
+/* phone */
+.phone{width:390px;height:800px;border-radius:46px;background:#0f1612;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px #2d3a32}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:clip;background:var(--cream);display:flex;flex-direction:column}
+.status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:600 13px Oswald;color:var(--ink);flex:none}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
+.view::-webkit-scrollbar{width:0}
+.hdr{padding:6px 16px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.hdr h2{margin:0;font:400 32px/1 "Bebas Neue";color:var(--forest);letter-spacing:.4px}
+.hdr small{font:500 12px Oswald;color:var(--mute)}
+nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--street);padding:4px 4px 14px;flex:none}
+nav.tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px Oswald;color:var(--forest);min-height:48px;justify-content:center;position:relative}
+nav.tabs button[aria-current=page]{color:var(--rust);font-weight:600}
+nav.tabs svg{width:22px;height:22px}
+.dot{position:absolute;top:6px;right:22px;width:8px;height:8px;border-radius:50%;background:var(--rust)}
+.sec{padding:4px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.sec h3{margin:6px 0 0;font:600 14px Oswald;color:var(--bark)}
+.card{background:var(--paper);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 var(--line);border:0;text-align:left;width:100%}
+.card .t{font:600 16px/1.2 Oswald;color:var(--ink)}
+.card .m{font-size:13px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font:600 11px Oswald;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--paper);background:var(--forest)}
+.pill.fill{background:var(--amber);color:#2b2216}.pill.full{background:var(--rust)}.pill.soon{background:#8a7a5c}.pill.closed{background:#b8ad95}
+.bar{height:7px;border-radius:4px;background:#e6dcc3;overflow:hidden}.bar i{display:block;height:100%;background:var(--forest)}
+.bar i.fill{background:var(--amber)}.bar i.full{background:var(--rust)}
+.banner{margin:0 16px 4px;border-radius:16px;padding:12px 14px;background:var(--forest);color:var(--cream);display:flex;gap:12px;align-items:center;border:0;text-align:left;width:calc(100% - 32px)}
+.banner b{font:400 22px/1 "Bebas Neue";color:var(--amber);display:block}
+.live{width:10px;height:10px;border-radius:50%;background:#ff5a4a;flex:none;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.alert{background:#fff4dc;border-left:4px solid var(--amber)}
+.alert.bad{background:#f8e1d7;border-left-color:var(--rust)}
+.tiny{font-size:12px;color:var(--mute)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px}
+.chips::-webkit-scrollbar{height:0}
+.chip{flex:none;border:1.5px solid var(--forest);background:var(--paper);border-radius:999px;padding:6px 12px;font:500 13px Oswald;min-height:36px}
+.chip[aria-pressed=true]{background:var(--forest);color:var(--cream)}
+/* map */
+.mapwrap{position:relative;height:420px;background:var(--paper);overflow:hidden;touch-action:none}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid var(--paper);border-radius:999px;font:600 11px Oswald;color:var(--paper);background:var(--forest);min-width:30px;height:24px;padding:0 6px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.25);white-space:nowrap}
+.pin.fill{background:var(--amber);color:#2b2216}.pin.full{background:var(--rust)}
+.pin.idle{min-width:14px;width:14px;height:14px;padding:0;background:#a99d82;border-width:2px}
+.pin.sel{border-color:var(--ink);border-width:3px;z-index:3}
+.pin.on::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid currentColor;opacity:.0;animation:ring 2s infinite;color:inherit}
+.pin.on{color:var(--paper)}.pin.fill.on{color:#2b2216}
+@keyframes ring{0%{opacity:.6;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+.you{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#2f7bd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,123,214,.2);pointer-events:none;z-index:4}
+.fr{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;color:#fff;font:600 12px Oswald;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.3);pointer-events:auto;z-index:4}
+.mapbtns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.mapbtns button{width:40px;height:40px;border-radius:12px;border:0;background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25);font:600 18px Oswald;color:var(--forest)}
+.legend{position:absolute;left:10px;bottom:10px;display:flex;gap:9px;background:var(--paper);border-radius:8px;padding:4px 9px;font:500 11px Oswald;box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:5}
+.legend span{display:flex;align-items:center;gap:4px}.legend i{width:9px;height:9px;border-radius:50%;display:block}
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;visibility:hidden;background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px -10px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .28s ease;z-index:20;display:flex;flex-direction:column}
+.sheet.open{transform:none;visibility:visible}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 4px;flex:none}
+.sheet .body{overflow-y:auto;padding:4px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.sheet h4{margin:0;font:400 30px/1 "Bebas Neue";color:var(--ink)}
+.x{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--cream);font-size:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;min-height:46px;font:600 14px Oswald;background:var(--forest);color:var(--cream);flex:1}
+.btn.ghost{background:transparent;border:1.5px solid var(--forest);color:var(--forest);flex:none;width:46px}
+.btn.ghost[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#2b2216}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:var(--cream);border-radius:10px;padding:8px 10px}.box span{display:block;font:500 11px Oswald;color:var(--mute)}.box b{font:600 14px Oswald}
+.scrim{position:absolute;inset:0;background:rgba(20,28,22,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:19}
+.scrim.on{opacity:1;pointer-events:auto}
+/* toast */
+.toast{position:absolute;left:12px;right:12px;top:40px;background:var(--ink);color:var(--cream);border-radius:16px;padding:10px 14px;z-index:30;font-size:13px;transform:translateY(-220%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s;display:flex;gap:10px;align-items:flex-start;border:0;text-align:left}
+.toast.on{transform:none;visibility:visible;transition:transform .3s ease}
+.toast b{display:block;font:600 14px Oswald;color:var(--amber)}
+/* schedule */
+.slot{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.slot .tm{font:400 24px/1 "Bebas Neue";color:var(--forest)}.slot .tm small{display:block;font:500 10px Oswald;color:var(--mute)}
+.ev{display:flex;flex-direction:column;gap:6px}
+.evc{display:flex;gap:8px;align-items:center;background:var(--paper);border-radius:12px;padding:8px 10px;border:0;text-align:left;width:100%}
+.evc .w{flex:1}.evc .t{font:600 14px/1.2 Oswald}.evc .m{font-size:12px;color:var(--mute)}
+.star{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:16px;flex:none;color:var(--bark)}
+.star[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#2b2216}
+.nowline{display:flex;align-items:center;gap:8px;font:600 12px Oswald;color:var(--rust);padding:2px 0}.nowline::after{content:"";flex:1;height:2px;background:var(--rust)}
+.past{opacity:.5}
+/* band */
+.wrist{margin:6px 16px;border-radius:20px;background:linear-gradient(135deg,var(--forest),#3d6650);color:var(--cream);padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.wrist svg{background:var(--paper);border-radius:12px;padding:10px}
+.wrist b{font:400 28px/1 "Bebas Neue";color:var(--amber)}
+.avatar{width:36px;height:36px;border-radius:50%;color:#fff;font:600 15px Oswald;display:flex;align-items:center;justify-content:center;flex:none}
+.rc{background:#111;border-radius:14px;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;color:#fff}
+.rc .meter{position:absolute;inset:auto 10px 40px 10px;display:flex;gap:3px;align-items:flex-end;height:50px}
+.rc .meter i{flex:1;background:var(--amber);border-radius:2px;animation:eq 0.9s ease-in-out infinite alternate}
+@keyframes eq{from{height:15%}to{height:95%}}
+@media (prefers-reduced-motion:reduce){.pin.on::after,.live,.rc .meter i{animation:none}}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr);padding:12px;gap:14px}.ctl{max-width:none}.ctl h1{font-size:40px}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.presets button i{min-width:0}.presets button span span{display:none}.presets button{flex-direction:column;align-items:flex-start;gap:2px}.phone{margin:0 auto}}
+@media (max-width:440px){.phone{width:100%;height:740px;border-radius:0;padding:0;box-shadow:none;background:transparent}.screen{border-radius:18px}.ctl .lede,.fine.hide-s{display:none}.big{font-size:40px;min-width:118px}}
+</style>
+</head>
+<body><a href="/" style="position:fixed;top:10px;left:12px;z-index:50;font:600 14px system-ui,sans-serif;color:#9bc46a;background:rgba(20,40,30,.85);padding:6px 10px;border-radius:999px;text-decoration:none">← stumpdown.org</a>
+<div class="stage">
+  <section class="ctl" aria-label="Demo controls">
+    <h1>Stumpdown app demo</h1>
+    <p class="lede">Scrub the festival clock or press play. The phone shows what the app would show at that moment: rooms filling, what's on now, your plan, and friends moving between shows.</p>
+    <div class="clock">
+      <span class="lab">Festival day</span>
+      <div class="days" id="days" role="group" aria-label="Festival day"></div>
+      <span class="lab">Festival clock</span>
+      <div class="timerow"><div class="big" id="bigtime" aria-live="polite"></div><button class="play" id="play" aria-label="Play">▶</button><button class="speed" id="speed">10 min/s</button></div>
+      <input type="range" id="slider" min="540" max="1440" step="5" aria-label="Time of day">
+      <div class="ticks"><span>9am</span><span>noon</span><span>3pm</span><span>6pm</span><span>9pm</span><span>mid</span></div>
+    </div>
+    <div class="presets" id="presets"></div>
+    <p class="fine hide-s">Illustrative: the schedule, artists, friends and door counts are simulated from the sample calendar. Venue locations and capacities come from the Stumpdown venue index.</p>
+  </section>
+
+  <div class="phone"><div class="screen" id="screen">
+    <div class="status"><span id="stime"></span><span>Stumpdown</span><span>5G ▮▮▮</span></div>
+    <div class="view" id="view"></div>
+    <nav class="tabs" id="tabs" aria-label="App"></nav>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"><div class="grab"></div><button class="x" id="sx" aria-label="Close">✕</button><div class="body" id="sbody"></div></div>
+    <button class="toast" id="toast" aria-live="polite"></button>
+  </div></div>
+</div>
+<script>
+{
+const DATA={"V":[{"n":"Aladdin Theater","h":"Brooklyn","c":600,"s":"Mid room","aa":true,"x":571.9,"y":713.7},{"n":"Alberta Rose Theatre","h":"Alberta","c":400,"s":"Mid room","aa":true,"x":659.6,"y":350.3},{"n":"Crystal Ballroom","h":"West End","c":1500,"s":"Big room","aa":false,"x":438.4,"y":576.0},{"n":"Doug Fir Lounge","h":"Buckman","c":365,"s":"Small room","aa":false,"x":536.0,"y":595.0},{"n":"Ethos Music Center","h":"Arbor Lodge","c":150,"s":"Small room","aa":true,"x":515.9,"y":327.7},{"n":"High Water Mark","h":"King","c":150,"s":"Small room","aa":false,"x":540.3,"y":265.9},{"n":"Holocene","h":"Central Eastside","c":312,"s":"Small room","aa":false,"x":569.8,"y":613.2},{"n":"Kelly's Olympian","h":"Downtown","c":110,"s":"Small room","aa":false,"x":471.3,"y":598.9},{"n":"Laurelthirst Public House","h":"Kerns","c":100,"s":"Small room","aa":false,"x":657.1,"y":554.6},{"n":"Mississippi Studios","h":"Boise","c":250,"s":"Small room","aa":false,"x":478.6,"y":394.8},{"n":"Pioneer Courthouse Square","h":"Downtown","c":4000,"s":"Park stage","aa":true,"x":462.7,"y":600.9},{"n":"Polaris Hall","h":"Boise","c":200,"s":"Small room","aa":true,"x":486.8,"y":326.8},{"n":"Revolution Hall","h":"Buckman","c":850,"s":"Big room","aa":true,"x":572.5,"y":600.1},{"n":"Starday Tavern","h":"Foster-Powell","c":120,"s":"Small room","aa":false,"x":827.5,"y":756.9},{"n":"The 1905","h":"Boise","c":120,"s":"Small room","aa":false,"x":479.9,"y":454.5},{"n":"The Get Down","h":"Central Eastside","c":400,"s":"Mid room","aa":false,"x":550.0,"y":610.6},{"n":"The Off Beat","h":"Kenton","c":400,"s":"Small room","aa":true,"x":447.4,"y":192.0},{"n":"Turn! Turn! Turn!","h":"King","c":80,"s":"Small room","aa":false,"x":518.9,"y":326.6},{"n":"Waterfront Park Main Stage","h":"Downtown","c":5000,"s":"Park stage","aa":true,"x":488.9,"y":622.7},{"n":"Wonder Ballroom","h":"Eliot","c":778,"s":"Mid room","aa":true,"x":532.2,"y":464.5}],"E":[["e0","thu",720,750,10,"Daily Camp Roll Call","Roll Call","","","","The daily address from the main stage, broadcast to every venue: community voices, today's picks and where help is needed."],["e1","thu",1020,1110,16,"Volunteer Camp: Door, stage and crew training","Volunteer Camp","","","","Youth and community volunteers learn festival roles from working crew."],["e2","thu",1140,1215,0,"Hollis & the Hay Bales","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e3","thu",1140,1215,1,"Cedar Smoke Revival","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e4","thu",1140,1215,2,"The Mighty Overcoats","Music","Soul & Funk","Local","Soul camp, curator invited",""],["e5","thu",1140,1215,3,"Pale Lantern","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e6","thu",1140,1215,4,"Low Water Trio","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e7","thu",1140,1215,5,"No Parking","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e8","thu",1140,1215,6,"Velvet Modem","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e9","thu",1140,1215,7,"Dead Ringers Club","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e10","thu",1140,1215,8,"The Rusty Ferry","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e11","thu",1140,1215,9,"Banjo Hotel","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e12","thu",1140,1215,11,"Las Golondrinas","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e13","thu",1140,1215,12,"Kenton Kings","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e14","thu",1140,1215,13,"Nell Ashby","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e15","thu",1140,1215,14,"Marisol Dupree Quartet","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e16","thu",1140,1215,15,"DJ Fernhill","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e17","thu",1140,1215,16,"Burnside Burnouts","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e18","thu",1140,1215,17,"Paper Seasons","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e19","thu",1140,1215,19,"Mount Hood Avalanche","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e20","thu",1260,1335,0,"June Ferrier","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e21","thu",1260,1335,1,"Cumbia del Río","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e22","thu",1260,1335,2,"Glass Orchard","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e23","thu",1260,1335,3,"Tilly Marsh","Music","Indie & Dream Pop","Visiting","Indie camp, curator invited (e.g. a local music festival)",""],["e24","thu",1260,1335,4,"Odessa Grant","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e25","thu",1260,1335,5,"Static Raccoons","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e26","thu",1260,1335,6,"Ayo Lumen","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e27","thu",1260,1335,7,"Gutter Glitter","Music","Punk & Garage","Visiting","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e28","thu",1260,1335,8,"The Willamette Weepers","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""],["e29","thu",1260,1335,9,"Moss Hours","Music","Indie & Dream Pop","Visiting","Indie camp, curator invited (e.g. a local music festival)",""],["e30","thu",1260,1335,11,"Sabor Eastside","Music","Latin & Global","Visiting","Global camp, curator invited (e.g. a cultural heritage group)",""],["e31","thu",1260,1335,12,"The Willamette Weepers","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e32","thu",1260,1335,13,"Velcro Teeth","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e33","thu",1260,1335,14,"The Albina Six","Music","Jazz & Blues","Visiting","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e34","thu",1260,1335,15,"Soft Circuit","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e35","thu",1260,1335,16,"Rain City Cipher","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e36","thu",1260,1335,17,"Lantern Creek","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e37","thu",1260,1335,19,"Static Raccoons","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e38","fri",720,750,10,"Daily Camp Roll Call","Roll Call","","","","The daily address from the main stage, broadcast to every venue: community voices, today's picks and where help is needed."],["e39","fri",780,900,4,"Shop Talk: Making a living in music in Portland","Shop Talk","","","","Panel on pay, touring and staying in Portland. Open to all wristbands."],["e40","fri",840,1020,16,"All-ages open mic: brand-new artists","Music","Open mic","Local","New-artist stage, curated by local open-mic hosts","Sign up at the door. Ten-minute sets."],["e41","fri",960,1080,1,"Art Camp: Gig poster live print","Art Camp","","","","Local printmakers pull festival posters live. Take one home."],["e42","fri",1080,1155,18,"Kenton Kings","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e43","fri",1140,1215,0,"Bridgetown Brass","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e44","fri",1140,1215,1,"Cedar Smoke Revival","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e45","fri",1140,1215,2,"Night Ferries","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e46","fri",1140,1215,3,"Pale Lantern","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e47","fri",1140,1215,4,"Kora Collective","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e48","fri",1140,1215,5,"Iron Cascade","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e49","fri",1140,1215,6,"Kenton Kings","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e50","fri",1140,1215,7,"Grave Garden","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e51","fri",1140,1215,8,"The Willamette Weepers","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e52","fri",1140,1215,9,"Moss Hours","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e53","fri",1140,1215,11,"Sunset Trolley","Music","Soul & Funk","Local","Soul camp, curator invited",""],["e54","fri",1140,1215,12,"Hollis & the Hay Bales","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e55","fri",1140,1215,13,"Dead Ringers Club","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e56","fri",1140,1215,14,"Marisol Dupree Quartet","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e57","fri",1140,1215,15,"Deja Velour","Music","Soul & Funk","Local","Soul camp, curator invited",""],["e58","fri",1140,1215,16,"Rain City Cipher","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e59","fri",1140,1215,17,"Nell Ashby","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e60","fri",1140,1215,19,"Jules Monroe","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e61","fri",1260,1335,0,"Slow Pour Blues Band","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e62","fri",1260,1335,1,"Banjo Hotel","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""],["e63","fri",1260,1335,2,"Glass Orchard","Music","Indie & Dream Pop","Visiting","Indie camp, curator invited (e.g. a local music festival)",""],["e64","fri",1260,1335,3,"Tilly Marsh","Music","Indie & Dream Pop","Visiting","Indie camp, curator invited (e.g. a local music festival)",""],["e65","fri",1260,1335,4,"Low Water Trio","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e66","fri",1260,1335,5,"Velcro Teeth","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e67","fri",1260,1335,6,"Ayo Lumen","Music","Hip-hop & R&B","Visiting","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e68","fri",1260,1335,7,"Mount Hood Avalanche","Music","Metal & Heavy","Visiting","Heavy camp, curator invited",""],["e69","fri",1260,1335,8,"Hollis & the Hay Bales","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e70","fri",1260,1335,9,"Lantern Creek","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e71","fri",1260,1335,11,"Rosa & the Reverbs","Music","Soul & Funk","Visiting","Soul camp, curator invited",""],["e72","fri",1260,1335,12,"June Ferrier","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""],["e73","fri",1260,1335,13,"Gutter Glitter","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e74","fri",1260,1335,14,"The Albina Six","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e75","fri",1260,1335,15,"Tidepool Sound System","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e76","fri",1260,1335,16,"Burnside Burnouts","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e77","fri",1260,1335,17,"The Rusty Ferry","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""],["e78","fri",1260,1335,19,"Iron Cascade","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e79","sat",540,600,18,"Wellness Camp: Morning yoga with live strings","Wellness Camp","","","","Gentle yoga set to a live string trio."],["e80","sat",600,780,18,"Kids Camp: Instrument Petting Zoo","Kids Camp","","","","Try a cello, a drum kit and a theremin. Run with youth music nonprofits."],["e81","sat",660,1080,10,"Flea & Merch Market","Makers Market","","","","Merch from every festival band plus Portland's pop-up makers and zine tables."],["e82","sat",660,960,18,"Brew & Cider Camp","Brew Camp","","","","Oregon breweries, cideries and wineries pour side by side; meet the makers."],["e83","sat",720,750,10,"Daily Camp Roll Call","Roll Call","","","","The daily address from the main stage, broadcast to every venue: community voices, today's picks and where help is needed."],["e84","sat",780,900,11,"Shop Talk: Running a small venue","Shop Talk","","","","Venue owners on costs, booking and what a festival week does for them."],["e85","sat",900,975,18,"The Willamette Weepers","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""],["e86","sat",1050,1125,18,"Rosa & the Reverbs","Music","Soul & Funk","Local","Soul camp, curator invited",""],["e87","sat",1110,1185,0,"Odessa Grant","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e88","sat",1110,1185,1,"Cumbia del Río","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e89","sat",1110,1185,2,"DJ Fernhill","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e90","sat",1110,1185,12,"Night Ferries","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e91","sat",1110,1185,15,"Pocket Science","Music","Soul & Funk","Local","Soul camp, curator invited",""],["e92","sat",1110,1185,19,"No Parking","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e93","sat",1140,1215,3,"Tilly Marsh","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e94","sat",1140,1215,4,"Kora Collective","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e95","sat",1140,1215,5,"Mount Hood Avalanche","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e96","sat",1140,1215,6,"Kenton Kings","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e97","sat",1140,1215,7,"Grave Garden","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e98","sat",1140,1215,8,"Banjo Hotel","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e99","sat",1140,1215,9,"Moss Hours","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e100","sat",1140,1215,11,"The Mighty Overcoats","Music","Soul & Funk","Local","Soul camp, curator invited",""],["e101","sat",1140,1215,13,"Burnside Burnouts","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e102","sat",1140,1215,14,"Bridgetown Brass","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e103","sat",1140,1215,16,"Ayo Lumen","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e104","sat",1140,1215,17,"Cedar Smoke Revival","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e105","sat",1170,1245,18,"Tilly Marsh","Music","Indie & Dream Pop","Visiting","Indie camp, curator invited (e.g. a local music festival)",""],["e106","sat",1230,1305,0,"June Ferrier","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e107","sat",1230,1305,1,"Las Golondrinas","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e108","sat",1230,1305,2,"Paper Seasons","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e109","sat",1230,1320,10,"Flagship show: headliner TBA","Music","Indie & Dream Pop","Visiting","Booked by the festival producer","The one show with a small reserved area, for disabled and elder guests only."],["e110","sat",1230,1305,12,"Glass Orchard","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e111","sat",1230,1305,15,"Soft Circuit","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e112","sat",1230,1305,19,"Jules Monroe","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e113","sat",1260,1335,3,"Paper Seasons","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e114","sat",1260,1335,4,"Cumbia del Río","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e115","sat",1260,1335,5,"Iron Cascade","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e116","sat",1260,1335,6,"Velvet Modem","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e117","sat",1260,1335,7,"Static Raccoons","Music","Punk & Garage","Visiting","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e118","sat",1260,1335,8,"Lantern Creek","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e119","sat",1260,1335,9,"Pale Lantern","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e120","sat",1260,1335,11,"Sabor Eastside","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e121","sat",1260,1335,13,"Dead Ringers Club","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e122","sat",1260,1335,14,"Slow Pour Blues Band","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e123","sat",1260,1335,16,"Rain City Cipher","Music","Hip-hop & R&B","Visiting","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e124","sat",1260,1335,17,"Night Ferries","Music","Indie & Dream Pop","Visiting","Indie camp, curator invited (e.g. a local music festival)",""],["e125","sun",540,600,18,"Wellness Camp: Sound bath by the river","Wellness Camp","","","","Slow start to the last day."],["e126","sun",600,780,18,"Kids Camp: Junior Roadies","Kids Camp","","","","Kids run a real soundcheck with festival crew."],["e127","sun",660,1020,10,"Flea & Merch Market","Makers Market","","","","Last day of the market; poster and merch design contest winners on display."],["e128","sun",660,960,18,"Brew & Cider Camp","Brew Camp","","","","Day two of the tasting village, with a homebrew demo at 1pm."],["e129","sun",720,750,10,"Daily Camp Roll Call","Roll Call","","","","The daily address from the main stage, broadcast to every venue: community voices, today's picks and where help is needed."],["e130","sun",840,915,18,"Sabor Eastside","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e131","sun",960,1035,18,"Low Water Trio","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e132","sun",1110,1185,0,"The Rusty Ferry","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e133","sun",1110,1185,1,"Las Golondrinas","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e134","sun",1110,1185,2,"Tidepool Sound System","Music","Electronic","Local","Electronic camp, curator invited (e.g. a local DJ collective)",""],["e135","sun",1110,1185,12,"Nell Ashby","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e136","sun",1110,1185,15,"Deja Velour","Music","Soul & Funk","Local","Soul camp, curator invited",""],["e137","sun",1110,1185,18,"Hollis & the Hay Bales","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""],["e138","sun",1110,1185,19,"Grave Garden","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e139","sun",1140,1215,3,"Moss Hours","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e140","sun",1140,1215,4,"Cumbia del Río","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e141","sun",1140,1215,5,"Mount Hood Avalanche","Music","Metal & Heavy","Local","Heavy camp, curator invited",""],["e142","sun",1140,1215,6,"Kenton Kings","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e143","sun",1140,1215,7,"No Parking","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e144","sun",1140,1215,8,"Nell Ashby","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e145","sun",1140,1215,9,"June Ferrier","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e146","sun",1140,1215,11,"Sabor Eastside","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e147","sun",1140,1215,13,"Lantern Creek","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e148","sun",1140,1215,14,"Marisol Dupree Quartet","Music","Jazz & Blues","Local","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e149","sun",1140,1215,16,"Rain City Cipher","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e150","sun",1140,1215,17,"Pale Lantern","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e151","sun",1230,1305,0,"The Willamette Weepers","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e152","sun",1230,1305,1,"Hollis & the Hay Bales","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""],["e153","sun",1230,1305,2,"Glass Orchard","Music","Indie & Dream Pop","Local","Indie camp, curator invited (e.g. a local music festival)",""],["e154","sun",1230,1305,12,"Jules Monroe","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e155","sun",1230,1305,15,"Sunset Trolley","Music","Soul & Funk","Visiting","Soul camp, curator invited",""],["e156","sun",1230,1305,19,"Gutter Glitter","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e157","sun",1260,1335,3,"Velcro Teeth","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e158","sun",1260,1335,4,"Las Golondrinas","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e159","sun",1260,1335,5,"Dead Ringers Club","Music","Punk & Garage","Visiting","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e160","sun",1260,1335,6,"Ayo Lumen","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e161","sun",1260,1335,7,"Static Raccoons","Music","Punk & Garage","Local","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e162","sun",1260,1335,8,"The Rusty Ferry","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e163","sun",1260,1335,9,"Cedar Smoke Revival","Music","Folk & Americana","Local","Folk camp, curator invited (e.g. a partner folk festival)",""],["e164","sun",1260,1335,11,"Kora Collective","Music","Latin & Global","Local","Global camp, curator invited (e.g. a cultural heritage group)",""],["e165","sun",1260,1335,13,"Burnside Burnouts","Music","Punk & Garage","Visiting","Punk camp, curator invited (e.g. an all-ages DIY collective)",""],["e166","sun",1260,1335,14,"The Albina Six","Music","Jazz & Blues","Visiting","Jazz & Blues camp, curator invited (e.g. a partner jazz festival)",""],["e167","sun",1260,1335,16,"Jules Monroe","Music","Hip-hop & R&B","Local","Hip-hop camp, curator invited (e.g. a community radio show)",""],["e168","sun",1260,1335,17,"Banjo Hotel","Music","Folk & Americana","Visiting","Folk camp, curator invited (e.g. a partner folk festival)",""]],"PLAN":{"thu":["e11","e33"],"fri":["e39","e41","e42","e64"],"sat":["e79","e82","e83","e85","e89","e109"],"sun":["e127","e131","e154"]},"HOT":["e64","e89"],"FR":[{"n":"Maya","c":"#B5532F","it":{"thu":["e9","e22"],"fri":["e48","e64"],"sat":["e92","e110"],"sun":["e138","e156"]}},{"n":"Leo","c":"#2F6E8F","it":{"thu":["e6","e30"],"fri":["e51","e65"],"sat":["e85","e89"],"sun":["e131","e137","e152"]}},{"n":"Rosa","c":"#7A5EA8","it":{"thu":["e16","e26"],"fri":["e42","e75"],"sat":["e86","e103","e112"],"sun":["e149","e155"]}}],"HOME":[479.4,371.9]};
+const GEO={"water":["M91.9 -231.2 L56.9 -18.8 L65.7 93.8 L91.9 175.0 L162.0 250.0 L271.5 318.8 L372.2 387.5 L429.1 450.0 L451.0 478.1 L483.8 518.8 L505.7 546.9 L512.3 575.0 L507.9 609.4 L503.5 640.6 L505.7 678.1 L516.6 693.8 L521.0 750.0 L512.3 812.5 L521.0 884.4 L527.6 956.2 L534.2 1031.2","M-65.7 -187.5 L109.5 -62.5 L218.9 0.0 L372.2 43.8 L547.3 81.3 L722.4 100.0 L853.8 118.8 L985.1 143.8 L1116.5 156.2"],"hills":"M-21.9 -31.2 L17.5 106.3 L43.8 187.5 L122.6 300.0 L227.7 418.7 L306.5 493.7 L341.5 568.7 L363.4 643.7 L385.3 718.7 L415.9 812.5 L415.9 937.5 L415.9 1031.2 L-21.9 1031.2","streets":[["I-5","m","M292.0 1010.0 L306.5 1003.1 L392.3 935.0 L419.0 906.9 L433.5 904.4 L458.4 908.7 L469.4 902.5 L471.5 893.1 L465.4 865.6 L463.7 804.4 L466.7 797.5 L481.6 779.4 L487.3 764.4 L490.4 709.4 L487.3 694.4 L487.7 687.5 L514.9 662.5 L518.0 656.9 L513.6 632.5 L523.7 580.6 L524.5 518.8 L519.3 502.5 L496.9 464.4 L470.2 431.3 L466.3 421.9 L466.3 206.3 L440.5 114.4 L441.3 101.3 L451.8 53.1 L481.2 -19.4"],["Columbia Blvd","p","M927.3 326.3 L927.8 323.7 L920.8 321.9 L915.5 316.3 L841.5 296.3 L735.1 274.4 L677.3 258.8 L583.2 229.4 L507.9 198.8 L472.0 192.5 L455.8 193.1 L299.5 131.9 L225.9 122.5 L191.3 92.5 L118.2 46.3 L98.1 18.1 L93.3 -3.7 L87.1 -9.4 L78.8 -11.9"],["I-205","m","M972.9 463.8 L963.2 515.6 L961.0 546.9 L961.0 733.1 L957.5 801.3 L960.2 908.1 L955.4 926.9 L939.2 953.1 L931.7 969.4 L927.3 991.3 L927.8 1011.9 M973.7 333.1 L958.0 350.6 L952.7 366.3 L957.1 384.4 L969.4 399.4"],["Lombard St","p","M392.3 236.9 L329.7 235.6 L231.2 184.4 L156.3 158.8 L149.7 161.3 M917.7 326.9 L851.6 326.3 L807.8 300.0 L734.7 282.5 L570.5 236.3 L395.8 236.9 M120.0 138.1 L106.8 118.1 L106.8 113.7 L73.1 31.9 L76.2 23.8 L97.2 15.0"],["I-84","m","M546.0 558.1 L567.0 544.4 L596.8 533.7 L655.9 527.5 L662.0 523.8 L672.1 509.4 L681.7 505.0 L730.7 519.4 L760.1 543.8 L776.3 548.1 L793.4 543.8 L850.3 501.9 L863.0 496.9 L878.7 498.1 L919.0 518.8 L932.2 522.5 L951.4 520.6 L967.6 511.2"],["US 26","m","M-8.8 647.5 L44.7 673.1 L89.8 683.1 L136.6 681.9 L194.8 665.0 L230.7 664.4 L253.5 659.4 L262.7 661.2 L279.3 671.3 L306.5 678.8 L330.1 672.5 L343.3 650.6 L361.7 638.1 L375.7 620.6 L384.0 619.4 L409.8 626.2"],["Powell Blvd","p","M545.5 708.8 L565.7 710.0 L612.5 722.5 L634.9 731.3 L669.4 738.7 L727.2 734.4 L957.5 735.6 L972.9 739.4"],["Marine Drive","p","M1026.7 246.2 L978.1 203.1 L932.6 168.8 L867.4 131.3 L814.8 106.3 L704.9 90.0 L599.0 92.5 L570.5 88.8 L548.6 97.5 L525.0 86.9 L453.2 71.9 M299.0 -15.6 L317.4 -14.4 L355.5 9.4 M445.3 65.0 L433.9 47.5 L371.7 20.0 L359.9 11.9"],["MLK Jr Blvd","p","M540.7 490.6 L539.9 435.0 L539.4 661.9 L542.9 671.3 L543.8 709.4 M539.9 435.0 L540.7 205.6 L507.5 124.4 L469.4 83.8 L445.3 65.0"],["82nd Ave","p","M927.3 217.5 L921.6 226.9 L912.0 231.9 L908.1 238.1 L907.6 336.9 L904.1 343.1 L902.8 421.3 L901.5 596.3 L903.3 735.0 L901.5 939.4 L901.5 1001.9"],["I-405","m","M489.5 726.9 L489.1 713.1 L483.8 689.4 L478.1 685.6 L458.9 682.5 L450.1 678.1 L427.3 656.3 L419.0 638.8 L420.3 626.9 L435.2 585.0 L430.4 563.8 L430.0 503.1 L466.3 458.8"],["McLoughlin Blvd","p","M631.4 1006.9 L642.3 936.9 L625.7 837.5 L615.6 817.5 L589.8 798.1 L566.6 773.1 L553.0 741.2 L544.2 708.1"],["Burnside St","p","M339.3 569.4 L360.8 567.5 L383.1 572.5 L428.2 575.6 L492.6 573.8 L535.0 575.0 L687.0 575.6 L709.3 571.9 L727.7 576.3 L736.9 574.4 L837.6 574.4 L976.4 574.4"],["Saint Helens Road","p","M-13.1 81.9 L8.8 126.3 L20.6 143.8 L25.0 150.0 L71.8 193.1 L98.1 228.7 L133.1 283.1 L203.6 356.3 L226.4 375.0 L269.7 432.5 L295.5 472.5 L303.0 477.5 L311.3 479.4"],["SR 14","m","M757.0 -1.2 L774.5 0.0 L808.7 11.3 L849.8 17.5 L980.3 56.9"],["Division St","p","M570.1 688.1 L894.1 686.2 L912.4 690.0 L967.6 691.3"],["Beaverton Hillsdale Hwy","p","M384.9 856.2 L338.0 833.7 L324.9 831.2 L287.7 810.0 L261.4 806.3 L248.3 800.0 L197.0 799.4 L176.4 799.4 L148.4 805.6 L-2.6 803.1"],["Barbur Blvd","p","M294.2 1001.2 L315.2 988.1 L344.1 965.0 L420.3 903.1 L428.6 900.0 L450.5 900.0 L457.5 896.3 L462.8 886.9 L456.7 821.9 L448.3 800.0 L447.9 788.8 L450.5 783.8 L467.6 775.0 L473.3 765.6 L471.5 751.9 L460.2 725.0 L451.0 701.9 L451.0 686.9"],["Sandy Blvd","p","M570.9 580.0 L583.2 571.2 L696.6 508.8 L701.0 505.6 L746.9 477.5 L967.6 353.8"],["Glisan St","p","M378.7 555.0 L500.0 550.6 M710.6 552.5 L968.1 554.4"],["Broadway","p","M443.5 676.9 L436.1 668.1 L435.6 665.0 L471.1 575.0 L470.2 531.9 L496.1 511.9 L511.0 499.4 L655.9 498.8 L709.3 498.8"],["Terwilliger Blvd","p","M440.9 686.2 L440.0 693.1 L426.5 701.9 L430.4 703.7 L444.0 701.2 L449.7 716.3 L447.9 723.1 L454.0 726.9 L458.0 739.4 L448.8 749.4 L453.6 758.1 L451.8 769.4 L445.3 771.9 L432.1 768.8 L428.6 770.6 L435.2 788.8 L434.8 800.6 L444.4 808.8 L439.1 818.1 L445.3 826.3 L446.2 832.5 L443.5 840.6 L430.0 840.0 L428.2 846.3 L438.3 851.2 L440.5 855.6 L440.5 865.0 L435.6 871.9 L441.8 880.0 L435.6 890.6 L431.7 912.5 L444.4 928.1 L444.0 942.5 L437.8 950.0 L437.8 988.7 L443.1 1002.5 L448.8 1006.9"],["Macadam Ave","p","M545.1 1010.6 L511.4 958.1 L505.3 928.7 L498.7 916.3 L497.4 889.4 L495.2 863.8 L479.4 801.3 L490.8 771.3 L491.3 723.1"],["Airport Way","p","M840.6 170.6 L848.1 181.3 L861.2 189.4 L883.1 186.9 L987.8 245.0"],["Halsey St","p","M701.0 505.6 L892.7 508.8 L904.6 502.5 L916.4 508.8 L950.5 510.0 L964.6 505.6 L973.3 507.5"],["Johnson Creek Blvd","p","M679.5 952.5 L692.7 953.8 L706.2 963.7 L727.7 969.4 L735.1 966.2 L736.4 958.8 L746.1 961.9 L817.0 993.8 L863.0 994.4 L877.0 987.5 L947.0 989.4"],["C\u00e9sar Ch\u00e1vez Blvd","p","M710.6 848.8 L709.7 640.0 L710.6 555.0 L709.3 498.8"],["Foster Road","p","M760.1 733.8 L771.0 745.6 L812.6 776.2 L852.5 800.0 L908.5 829.4 L969.8 853.7"],["Naito Parkway","p","M469.8 747.5 L470.2 680.0 L472.9 660.0 L479.4 643.1 M481.2 533.1 L434.8 491.9"],["Hawthorne Bridge","p","M543.8 641.9 L511.8 640.6 L485.6 630.6 L481.2 625.0"],["Grand Ave","p","M544.2 708.1 L544.2 495.0 L540.7 490.6"],["Woodstock Blvd","p","M659.4 851.2 L668.1 848.1 L688.3 847.5 L765.8 848.8 L943.1 848.8 L969.8 857.5"],["Vancouver Ave","p","M513.6 503.8 L512.3 373.8 L509.2 326.9"],["Morrison Bridge","p","M544.2 615.6 L521.0 615.0 L511.0 609.4 L496.9 604.4 L486.9 598.1"],["Stark St","p","M867.4 597.5 L920.3 599.4 L971.1 599.4"],["Saint Johns Bridge","p","M71.8 198.8 L122.6 163.8"],["Ross Island Bridge","p","M484.2 715.6 L545.5 708.8"]],"rail":[["MAX Blue","#1F5BA8","M1025.0 577.5 L968.1 576.3 L970.7 531.9 L967.2 520.6 L924.7 518.8 L874.8 495.6 L852.9 498.1 L795.5 540.6 L777.2 546.3 L760.5 541.9 L733.4 518.1 L679.1 502.5 L651.1 526.9 L521.5 530.0 L514.5 541.3 L497.8 554.4 L497.8 580.6 L487.7 607.5 L419.9 581.9 L415.1 583.1 L403.7 606.2 L373.9 598.8 L358.1 626.2 L311.3 650.6 L203.2 657.5 L142.7 677.5 L111.2 681.9 L60.4 675.6 L12.3 653.1 L10.1 658.1 L21.5 665.6 L21.9 674.4 L7.9 691.9 L-24.5 719.4 L-34.2 760.0 L-43.8 766.9 L-65.2 766.9"],["MAX Red","#C8202F","M965.4 517.5 L977.7 467.5 L977.2 451.3 L983.8 421.9 L978.6 407.5 L958.4 384.4 L954.0 365.0 L962.4 347.5 L999.1 307.5 L1000.0 272.5 L961.5 256.3 L951.9 229.4 L945.3 222.5 L884.9 188.7 L863.4 191.3 L847.6 182.5 L840.2 171.2"],["MAX Green","#008342","M935.2 1051.3 L923.4 988.1 L930.0 966.2 L954.0 925.0 L958.4 909.4 L954.9 849.4 L959.3 758.1 L955.8 705.6 L957.1 680.6 L964.6 663.1 L965.0 577.5 L970.7 531.9 M479.4 547.5 L479.9 576.3 L446.6 663.1"],["MAX Yellow","#E2A30B","M517.5 534.4 L492.1 508.1 L484.2 491.9 L482.9 475.0 L472.4 465.0 L470.7 439.4 L455.3 423.8 L455.3 385.0 L449.7 370.6 L451.0 206.9 L430.0 190.0 L433.5 126.3 L441.8 81.3 L433.0 68.8 L435.6 60.0"],["MAX Orange","#D05F27","M479.0 551.9 L479.9 576.3 L445.3 666.2 L477.7 670.0 L493.0 703.7 L504.8 699.4 L527.2 678.1 L547.3 678.8 L591.5 713.1 L598.1 723.1 L598.1 800.6 L617.8 817.5 L628.3 837.5 L643.2 926.2 L642.7 948.1 L648.0 955.0 L653.7 992.5 L649.7 1038.1 L644.1 1060.0"],["Streetcar NS","#8B9E2B","M454.5 647.5 L435.2 635.0 L454.9 581.9 L452.7 521.9 L379.2 523.1 L377.9 531.2 L448.8 531.9 L450.5 580.0 L432.1 628.7 L455.3 638.1 L453.6 646.2 L456.2 653.1 L473.7 660.0 L475.5 671.9 L488.2 675.6 L486.0 685.6 L496.1 711.9 L495.2 756.2 L499.1 755.6 L500.4 725.0 L496.1 723.1 L495.2 707.5 L486.4 685.6 L488.6 675.6 L475.5 671.9 L474.6 660.0 L456.7 653.1 L454.5 648.1"]],"hoods":[["St. Johns",162.0,134.4],["Kenton",394.1,153.1],["Mississippi",420.3,378.1],["Alberta",634.9,378.1],["Hollywood",711.5,468.8],["Pearl",433.5,528.1],["Old Town",472.9,546.9],["Downtown",420.3,640.6],["Central Eastside",575.8,665.6],["Hawthorne",739.9,665.6],["Montavilla",884.4,596.9],["Sellwood",634.9,931.2],["Northwest",332.8,493.7],["West Hills",218.9,706.2]],"bridges":[[45.5855,-122.7645,90],[45.5385,-122.682,40],[45.532,-122.6745,40],[45.5275,-122.6695,20],[45.523,-122.668,0],[45.5175,-122.669,0],[45.5125,-122.67,0],[45.5065,-122.6695,0],[45.504,-122.667,0],[45.4645,-122.6645,0]]};
+const {V,E,HOT,FR,HOME}=DATA;
+const DAYS=[["thu","Thu","Sep 14"],["fri","Fri","Sep 15"],["sat","Sat","Sep 16"],["sun","Sun","Sep 17"]];
+const PRESETS=[["fri",1125,"6:45pm","Doors open Friday","Rooms start to fill; your first alert fires"],["sat",720,"Noon","Daily Camp Roll Call","Live broadcast banner on every phone"],["sat",1145,"7:05pm","A room sells out","Crystal Ballroom fills; the app reroutes you"],["fri",1270,"9:10pm","Peak night","Most rooms busy; friends spread across town"],["sun",975,"4:15pm","Sunday in the park","Waterfront stage at its biggest"],["thu",1200,"8:00pm","Opening night","A quieter first evening"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const EV={};E.forEach(e=>EV[e[0]]=e);
+// e = [id,day,start,end,venue,title,camp,genre,origin,curator,desc]
+const st={day:"sat",t:1145,tab:"now",sel:null,filter:"all",playing:false,speed:10,sheet:null};
+let plan=store.get("sd-app-plan",null)||JSON.parse(JSON.stringify(DATA.PLAN));
+const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;const ap=h>=12?"pm":"am";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+ap};
+const fmtShort=m=>{let h=Math.floor(m/60)%24,mm=m%60;const ap=h>=12?"pm":"am";h=h%12||12;return mm?`${h}:${String(mm).padStart(2,"0")}${ap}`:`${h}${ap}`};
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const dayEv=d=>E.filter(e=>e[1]===d);
+// capacity model
+function draw(e){
+  if(HOT.includes(e[0]))return 1.3;
+  if(e[6]==="Roll Call")return .55;if(e[5].startsWith("Flagship"))return 1.05;
+  if(e[6]!=="Music")return .35+(hash(e[0])%30)/100;
+  let d=.5+(hash(e[0])%45)/100; if(e[8]==="Visiting")d+=.18; if(V[e[4]].s==="Park stage")d*=.75; return Math.min(d,1.12);
+}
+function occ(vi,t,day){
+  let best=0,cur=null,nxt=null;
+  for(const e of E){if(e[1]!==day||e[4]!==vi)continue;
+    const [s,en]=[e[2],e[3]],D=draw(e);let o=0;
+    if(t>=s-60&&t<s)o=D*.6*(t-(s-60))/60;
+    else if(t>=s&&t<s+25)o=D*(.6+.4*(t-s)/25);
+    else if(t>=s+25&&t<en)o=D;
+    else if(t>=en&&t<en+30)o=D*(1-(t-en)/30)*.8;
+    if(o>best)best=o;
+    if(t>=s&&t<en)cur=e;
+    if(s>t&&(!nxt||s<nxt[2]))nxt=e;}
+  return {p:best,cur,nxt};
+}
+function status(o){ if(o.cur||o.p>.05){ if(o.p>=1)return["full","At capacity"]; if(o.p>=.8)return["fill","Filling up"]; if(!o.cur)return["soon","Doors open"]; return["","Room for you"]} return["closed",o.nxt?"Doors "+fmtShort(o.nxt[2]-60):"Closed"]}
+const inside=(vi,o)=>Math.round(Math.min(o.p,1)*V[vi].c);
+const lineMin=o=>o.p>=1?Math.round((o.p-1)*60+8):0;
+// geography
+const KM=56.3;
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])/KM}
+function travel(a,b){const km=dist(a,b);if(km<0.9)return [Math.max(3,Math.round(km*13)),"walk"];return [Math.round(7+km*3.4),"TriMet"]}
+const vxy=vi=>[V[vi].x,V[vi].y];
+function whereAt(ids,t,day,home){
+  const evs=ids.map(i=>EV[i]).filter(Boolean).sort((a,b)=>a[2]-b[2]);
+  let prev=null;
+  for(const e of evs){
+    if(t>=e[2]&&t<e[3])return {xy:vxy(e[4]),at:e,moving:false};
+    if(t<e[2]){const from=prev?vxy(prev[4]):home;const leave=e[2]-35;
+      if(t>=leave){const f=(t-leave)/35;const to=vxy(e[4]);return {xy:[from[0]+(to[0]-from[0])*f,from[1]+(to[1]-from[1])*f],to:e,moving:true}}
+      return {xy:from,at:prev&&t<prev[3]+20?prev:null,idle:true,next:e}}
+    prev=e;}
+  return {xy:prev?vxy(prev[4]):home,idle:true,done:!!prev};
+}
+const me=()=>whereAt(plan[st.day]||[],st.t,st.day,HOME);
+// notifications
+function notes(day,t){
+  const out=[];
+  for(const id of plan[day]||[]){const e=EV[id];if(!e)continue;
+    const tt=e[2]-20;if(tt<=t){const o=occ(e[4],tt,day);out.push({t:tt,k:"plan",e,title:`${e[5]} starts in 20 min`,body:`${V[e[4]].n} · ${Math.round(Math.min(o.p,1)*100)}% full`});}
+    for(let m=e[2]-40;m<=Math.min(t,e[3]);m+=5){const o=occ(e[4],m,day);if(o.p>=1){out.push({t:m,k:"full",e,title:`${V[e[4]].n} is at capacity`,body:`Tap for shows with room nearby`});break}}}
+  if(t>=715){const rc=E.find(e=>e[1]===day&&e[6]==="Roll Call");if(rc)out.push({t:715,k:"rc",e:rc,title:"Roll Call in 5 minutes",body:"Live from Pioneer Courthouse Square, on every stage screen"});}
+  return out.sort((a,b)=>b.t-a.t);
+}
+// ---------- rendering ----------
+const ICON={now:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',friends:'<circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 15c2.6-.4 5 .8 6 4"/>',band:'<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M10 9h4"/>'};
+const TABS=[["now","Now"],["map","Map"],["plan","Plan"],["friends","Friends"],["band","Band"]];
+function tabs(){const n=notes(st.day,st.t).filter(x=>st.t-x.t<20).length;
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" ${st.tab===k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON[k]}</svg>${l}${k==="now"&&n?'<span class="dot"></span>':""}</button>`).join("")}
+function vcard(vi,o,extra=""){const [c,l]=status(o);const p=Math.round(Math.min(o.p,1)*100);
+  return `<button class="card" data-venue="${vi}"><div class="row"><span class="t">${esc(o.cur?o.cur[5]:V[vi].n)}</span><span class="pill ${c}">${l}</span></div>
+  <span class="m">${esc(V[vi].n)} · ${esc(V[vi].h)}${o.cur?" · until "+fmtShort(o.cur[3]):""}</span>
+  ${o.cur||o.p>.05?`<div class="bar"><i class="${c}" style="width:${p}%"></i></div><div class="row tiny"><span>${inside(vi,o).toLocaleString()} of ${V[vi].c.toLocaleString()} inside</span><span>${lineMin(o)?"Line ~"+lineMin(o)+" min":p+"%"}</span></div>`:""}${extra}</button>`}
+function nowView(){
+  const day=st.day,t=st.t,m=me();
+  const rc=E.find(e=>e[1]===day&&e[6]==="Roll Call");
+  let h=`<div class="hdr"><h2>${DAYS.find(d=>d[0]===day)[1]} · ${fmt(t)}</h2><small>Stumpdown day ${DAYS.findIndex(d=>d[0]===day)+1} of 4</small></div>`;
+  if(rc&&t>=rc[2]-15&&t<rc[3])h+=`<button class="banner" data-rc="1"><span class="live"></span><span><b>${t>=rc[2]?"Roll Call is live":"Roll Call at noon"}</b>Daily Camp Roll Call from Pioneer Courthouse Square. Tap to watch.</span></button>`;
+  const ns=notes(day,t).slice(0,3);
+  if(ns.length)h+=`<div class="sec"><h3>Alerts</h3>${ns.map(n=>`<button class="card alert ${n.k==="full"?"bad":""}" ${n.k==="full"?`data-alt="${n.e[0]}"`:n.k==="rc"?'data-rc="1"':`data-ev="${n.e[0]}"`}><span class="t">${esc(n.title)}</span><span class="m">${esc(n.body)} · ${fmt(n.t)}</span></button>`).join("")}</div>`;
+  // you
+  let you="";
+  if(m.at&&t<m.at[3])you=`You're at <b>${esc(V[m.at[4]].n)}</b> for ${esc(m.at[5])}.`;
+  else if(m.moving)you=`On your way to <b>${esc(V[m.to[4]].n)}</b>, ${travel(me().xy,vxy(m.to[4]))[0]} min out, riding free on TriMet.`;
+  else if(m.next){const [mins,mode]=travel(m.xy,vxy(m.next[4]));you=`Next on your plan: <b>${esc(m.next[5])}</b> at ${fmtShort(m.next[2])}, ${mins} min by ${mode}.`}
+  else if(m.done)you="That's your plan for today. Here's what's still going:";
+  else you="Nothing on your plan today yet. Star shows on the Plan tab.";
+  h+=`<div class="sec"><div class="card"><span class="m">${you}</span></div></div>`;
+  // on now
+  const on=V.map((v,i)=>[i,occ(i,t,day)]).filter(([i,o])=>o.cur).sort((a,b)=>dist(m.xy,vxy(a[0]))-dist(m.xy,vxy(b[0])));
+  h+=`<div class="sec"><h3>On now near you · ${on.length}</h3>${on.length?on.slice(0,6).map(([i,o])=>vcard(i,o,`<span class="tiny">${travel(m.xy,vxy(i)).join(" min · ")}</span>`)).join(""):'<div class="card"><span class="m">Nothing on right now. The next shows are below.</span></div>'}</div>`;
+  const soon=dayEv(day).filter(e=>e[2]>t&&e[2]<=t+60).sort((a,b)=>a[2]-b[2]);
+  h+=`<div class="sec"><h3>Starting in the next hour · ${soon.length}</h3>${soon.slice(0,6).map(evRow).join("")||'<div class="card"><span class="m">Nothing starts in the next hour.</span></div>'}</div>`;
+  return h;
+}
+function evRow(e){const on=(plan[st.day]||[]).includes(e[0]);const o=occ(e[4],st.t,st.day);const [c,l]=status(o);
+  return `<div class="evc"><button class="w" data-ev="${e[0]}" style="border:0;background:none;text-align:left;padding:0"><div class="t">${esc(e[5])}</div><div class="m">${fmtShort(e[2])} · ${esc(V[e[4]].n)} · ${esc(e[6]==="Music"?e[7]+(e[8]?" · "+e[8]:""):e[6])}</div></button>${st.t>=e[2]-60&&st.t<e[3]?`<span class="pill ${c}">${c==="full"?"Full":Math.round(Math.min(o.p,1)*100)+"%"}</span>`:""}<button class="star" data-star="${e[0]}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} plan">${on?"★":"☆"}</button></div>`}
+// map
+let vb=[350,255,410,470];const FIT=[400,170,470,610];
+function mapView(){
+  return `<div class="hdr"><h2>Festival map</h2><small>Door counts update live</small></div>
+  <div class="chips" role="group" aria-label="Map filter">${[["all","All venues"],["on","On now"],["room","Has room"],["aa","All ages"],["friends","Friends"]].map(([k,l])=>`<button class="chip" data-filter="${k}" aria-pressed="${st.filter===k}">${l}</button>`).join("")}</div>
+  <div class="mapwrap" id="mapwrap"><svg id="msvg" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid slice" aria-label="Map of festival venues">${base()}</svg><div class="pins" id="pins"></div>
+  <div class="mapbtns"><button data-z="0.7" aria-label="Zoom in">+</button><button data-z="1.4" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Show all venues" style="font-size:12px">ALL</button></div>
+  <div class="legend"><span><i style="background:var(--forest)"></i>Room</span><span><i style="background:var(--amber)"></i>Filling</span><span><i style="background:var(--rust)"></i>Full</span><span><i style="background:#2f7bd6"></i>You</span></div></div>
+  <div class="sec" id="maplist"></div>`}
+let BASE="";
+function base(){if(BASE)return BASE;let s=`<rect x="0" y="0" width="1000" height="1000" fill="#FBF5E6"/><path d="${GEO.hills} Z" fill="#dfe3c4" opacity=".8"/>`;
+  for(const w of GEO.water)s+=`<path d="${w}" fill="none" stroke="#9fc3c4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(const [n,c,d] of GEO.streets)s+=`<path d="${d}" fill="none" stroke="${c==="m"?"#d6c49c":"#e2d3b0"}" stroke-width="${c==="m"?3:1.6}" stroke-linecap="round"/>`;
+  for(const [n,c,d] of GEO.rail)s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" opacity=".75"/>`;
+  for(const [n,x,y] of GEO.hoods)s+=`<text x="${x}" y="${y}" font-family="Bebas Neue" font-size="9" letter-spacing="1" fill="#6B4A2E" opacity=".55" text-anchor="middle">${esc(n.toUpperCase())}</text>`;
+  return BASE=s}
+function placePins(){const wrap=$("mapwrap");if(!wrap)return;const r=wrap.getBoundingClientRect();
+  const s=Math.max(r.width/vb[2],r.height/vb[3]);const ox=(r.width-vb[2]*s)/2,oy=(r.height-vb[3]*s)/2;
+  const P=([x,y])=>[ox+(x-vb[0])*s,oy+(y-vb[1])*s];
+  const day=st.day,t=st.t;let h="";const list=[];
+  V.forEach((v,i)=>{const o=occ(i,t,day);const [c]=status(o);
+    if(st.filter==="on"&&!o.cur)return;if(st.filter==="room"&&!(o.cur&&o.p<.8))return;if(st.filter==="aa"&&!v.aa)return;
+    const [x,y]=P([v.x,v.y]);if(x<-30||y<-30||x>r.width+30||y>r.height+30){list.push([i,o]);return}
+    list.push([i,o]);
+    const active=o.cur||o.p>.05;const label=!active?"":c==="full"?"Full":Math.round(Math.min(o.p,1)*100)+"%";
+    h+=`<button class="pin ${active?c:"idle"} ${o.cur?"on":""} ${st.sel===i?"sel":""}" style="left:${x}px;top:${y}px" data-venue="${i}" aria-label="${esc(v.n)}: ${esc(status(o)[1])}">${label}</button>`});
+  if(st.filter!=="friends"||true){FR.forEach(f=>{const w=whereAt(f.it[day]||[],t,day,[V[0].x,V[0].y]);if(!(f.it[day]||[]).length)return;const [x,y]=P(w.xy);h+=`<button class="fr" style="left:${x}px;top:${y}px;background:${f.c}" data-friend="${esc(f.n)}" aria-label="${esc(f.n)}">${esc(f.n[0])}</button>`})}
+  const [yx,yy]=P(me().xy);h+=`<div class="you" style="left:${yx}px;top:${yy}px"></div>`;
+  $("pins").innerHTML=h;
+  if(st.filter==="friends"){$("maplist").innerHTML=friendCards();return}
+  const m=me();
+  $("maplist").innerHTML=`<h3>${st.filter==="room"?"Shows with room right now":"Venues"} · ${list.length}</h3>`+list.sort((a,b)=>(b[1].cur?1:0)-(a[1].cur?1:0)||dist(m.xy,vxy(a[0]))-dist(m.xy,vxy(b[0]))).slice(0,8).map(([i,o])=>vcard(i,o)).join("");
+}
+function setVB(n){const c=[vb[0]+vb[2]/2,vb[1]+vb[3]/2];vb=n;const s=$("msvg");if(s)s.setAttribute("viewBox",vb.join(" "));placePins()}
+function zoom(f){if(f==="fit"){setVB([...FIT]);return}const c=[vb[0]+vb[2]/2,vb[1]+vb[3]/2];const w=Math.max(90,Math.min(700,vb[2]*f)),h=w*vb[3]/vb[2];setVB([c[0]-w/2,c[1]-h/2,w,h])}
+function bindMap(){const w=$("mapwrap");if(!w)return;let drag=null;
+  w.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;drag={x:e.clientX,y:e.clientY,vb:[...vb]};w.setPointerCapture(e.pointerId)});
+  w.addEventListener("pointermove",e=>{if(!drag)return;const r=w.getBoundingClientRect();const s=Math.max(r.width/vb[2],r.height/vb[3]);setVB([drag.vb[0]-(e.clientX-drag.x)/s,drag.vb[1]-(e.clientY-drag.y)/s,vb[2],vb[3]])});
+  const up=()=>drag=null;w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up);
+  w.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.12:0.9)},{passive:false});
+  placePins()}
+// plan
+function planView(){const day=st.day,t=st.t;const mine=(plan[day]||[]).map(i=>EV[i]).filter(Boolean).sort((a,b)=>a[2]-b[2]);
+  let h=`<div class="hdr"><h2>My plan</h2><small>${mine.length} saved · ${DAYS.find(d=>d[0]===day)[1]}</small></div><div class="sec">`;
+  if(!mine.length)h+=`<div class="card"><span class="m">No shows saved for this day. Tap ☆ below.</span></div>`;
+  mine.forEach((e,k)=>{const o=occ(e[4],t,day);const [c,l]=status(o);const clash=mine.some((f,j)=>j!==k&&f[2]<e[3]&&e[2]<f[3]);const going=FR.filter(f=>(f.it[day]||[]).includes(e[0]));
+    h+=`<button class="card ${t>=e[3]?"past":""}" data-ev="${e[0]}"><div class="row"><span class="t">${fmtShort(e[2])} · ${esc(e[5])}</span>${t>=e[2]-60&&t<e[3]?`<span class="pill ${c}">${l}</span>`:t>=e[3]?'<span class="pill closed">Done</span>':""}</div><span class="m">${esc(V[e[4]].n)} · ${esc(V[e[4]].h)}${going.length?" · "+going.map(f=>f.n).join(", ")+" going":""}</span>${clash?'<span class="tiny" style="color:var(--rust)">Overlaps another show in your plan</span>':""}${c==="full"&&t<e[3]?'<span class="tiny" style="color:var(--rust)">At capacity: tap for shows with room</span>':""}</button>`});
+  h+=`</div><div class="sec"><h3>Full schedule</h3>`;
+  const by={};dayEv(day).forEach(e=>(by[e[2]]=by[e[2]]||[]).push(e));let drawn=false;
+  for(const k of Object.keys(by).map(Number).sort((a,b)=>a-b)){if(!drawn&&k>t){h+=`<div class="nowline">Now ${fmt(t)}</div>`;drawn=true}
+    h+=`<div class="slot ${k+75<t?"past":""}"><div class="tm">${fmtShort(k).replace(/am|pm/,"")}<small>${k>=720?"pm":"am"}</small></div><div class="ev">${by[k].map(evRow).join("")}</div></div>`}
+  return h+"</div>"}
+// friends
+function friendCards(){const day=st.day,t=st.t;return FR.map(f=>{const it=f.it[day]||[];const w=whereAt(it,t,day,[V[0].x,V[0].y]);
+  let s;if(!it.length)s="Not out today";else if(w.at&&t<w.at[3])s=`At ${V[w.at[4]].n} for ${w.at[5]}`;else if(w.moving)s=`Heading to ${V[w.to[4]].n} for ${fmtShort(w.to[2])}`;else if(w.next)s=`Next: ${w.next[5]} at ${V[w.next[4]].n}, ${fmtShort(w.next[2])}`;else s="Done for the night";
+  const shared=it.filter(i=>(plan[day]||[]).includes(i)).map(i=>EV[i]);
+  return `<div class="card"><div class="row" style="justify-content:flex-start;gap:10px"><span class="avatar" style="background:${f.c}">${esc(f.n[0])}</span><div style="flex:1"><div class="t">${esc(f.n)}</div><div class="m">${esc(s)}</div></div></div>${shared.length?`<span class="tiny">You're both going to <b>${esc(shared[0][5])}</b> at ${fmtShort(shared[0][2])}. Meet at the ${esc(V[shared[0][4]].n)} door?</span>`:""}</div>`}).join("")}
+function friendsView(){return `<div class="hdr"><h2>Friends</h2><small>Sharing location until 2am</small></div><div class="sec">${friendCards()}<div class="card"><span class="m">Friends see the shows you star and where you are, only while you share. Tag a show to find each other there.</span></div></div>`}
+// band
+function qr(seed){let s="";let x=hash(seed);for(let r=0;r<21;r++)for(let c=0;c<21;c++){x=(x*1103515245+12345)>>>0;const fin=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);const on=fin?((r%6===0||c%6===0||(r>1&&r<5&&c>1&&c<5)||(r<7&&c>13&&(r%6===0||(c-14)%6===0||(r>1&&r<5&&c>15&&c<19)))||(r>13&&c<7&&((r-14)%6===0||c%6===0||(r>15&&r<19&&c>1&&c<5))))):(x>>16)&1;if(on)s+=`<rect x="${c}" y="${r}" width="1" height="1"/>`}return `<svg width="150" height="150" viewBox="0 0 21 21" fill="#22301f" aria-label="Wristband code">${s}</svg>`}
+function bandView(){const day=st.day,t=st.t;const ent=(plan[day]||[]).map(i=>EV[i]).filter(e=>e&&e[2]<=t).length;
+  return `<div class="hdr"><h2>My wristband</h2><small>4-day pass</small></div><div class="wrist">${qr("stump")}<b>Stumpdown · 4-day pass</b><span class="tiny" style="color:#cfe0d3">Tap or scan at any door. First come, first served.</span></div>
+  <div class="sec"><div class="grid2"><div class="box"><span>Venues entered today</span><b>${ent}</b></div><div class="box"><span>TriMet</span><b>Free until 3am</b></div><div class="box"><span>Volunteer hours</span><b>6 of 12 earned</b></div><div class="box"><span>Day passes left today</span><b>${t<1080?"On sale":"Sold out"}</b></div></div>
+  <div class="card"><span class="t">Priority entry</span><span class="m">Elders and people with disabilities can turn on priority entry. Door staff see it when you scan; there is no VIP.</span></div>
+  <div class="card"><span class="t">Where your wristband money goes</span><span class="m">Local bands are paid a floor of $600 per set plus $100 per member. Crew are paid hourly.</span></div></div>`}
+// sheets
+function openSheet(html){$("sbody").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("on");st.sheet=html}
+function closeSheet(){$("sheet").classList.remove("open");$("scrim").classList.remove("on");st.sheet=null}
+function venueSheet(vi){st.sel=vi;const v=V[vi],o=occ(vi,st.t,st.day),[c,l]=status(o),p=Math.round(Math.min(o.p,1)*100);const [mins,mode]=travel(me().xy,vxy(vi));
+  const ev=o.cur||o.nxt;const on=ev&&(plan[st.day]||[]).includes(ev[0]);
+  return `<div class="row"><h4>${esc(v.n)}</h4><span class="pill ${c}">${l}</span></div><span class="m tiny">${esc(v.h)} · ${v.c.toLocaleString()} capacity · ${v.aa?"All ages":"21+"} · ${esc(v.s)}</span>
+  <div class="bar"><i class="${c}" style="width:${p}%"></i></div><div class="row tiny"><span>${inside(vi,o).toLocaleString()} inside now</span><span>${lineMin(o)?"Line ~"+lineMin(o)+" min":"No line"}</span></div>
+  <div class="grid2"><div class="box"><span>On now</span><b>${o.cur?esc(o.cur[5]):"Nothing"}</b></div><div class="box"><span>Up next</span><b>${o.nxt?esc(o.nxt[5])+" · "+fmtShort(o.nxt[2]):"Done today"}</b></div></div>
+  ${c==="full"?altList(vi):""}
+  <div class="row"><button class="btn" data-go="${vi}">Directions · ${mins} min ${mode==="walk"?"walk":"· free on TriMet"}</button>${ev?`<button class="btn ghost" data-star="${ev[0]}" aria-pressed="${on}" aria-label="Save ${esc(ev[5])}">${on?"★":"☆"}</button>`:""}</div>
+  <p class="tiny" style="margin:0">Step-free entrance and priority entry for elders and people with disabilities.</p>`}
+function altList(vi){const t=st.t,day=st.day,o0=occ(vi,t,day),g=o0.cur?o0.cur[7]:"";
+  const alts=V.map((v,i)=>[i,occ(i,t,day)]).filter(([i,o])=>i!==vi&&(o.cur||(o.nxt&&o.nxt[2]-t<=45))&&o.p<.8).sort((a,b)=>((b[1].cur||b[1].nxt)[7]===g)-((a[1].cur||a[1].nxt)[7]===g)||dist(vxy(vi),vxy(a[0]))-dist(vxy(vi),vxy(b[0]))).slice(0,3);
+  return `<div class="card alert bad"><span class="t">This room is full. Shows with room nearby:</span>${alts.map(([i,o])=>{const e=o.cur||o.nxt;return `<button class="evc" data-venue="${i}" style="background:#fff8ef"><span class="w"><span class="t" style="display:block">${esc(e[5])}</span><span class="m">${esc(V[i].n)} · ${o.cur?"on now":"starts "+fmtShort(e[2])} · ${travel(vxy(vi),vxy(i))[0]} min · ${Math.round(o.p*100)}% full</span></span></button>`}).join("")}</div>`}
+function evSheet(id){const e=EV[id],vi=e[4],o=occ(vi,st.t,st.day),[c,l]=status(o);const on=(plan[e[1]]||[]).includes(id);const going=FR.filter(f=>(f.it[e[1]]||[]).includes(id));const [mins,mode]=travel(me().xy,vxy(vi));
+  return `<span class="tiny">${fmtShort(e[2])}–${fmtShort(e[3])} · ${esc(e[6]==="Music"?e[7]:e[6])}${e[8]?" · "+esc(e[8])+" artist":""}</span><h4>${esc(e[5])}</h4><span class="m">${esc(V[vi].n)} · ${esc(V[vi].h)}</span>
+  ${st.t>=e[2]-60&&st.t<e[3]?`<div class="row"><div class="bar" style="flex:1"><i class="${c}" style="width:${Math.round(Math.min(o.p,1)*100)}%"></i></div><span class="pill ${c}">${l}</span></div>`:""}
+  ${e[9]?`<span class="tiny">${esc(e[9])}</span>`:""}${e[10]?`<p style="margin:0">${esc(e[10])}</p>`:""}
+  ${going.length?`<div class="row" style="justify-content:flex-start;gap:6px">${going.map(f=>`<span class="avatar" style="background:${f.c};width:28px;height:28px;font-size:12px">${esc(f.n[0])}</span>`).join("")}<span class="tiny">${going.map(f=>f.n).join(" and ")} going</span></div>`:""}
+  ${c==="full"&&st.t<e[3]?altList(vi):""}
+  <div class="row"><button class="btn" data-venue="${vi}">Venue · ${mins} min ${mode==="walk"?"walk":"on TriMet"}</button><button class="btn ghost" data-star="${id}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} plan">${on?"★":"☆"}</button></div>`}
+function rcSheet(){const live=st.t>=720&&st.t<750;return `<h4>Daily Camp Roll Call</h4><span class="m">Pioneer Courthouse Square · noon daily · on every venue screen and the webcast</span>
+  <div class="rc">${live?'<div class="meter">'+Array.from({length:24},(_,i)=>`<i style="animation-delay:${(i*37%9)/10}s"></i>`).join("")+'</div>':""}<span style="position:relative;font:600 13px Oswald">${live?'<span class="live" style="display:inline-block;margin-right:6px"></span>LIVE · community voices, today\'s picks, where help is needed':"Starts at noon. Set a reminder."}</span></div>
+  <div class="card"><span class="t">Today's asks</span><span class="m">Volunteers needed at the Kids Camp 1–3pm. Starday Tavern has room tonight. Ride TriMet; parking downtown is full.</span></div>`}
+// main render
+function render(keepScroll){const v=$("view"),sc=v.scrollTop;
+  $("stime").textContent=fmt(st.t);$("bigtime").textContent=fmt(st.t);$("slider").value=st.t;
+  document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day===st.day));
+  tabs();
+  if(st.tab==="map"&&$("mapwrap")&&keepScroll){placePins();}
+  else{v.innerHTML={now:nowView,map:mapView,plan:planView,friends:friendsView,band:bandView}[st.tab]();if(st.tab==="map")bindMap()}
+  if(keepScroll)v.scrollTop=sc;
+  if(st.sheetKind)refreshSheet();
+}
+function refreshSheet(){const k=st.sheetKind;if(!k)return;const sb=$("sbody"),sc=sb.scrollTop;sb.innerHTML=k[0]==="v"?venueSheet(k[1]):k[0]==="e"?evSheet(k[1]):rcSheet();sb.scrollTop=sc}
+function show(kind,arg){st.sheetKind=[kind,arg];openSheet(kind==="v"?venueSheet(arg):kind==="e"?evSheet(arg):rcSheet());if(st.tab==="map")placePins()}
+function hide(){st.sheetKind=null;st.sel=null;closeSheet();if(st.tab==="map")placePins()}
+// toast
+let lastT=null,toastTimer=null;
+function checkToast(prev,t){if(prev==null||t<=prev||t-prev>60)return;const n=notes(st.day,t).find(x=>x.t>prev&&x.t<=t);if(!n)return;
+  const el=$("toast");el.innerHTML=`<span style="font-size:18px">${n.k==="full"?"⚠":n.k==="rc"?"●":"♪"}</span><span><b>${esc(n.title)}</b>${esc(n.body)}</span>`;el.dataset.k=n.k;el.dataset.id=n.e[0];el.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("on"),4000)}
+function setTime(t,day){const prev=st.t;if(day&&day!==st.day){st.day=day;lastT=null;render(false);}st.t=Math.max(540,Math.min(1440,t));if(!day||day===st.day)checkToast(prev,st.t);render(true)}
+// controls
+$("days").innerHTML=DAYS.map(([k,a,b])=>`<button data-day="${k}" aria-pressed="false"><b>${a}</b>${b}</button>`).join("");
+$("presets").innerHTML=PRESETS.map(([d,t,lab,ti,de],i)=>`<button data-preset="${i}"><i>${DAYS.find(x=>x[0]===d)[1]} ${lab}</i><span><b>${ti}</b><span>${de}</span></span></button>`).join("");
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.day=b.dataset.day;render(false)});
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const [d,t]=PRESETS[+b.dataset.preset];stop();hide();st.day=d;st.t=t;
+  if(+b.dataset.preset===2){st.tab="map";}else if(+b.dataset.preset===1)st.tab="now";render(false);if(+b.dataset.preset===2){show("v",V.findIndex(v=>v.n==="Crystal Ballroom"))}});
+$("slider").addEventListener("input",e=>setTime(+e.target.value));
+let timer=null;
+function stop(){st.playing=false;clearInterval(timer);$("play").textContent="▶";$("play").setAttribute("aria-label","Play")}
+$("play").addEventListener("click",()=>{if(st.playing){stop();return}st.playing=true;$("play").textContent="❚❚";$("play").setAttribute("aria-label","Pause");
+  timer=setInterval(()=>{if(st.t>=1440){stop();return}setTime(st.t+st.speed/2)},500)});
+$("speed").addEventListener("click",()=>{st.speed=st.speed===10?30:st.speed===30?5:10;$("speed").textContent=st.speed+" min/s"});
+// app interactions
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;st.tab=b.dataset.tab;hide();render(false);$("view").scrollTop=0});
+$("screen").addEventListener("click",e=>{
+  const s=e.target.closest("[data-star]");if(s){const id=s.dataset.star,d=EV[id][1];plan[d]=plan[d]||[];plan[d].includes(id)?plan[d]=plan[d].filter(x=>x!==id):plan[d].push(id);store.set("sd-app-plan",plan);render(true);return}
+  const f=e.target.closest("[data-filter]");if(f){st.filter=f.dataset.filter;placePins();document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===st.filter));return}
+  const z=e.target.closest("[data-z]");if(z){zoom(z.dataset.z==="fit"?"fit":+z.dataset.z);return}
+  const g=e.target.closest("[data-go]");if(g){const vi=+g.dataset.go;hide();st.tab="map";render(false);const v=V[vi];setVB([v.x-90,v.y-97,180,194]);st.sel=vi;placePins();return}
+  const vEl=e.target.closest("[data-venue]");if(vEl){show("v",+vEl.dataset.venue);return}
+  const a=e.target.closest("[data-alt]");if(a){show("v",EV[a.dataset.alt][4]);return}
+  const ev=e.target.closest("[data-ev]");if(ev){show("e",ev.dataset.ev);return}
+  if(e.target.closest("[data-rc]")){show("r");return}
+  const fr=e.target.closest("[data-friend]");if(fr){st.filter="friends";placePins();document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===st.filter));return}
+  const to=e.target.closest("#toast");if(to){to.classList.remove("on");if(to.dataset.k==="rc")show("r");else if(to.dataset.k==="full")show("v",EV[to.dataset.id][4]);else show("e",to.dataset.id);return}
+});
+$("sx").addEventListener("click",hide);$("scrim").addEventListener("click",hide);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+new ResizeObserver(()=>{if(st.tab==="map")placePins()}).observe($("screen"));
+render(false);
+}
+</script>
+</body>
+</html>
