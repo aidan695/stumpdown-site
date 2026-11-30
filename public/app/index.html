@@ -50,7 +50,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:32px}
 .hdr{padding:6px 16px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
 .hdr h2{margin:0;font:400 32px/1 "Bebas Neue";color:var(--forest);letter-spacing:.4px}
 .hdr small{font:500 12px Oswald;color:var(--mute)}
-nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--street);padding:4px 4px 14px;flex:none}
+nav.tabs{display:grid;grid-template-columns:repeat(6,1fr);background:var(--paper);border-top:1px solid var(--street);padding:4px 4px 14px;flex:none}
 nav.tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px Oswald;color:var(--forest);min-height:48px;justify-content:center;position:relative}
 nav.tabs button[aria-current=page]{color:var(--rust);font-weight:600}
 nav.tabs svg{width:22px;height:22px}
@@ -133,13 +133,53 @@ nav.tabs svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.pin.on::after,.live,.rc .meter i{animation:none}}
 @media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr);padding:12px;gap:14px}.ctl{max-width:none}.ctl h1{font-size:40px}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.presets button i{min-width:0}.presets button span span{display:none}.presets button{flex-direction:column;align-items:flex-start;gap:2px}.phone{margin:0 auto}}
 @media (max-width:440px){.phone{width:100%;height:740px;border-radius:0;padding:0;box-shadow:none;background:transparent}.screen{border-radius:18px}.ctl .lede,.fine.hide-s{display:none}.big{font-size:40px;min-width:118px}}
+
+/* onboarding + quests */
+.journey{display:flex;flex-direction:column;gap:6px;background:rgba(251,245,230,.07);border:1px solid rgba(251,245,230,.16);border-radius:18px;padding:14px}
+.journey .lab{font:500 13px Oswald,sans-serif;color:#b9c9bb}
+.journey ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:j}
+.journey li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:10px;color:#dfe8de;font:500 14px "Work Sans",sans-serif;counter-increment:j}
+.journey li button::before{content:counter(j);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px Oswald;background:rgba(251,245,230,.12);color:#eef0e6;flex:none}
+.journey li.done button::before{content:"✓";background:#3f8f4f}
+.journey li.cur button{background:rgba(224,163,58,.18);color:#fff}.journey li.cur button::before{background:var(--amber);color:#1b2b22}
+.journey li button:disabled{opacity:.45;cursor:default}
+.journey .skip{all:unset;cursor:pointer;font:600 13px Oswald;color:var(--amber);margin-top:4px}
+.onb{display:flex;flex-direction:column;gap:12px;padding:14px 14px 18px;min-height:100%}
+.onb .steps{display:flex;gap:4px}.onb .steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.onb .steps i.on{background:var(--rust)}
+.onb h2{font:400 30px/1 "Bebas Neue",Impact,sans-serif;margin:4px 0 0;color:var(--forest)}
+.onb p{margin:0;color:var(--mute);font-size:14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px}
+.opt[aria-pressed=true]{border-color:var(--rust);background:#fff8ef}
+.opt .ic{font-size:22px}.opt b{font:600 15px Oswald;color:var(--ink);display:block}.opt span{font-size:13px;color:var(--mute)}.opt .pr{font:600 15px Oswald;color:var(--rust)}
+.onb .next{margin-top:auto;flex:none;align-self:stretch;min-height:44px;height:auto}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.nfc{display:grid;place-items:center;gap:10px;padding:18px 0}
+.nfc .ring{width:150px;height:150px;border-radius:50%;border:6px solid var(--line);display:grid;place-items:center;position:relative;background:#fff}
+.nfc .ring.go{border-color:var(--amber);animation:pulse 1s ease-in-out infinite}.nfc .ring.ok{border-color:#3f8f4f}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(224,163,58,.18)}}
+.nfc .ring svg{width:64px;height:64px}
+.tog{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tog .sw{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-pressed=true] .sw{background:#3f8f4f}.tog[aria-pressed=true] .sw::after{left:19px}
+.qhead{background:var(--forest2);color:#fff;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.qhead b{font:400 26px/1 "Bebas Neue"}.qhead span{font-size:12px;color:#cfe0d3}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stamp{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font:600 10px/1.1 Oswald;color:var(--mute);padding:6px;background:#fff}
+.stamp.on{border:3px solid var(--rust);color:var(--rust);background:#fff3e6;transform:rotate(-8deg)}
+.stamp[disabled]{cursor:default;opacity:.6}
+.qrow{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qrow.done{background:#eef6ea;border-color:#b9d8b0}.qrow .t{font:600 14px Oswald}.qrow .m{font-size:12.5px;color:var(--mute)}
+.qrow .ck{all:unset;cursor:pointer;font:600 12px Oswald;padding:6px 10px;border-radius:999px;border:1.5px solid var(--forest);color:var(--forest);white-space:nowrap}
+.qrow.done .ck{background:#3f8f4f;border-color:#3f8f4f;color:#fff}
 </style>
 </head>
 <body><a href="/" class="backlink" style="position:fixed;top:10px;left:12px;z-index:50;font:600 14px system-ui,sans-serif;color:#9bc46a;background:rgba(20,40,30,.85);padding:6px 10px;border-radius:999px;text-decoration:none">← stumpdown.org</a>
 <div class="stage">
   <section class="ctl" aria-label="Demo controls">
     <h1>Stumpdown app demo</h1>
-    <p class="lede">Scrub the festival clock or press play. The phone shows what the app would show at that moment: rooms filling, what's on now, your plan, and friends moving between shows.</p>
+    <p class="lede">Walk through the whole festival: get a pass or volunteer, link your wristband, plan your shows, find your friends, pick a pathway, then run the weekend and play the quests.</p>
+    <div class="journey" id="journey"></div>
     <div class="clock">
       <span class="lab">Festival day</span>
       <div class="days" id="days" role="group" aria-label="Festival day"></div>
@@ -232,7 +272,8 @@ function notes(day,t){
 }
 // ---------- rendering ----------
 const ICON={now:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',friends:'<circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 15c2.6-.4 5 .8 6 4"/>',band:'<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M10 9h4"/>'};
-const TABS=[["now","Now"],["map","Map"],["plan","Plan"],["friends","Friends"],["band","Band"]];
+const TABS=[["now","Now"],["map","Map"],["plan","Plan"],["quests","Quests"],["friends","Friends"],["band","Band"]];
+ICON.quests='<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>';
 function tabs(){const n=notes(st.day,st.t).filter(x=>st.t-x.t<20).length;
   $("tabs").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" ${st.tab===k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON[k]}</svg>${l}${k==="now"&&n?'<span class="dot"></span>':""}</button>`).join("")}
 function vcard(vi,o,extra=""){const [c,l]=status(o);const p=Math.round(Math.min(o.p,1)*100);
@@ -330,7 +371,7 @@ function friendsView(){return `<div class="hdr"><h2>Friends</h2><small>Sharing l
 // band
 function qr(seed){let s="";let x=hash(seed);for(let r=0;r<21;r++)for(let c=0;c<21;c++){x=(x*1103515245+12345)>>>0;const fin=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);const on=fin?((r%6===0||c%6===0||(r>1&&r<5&&c>1&&c<5)||(r<7&&c>13&&(r%6===0||(c-14)%6===0||(r>1&&r<5&&c>15&&c<19)))||(r>13&&c<7&&((r-14)%6===0||c%6===0||(r>15&&r<19&&c>1&&c<5))))):(x>>16)&1;if(on)s+=`<rect x="${c}" y="${r}" width="1" height="1"/>`}return `<svg width="150" height="150" viewBox="0 0 21 21" fill="#22301f" aria-label="Wristband code">${s}</svg>`}
 function bandView(){const day=st.day,t=st.t;const ent=(plan[day]||[]).map(i=>EV[i]).filter(e=>e&&e[2]<=t).length;
-  return `<div class="hdr"><h2>My wristband</h2><small>4-day pass</small></div><div class="wrist">${qr("stump")}<b>Stumpdown · 4-day pass</b><span class="tiny" style="color:#cfe0d3">Tap or scan at any door. First come, first served.</span></div>
+  return `<div class="hdr"><h2>My wristband</h2><small>${OB.pass==="vol"?"Volunteer pass":OB.pass==="day"?"Day pass":"4-day pass"}</small></div><div class="wrist">${qr("stump")}<b>Stumpdown · ${OB.pass==="vol"?"Volunteer pass":OB.pass==="day"?"Day pass":"4-day pass"}</b><span class="tiny" style="color:#cfe0d3">Tap or scan at any door. First come, first served.</span></div>
   <div class="sec"><div class="grid2"><div class="box"><span>Venues entered today</span><b>${ent}</b></div><div class="box"><span>TriMet</span><b>Free until 3am</b></div><div class="box"><span>Volunteer hours</span><b>6 of 12 earned</b></div><div class="box"><span>Day passes left today</span><b>${t<1080?"On sale":"Sold out"}</b></div></div>
   <div class="card"><span class="t">Priority entry</span><span class="m">Elders and people with disabilities can turn on priority entry. Door staff see it when you scan; there is no VIP.</span></div>
   <div class="card"><span class="t">Where your wristband money goes</span><span class="m">Local bands are paid a floor of $600 per set plus $100 per member. Crew are paid hourly.</span></div></div>`}
@@ -358,13 +399,94 @@ function evSheet(id){const e=EV[id],vi=e[4],o=occ(vi,st.t,st.day),[c,l]=status(o
 function rcSheet(){const live=st.t>=720&&st.t<750;return `<h4>Daily Camp Roll Call</h4><span class="m">Pioneer Courthouse Square · noon daily · on every venue screen and the webcast</span>
   <div class="rc">${live?'<div class="meter">'+Array.from({length:24},(_,i)=>`<i style="animation-delay:${(i*37%9)/10}s"></i>`).join("")+'</div>':""}<span style="position:relative;font:600 13px Oswald">${live?'<span class="live" style="display:inline-block;margin-right:6px"></span>LIVE · community voices, today\'s picks, where help is needed':"Starts at noon. Set a reminder."}</span></div>
   <div class="card"><span class="t">Today's asks</span><span class="m">Volunteers needed at the Kids Camp 1–3pm. Starday Tavern has room tonight. Ride TriMet; parking downtown is full.</span></div>`}
+
+// ---------- guided start: get in, link band, plan, friends, pathway ----------
+const OB=store.get("sd-app-ob",{step:0,pass:"",shifts:[],linked:false,share:{},path:""});
+st.onb=OB.step>=5?5:OB.step;
+const Q=store.get("sd-app-q",{stamps:{},found:{},tasks:{}});
+const saveOB=()=>{OB.step=st.onb;store.set("sd-app-ob",OB)};const saveQ=()=>store.set("sd-app-q",Q);
+const DAYK=DAYS.map(d=>d[0]);
+const past=(e)=>DAYK.indexOf(e[1])<DAYK.indexOf(st.day)||(e[1]===st.day&&st.t>=e[3]);
+const started=(e)=>DAYK.indexOf(e[1])<DAYK.indexOf(st.day)||(e[1]===st.day&&st.t>=e[2]);
+const SHIFTS=[["s1","Door crew","Fri 4–8pm · Doug Fir Lounge"],["s2","Kids Camp helper","Sat 1–3pm · Waterfront Park"],["s3","Stage crew","Sun 10am–2pm · Waterfront Park"],["s4","Merch & market","Sat 11am–3pm · Pioneer Courthouse Square"]];
+const PATHS=[
+ {k:"roots",n:"Roots & Americana trail",d:"Front porches to honky-tonks, with the Pickathon-curated stage",g:["Folk & Americana"],camp:"Brew Camp"},
+ {k:"heavy",n:"Heavy Portland",d:"Doom, thrash and riffs in the city's loudest rooms",g:["Metal & Heavy","Punk & Garage"],camp:"Art Camp"},
+ {k:"albina",n:"Soul & hip-hop of Albina",d:"Northeast's soul history and today's MCs",g:["Soul & Funk","Hip-hop & R&B"],camp:"Shop Talk"},
+ {k:"indie",n:"Indie night crawl",d:"Small rooms, big guitars, all weekend",g:["Indie & Dream Pop","Electronic"],camp:"Makers Market"},
+ {k:"family",n:"All-ages & family",d:"Daytime sets, parks and camps for kids",aa:true,camp:"Kids Camp"}];
+function pathStops(k){const P=PATHS.find(p=>p.k===k);if(!P)return[];
+  const music=E.filter(e=>e[6]==="Music"&&(P.aa?V[e[4]].aa&&e[2]<1140:P.g.includes(e[7]))).sort((a,b)=>DAYK.indexOf(a[1])-DAYK.indexOf(b[1])||a[2]-b[2]);
+  const pick=[];const seenDay={};for(const e of music){if((seenDay[e[1]]||0)<2&&!pick.some(x=>x[5]===e[5])){pick.push(e);seenDay[e[1]]=(seenDay[e[1]]||0)+1}if(pick.length>=6)break}
+  const c=E.find(e=>e[6]===P.camp);if(c)pick.push(c);
+  return pick.sort((a,b)=>DAYK.indexOf(a[1])-DAYK.indexOf(b[1])||a[2]-b[2])}
+function journey(){const steps=["Get in: pass or volunteer","Link your wristband","Build your plan","Share with friends","Pick a pathway","Live weekend + quests"];
+  const done=st.onb;
+  $("journey").innerHTML=`<span class="lab">Your festival, start to finish</span><ol>${steps.map((x,i)=>`<li class="${i<done?"done":""} ${i===Math.min(done,5)?"cur":""}"><button data-jstep="${i}" ${i>done?"disabled":""}>${x}</button></li>`).join("")}</ol>${done<5?'<button class="skip" data-jskip="1">Skip to the weekend →</button>':'<button class="skip" data-jrestart="1">↺ Start the walkthrough again</button>'}`;
+  document.querySelector(".clock").style.display=done<5?"none":"";$("presets").style.display=done<5?"none":""}
+function onbView(){const s=st.onb;const dots=`<div class="steps">${[0,1,2,3,4].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>`;
+  if(s===0){const opts=[["4day","🎟","4-day pass","Every room, Thursday to Sunday","$200"],["day","☀","Day pass","Pick your day; price drops as the weekend goes","$75"],["vol","🙌","Volunteer","Work 12 hours and your pass is free; extra hours are paid","Free"]];
+    const ok=OB.pass&&(OB.pass!=="vol"||OB.shifts.length);
+    return `<div class="onb">${dots}<h2>Get your pass</h2><p>One wristband gets you into every room, first come, first served. No VIP.</p>
+    ${opts.map(([k,ic,t,d,pr])=>`<button class="opt" data-pass="${k}" aria-pressed="${OB.pass===k}"><span class="ic">${ic}</span><span><b>${t}</b><span>${d}</span></span><span class="pr">${pr}</span></button>`).join("")}
+    ${OB.pass==="vol"?`<p style="margin-top:4px"><b style="color:var(--forest)">Pick your shifts</b> (training included)</p>${SHIFTS.map(([k,t,d])=>`<button class="tog" data-shift="${k}" aria-pressed="${OB.shifts.includes(k)}"><span><b style="font:600 14px Oswald">${t}</b><br><span class="tiny">${d}</span></span><span class="sw"></span></button>`).join("")}`:""}
+    <button class="btn next" data-onext="1" ${ok?"":"disabled"}>${OB.pass==="vol"?"Sign up to volunteer":"Buy pass"} →</button><p class="tiny">Demo only: nothing is charged.</p></div>`}
+  if(s===1){const state=OB.linked?"ok":st.linking?"go":"";
+    return `<div class="onb">${dots}<h2>Link your wristband</h2><p>Your woven band arrives by mail or at will-call. Hold it to the back of your phone to link it to your ${OB.pass==="vol"?"volunteer pass":"pass"}.</p>
+    <div class="nfc"><div class="ring ${state}"><svg viewBox="0 0 24 24" fill="none" stroke="${OB.linked?"#3f8f4f":"#6B4A2E"}" stroke-width="2" stroke-linecap="round">${OB.linked?'<path d="M5 12l5 5 9-11"/>':'<path d="M7 8a6 6 0 0 1 0 8M11 5a10 10 0 0 1 0 14M15 2.5a14 14 0 0 1 0 19"/>'}</svg></div>
+    <b style="font:600 15px Oswald;color:var(--forest)">${OB.linked?"Band SD-28-04412 linked":st.linking?"Hold still…":"Ready to tap"}</b></div>
+    ${OB.linked?`<div class="card"><span class="m">Lost it? Freeze it here and pick up a new one at any info tent.</span></div><button class="btn next" data-onext="1">Next: build your plan →</button>`:`<button class="btn next" data-olink="1">Tap my band to the phone</button>`}</div>`}
+  if(s===2){const music=E.filter(e=>e[6]==="Music");const top=[...music].sort((a,b)=>V[b[4]].c-V[a[4]].c||a[2]-b[2]).filter((e,i,arr)=>arr.findIndex(x=>x[5]===e[5])===i).slice(0,10);
+    const n=Object.values(plan).flat().length;
+    return `<div class="onb">${dots}<h2>Build your plan</h2><p>Star shows to get reminders and see which rooms are filling. Your friends see your stars.</p>
+    ${top.map(e=>{const on=(plan[e[1]]||[]).includes(e[0]);return `<div class="qrow"><span><span class="t">${esc(e[5])}</span><br><span class="m">${DAYS.find(d=>d[0]===e[1])[1]} ${fmtShort(e[2])} · ${esc(V[e[4]].n)}</span></span><button class="btn ghost" data-star="${e[0]}" aria-pressed="${on}" aria-label="Save ${esc(e[5])}">${on?"★":"☆"}</button></div>`}).join("")}
+    <p class="tiny">${n} show${n===1?"":"s"} in your plan. Browse everything later in the Plan tab.</p><button class="btn next" data-onext="1">Next: friends →</button></div>`}
+  if(s===3){return `<div class="onb">${dots}<h2>Find your people</h2><p>Share where you are only while you want to. Friends see your location and starred shows; you see theirs.</p>
+    ${FR.map(f=>`<button class="tog" data-share="${esc(f.n)}" aria-pressed="${!!OB.share[f.n]}"><span style="display:flex;gap:10px;align-items:center"><span class="avatar" style="background:${f.c}">${esc(f.n[0])}</span><b style="font:600 15px Oswald">${esc(f.n)}</b></span><span class="sw"></span></button>`).join("")}
+    <div class="card"><span class="t">Sharing ends at 2am</span><span class="m">Location sharing switches off every night automatically. Tag a show to meet there.</span></div>
+    <button class="btn next" data-onext="1">Next: pick a pathway →</button></div>`}
+  if(s===4){return `<div class="onb">${dots}<h2>Pick a pathway</h2><p>A route through the weekend, with shows, a camp and quests. You can still go anywhere.</p>
+    ${PATHS.map(p=>`<button class="opt" data-path="${p.k}" aria-pressed="${OB.path===p.k}"><span class="ic">🌲</span><span><b>${p.n}</b><span>${p.d}</span></span><span class="pr">${pathStops(p.k).length}</span></button>`).join("")}
+    <button class="btn next" data-odone="1" ${OB.path?"":"disabled"}>Start the weekend →</button></div>`}
+  return ""}
+function questsView(){const stops=pathStops(OB.path);const P=PATHS.find(p=>p.k===OB.path);
+  const camps=[...new Set(E.filter(e=>e[6]!=="Music").map(e=>e[6]))];
+  const hoods=new Set(Object.values(plan).flat().map(i=>EV[i]).filter(e=>e&&past(e)).map(e=>V[e[4]].h));
+  const HUNT=[["h1","Find the gig-poster press at Art Camp","Pull a print with the festival stump"],["h2","Spot the record-stump at Pioneer Courthouse Square","Snap it for the Roll Call wall"],["h3","Hear a band you'd never heard of","Any local act under 10k followers"],["h4","Tap in across three neighborhoods",`${Math.min(hoods.size,3)} of 3 so far`,hoods.size>=3],["h5","Ride TriMet to a show","Your band rides free until 3am"],["h6","Find the hidden open-mic stage","Hint: The Off Beat, North Portland"]];
+  const TASKS=[["t1","Volunteer a 2-hour shift",20,"Volunteer Camp has open slots"],["t2","Bring a can for the Oregon Food Bank bins",5,"At every park stage"],["t3","Pick up 10 cups after Sunday in the park",10,"Grab a bag at the info tent"],["t4","Help someone find step-free entry",10,"Door staff can show you how"],["t5","Donate a working instrument",25,"Kids Camp instrument library"],["t6","Tell a band what their set meant to you",5,"Merch tables, after the show"]];
+  const pts=Object.keys(Q.tasks).reduce((s,k)=>s+((TASKS.find(t=>t[0]===k)||[0,0,0])[2]),0)+Object.keys(Q.stamps).length*5+HUNT.filter(h=>Q.found[h[0]]||h[3]).length*5+stops.filter(past).length*5;
+  const badge=pts>=120?"Stump Legend":pts>=60?"Trailblazer":pts>=20?"Sprout":"Seedling";
+  return `<div class="hdr"><h2>Quests</h2><small>${esc(P?P.n:"No pathway yet")}</small></div><div class="sec">
+  <div class="qhead"><span>Your rank<br><b>${badge}</b></span><span style="text-align:right">Points<br><b>${pts}</b></span></div></div>
+  <div class="sec"><h3>Your pathway${P?": "+esc(P.n):""}</h3>${P?stops.map(e=>`<div class="qrow ${past(e)?"done":""}"><span><span class="t">${esc(e[5])}</span><br><span class="m">${DAYS.find(d=>d[0]===e[1])[1]} ${fmtShort(e[2])} · ${esc(V[e[4]].n)}</span></span><span class="ck">${past(e)?"Tapped in":started(e)?"On now":"Upcoming"}</span></div>`).join(""):'<div class="card"><span class="m">Pick a pathway in the walkthrough.</span></div>'}</div>
+  <div class="sec"><h3>Camp passport · ${Object.keys(Q.stamps).length} of ${camps.length}</h3><p class="tiny" style="margin:0 0 8px">Tap in at each camp to collect its stamp. Collect them all for a limited-run patch.</p><div class="stamps">${camps.map(c=>{const ev=E.find(e=>e[6]===c);const can=ev&&started(ev);const on=!!Q.stamps[c];return `<button class="stamp ${on?"on":""}" data-stamp="${esc(c)}" ${!on&&!can?"disabled":""} title="${can||on?"":"Opens "+(ev?DAYS.find(d=>d[0]===ev[1])[1]+" "+fmtShort(ev[2]):"")}">${esc(c.replace(" Camp","").replace("Daily ",""))}${on?"<br>✓":""}</button>`}).join("")}</div></div>
+  <div class="sec"><h3>Scavenger hunt</h3>${HUNT.map(([k,t,m,auto])=>{const d=auto||Q.found[k];return `<div class="qrow ${d?"done":""}"><span><span class="t">${t}</span><br><span class="m">${m}</span></span>${auto!==undefined&&k==="h4"?`<span class="ck">${d?"Done":"Auto"}</span>`:`<button class="ck" data-found="${k}">${d?"Found ✓":"Found it"}</button>`}</div>`}).join("")}</div>
+  <div class="sec"><h3>Community quests</h3>${TASKS.map(([k,t,p,m])=>`<div class="qrow ${Q.tasks[k]?"done":""}"><span><span class="t">${t}</span><br><span class="m">${m} · ${p} pts</span></span><button class="ck" data-task="${k}">${Q.tasks[k]?"Done ✓":"Accept"}</button></div>`).join("")}</div>`}
+document.addEventListener("click",e=>{
+  const js=e.target.closest("[data-jstep]");if(js){st.onb=+js.dataset.jstep;saveOB();render(false);return}
+  if(e.target.closest("[data-jskip]")){if(!OB.pass)OB.pass="4day";OB.linked=true;if(!OB.path)OB.path="roots";st.onb=5;saveOB();st.tab="now";render(false);return}
+  if(e.target.closest("[data-jrestart]")){st.onb=0;saveOB();render(false);return}
+  const pa=e.target.closest("[data-pass]");if(pa){OB.pass=pa.dataset.pass;saveOB();render(true);return}
+  const sh=e.target.closest("[data-shift]");if(sh){const k=sh.dataset.shift;OB.shifts=OB.shifts.includes(k)?OB.shifts.filter(x=>x!==k):[...OB.shifts,k];saveOB();render(true);return}
+  if(e.target.closest("[data-onext]")){st.onb=Math.min(4,st.onb+1);saveOB();render(false);return}
+  if(e.target.closest("[data-olink]")){st.linking=true;render(true);setTimeout(()=>{st.linking=false;OB.linked=true;saveOB();render(true)},1300);return}
+  const sr=e.target.closest("[data-share]");if(sr){const k=sr.dataset.share;OB.share[k]=!OB.share[k];saveOB();render(true);return}
+  const pp=e.target.closest("[data-path]");if(pp){OB.path=pp.dataset.path;saveOB();render(true);return}
+  if(e.target.closest("[data-odone]")){st.onb=5;saveOB();st.tab="now";if(st.t<1080)st.t=1125,st.day="fri";render(false);return}
+  const stp=e.target.closest("[data-stamp]");if(stp&&!stp.disabled){Q.stamps[stp.dataset.stamp]=true;saveQ();render(true);return}
+  const fd=e.target.closest("[data-found]");if(fd){const k=fd.dataset.found;Q.found[k]?delete Q.found[k]:Q.found[k]=true;saveQ();render(true);return}
+  const tk=e.target.closest("[data-task]");if(tk){const k=tk.dataset.task;Q.tasks[k]?delete Q.tasks[k]:Q.tasks[k]=true;saveQ();render(true);return}
+},true);
 // main render
 function render(keepScroll){const v=$("view"),sc=v.scrollTop;
   $("stime").textContent=fmt(st.t);$("bigtime").textContent=fmt(st.t);$("slider").value=st.t;
   document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day===st.day));
+  journey();
+  if(st.onb<5){$("tabs").style.display="none";v.innerHTML=onbView();if(!keepScroll)v.scrollTop=0;if(st.sheetKind)refreshSheet();return}
+  $("tabs").style.display="";
   tabs();
   if(st.tab==="map"&&$("mapwrap")&&keepScroll){placePins();}
-  else{v.innerHTML={now:nowView,map:mapView,plan:planView,friends:friendsView,band:bandView}[st.tab]();if(st.tab==="map")bindMap()}
+  else{v.innerHTML={now:nowView,map:mapView,plan:planView,quests:questsView,friends:friendsView,band:bandView}[st.tab]();if(st.tab==="map")bindMap()}
   if(keepScroll)v.scrollTop=sc;
   if(st.sheetKind)refreshSheet();
 }

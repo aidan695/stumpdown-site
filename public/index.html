@@ -464,8 +464,16 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band rhead" id="festival" data-page="festival"><div class="wrap"><h2>A sample festival</h2><p style="max-width:52em">What four days of Stumpdown could look like: a lineup poster, the app every pass comes with, the wristband, stages curated by the city's own festivals, and camps for everything beyond music. Nothing here is booked; it's here so partners can react to something concrete.</p></div></section>
+<section class="band rhead" id="festival" data-page="festival"><div class="wrap"><h2>A sample festival</h2><p style="max-width:52em">What four days of Stumpdown could look like, start to finish: the app every pass comes with, the lineup poster, the wristband, stages curated by the city's own festivals, and camps for everything beyond music. Nothing here is booked; it's here so partners can react to something concrete.</p></div></section>
 
+<section class="band" id="appdemo" data-page="festival">
+  <div class="wrap">
+    <h2>Your festival, start to finish</h2>
+    <p style="max-width:50em">Walk through it the way a festivalgoer would: buy a pass or sign up to volunteer, link your wristband, star the shows you want, share your location with friends and pick a pathway. Then run the weekend: rooms fill and empty, the app reroutes you when a room is full, and the Quests tab tracks your camp passport, scavenger hunt and community quests. Real Portland rooms and capacities; the lineup is the sample poster and everything else is simulated.</p>
+    <div class="appframe"><iframe src="/app/?embed=1" title="Stumpdown app demo" loading="lazy"></iframe></div>
+    <p class="note">Works on a phone too. <a href="/app/" target="_blank" rel="noopener">Open the app demo full screen ↗</a></p>
+  </div>
+</section>
 <section class="band here" id="poster" data-page="festival">
   <div class="wrap pgrid">
     <div class="pcopy">
@@ -862,14 +870,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 </section>
 
 
-<section class="band" id="appdemo" data-page="festival">
-  <div class="wrap">
-    <h2>The app, live</h2>
-    <p style="max-width:50em">Instead of a printed schedule, every pass comes with the Stumpdown app. Scrub the festival clock or press play: rooms fill and empty, the app reroutes you when a room is full, your plan updates, and friends move between shows. Real Portland rooms and capacities; the schedule and door counts are simulated.</p>
-    <div class="appframe"><iframe src="/app/?embed=1" title="Stumpdown app demo" loading="lazy"></iframe></div>
-    <p class="note">Works on a phone too. <a href="/app/" target="_blank" rel="noopener">Open the app demo full screen ↗</a></p>
-  </div>
-</section>
+
 
 <section class="band" id="curators" data-page="festival">
   <div class="wrap">
@@ -899,17 +900,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg></span><div><h3>Lost it? Lock it</h3><p>Freeze the band in the app and pick up a replacement at any info tent. The barrel closure locks once and only comes off by cutting, so bands can't be handed to a friend between venues.</p></div></li>
       </ol>
     </div>
-    <div class="wb-spec">
-      <h3>What we'd specify</h3>
-      <dl>
-        <div><dt>Band</dt><dd>Woven or satin polyester with a one-time locking barrel closure, custom artwork per pass type.</dd></div>
-        <div><dt>Chip</dt><dd>13.56 MHz NFC (MIFARE Ultralight EV1 or NTAG213 class): fast tap at doors, and readable by attendees' own phones.</dd></div>
-        <div><dt>Readers</dt><dd>Battery handhelds with cellular fallback that keep scanning offline and sync when a basement club's signal comes back, so one band can't enter two rooms at once.</dd></div>
-        <div><dt>Live counts</dt><dd>Per-venue headcounts on an ops dashboard and in the app, with alerts before a room hits its fire-marshal limit.</dd></div>
-        <div><dt>Integration</dt><dd>API or webhooks from the access-control vendor into the Stumpdown app and ticketing, for "venues visited" history and perks.</dd></div>
-        <div><dt>Lead time</dt><dd>Roughly 4–6 weeks for artwork, chip encoding, UID mapping and shipping.</dd></div>
-      </dl>
-    </div>
+
   </div>
 </section>
 
