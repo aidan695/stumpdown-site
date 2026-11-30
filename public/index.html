@@ -220,6 +220,34 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .wb-steps svg{width:34px;height:34px;fill:none;stroke:#9bc46a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .wb-steps svg .g{fill:#9bc46a;stroke:none}
 .wb-steps h3{font-size:24px}.wb-steps p{margin:4px 0 0;font-size:15px}
+
+/* compact calendar rows */
+.cl{border-top:1px solid var(--line)}
+.cr{border-bottom:1px solid var(--line)}
+.cr-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.cr-row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 8px;border-radius:8px;min-height:48px}
+.cr-row:hover{background:var(--chip)}.cr-row:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.cr-row time{font:600 15px Oswald;color:var(--orange-ink);white-space:nowrap}
+.cr-main{min-width:0;display:flex;flex-direction:column}
+.cr-main b{font:600 16px/1.25 Oswald;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-v{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-side{display:flex;gap:8px;align-items:center}
+.cr-side .tag{white-space:nowrap}
+.cr-side .chev{transition:transform .15s;color:var(--muted);font-size:13px}
+.cr-row[aria-expanded=true] .chev{transform:rotate(180deg)}
+.cr-row[aria-expanded=true]{background:var(--chip)}
+.cr .star{position:static;margin:0 4px}
+.cr-dot{width:10px;height:10px;border-radius:50%;background:#3fa34d;flex:none}.cr-dot.fill{background:#e0a100}.cr-dot.full{background:#d62d20}
+.cr-more{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;padding:12px 12px 16px 84px}
+@media(max-width:700px){.cr-more{grid-template-columns:minmax(0,1fr);padding-left:12px}.cr-row{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}.cr-side .tag{display:none}}
+.cr-more h5{font:600 13px Oswald;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 4px}
+.cr-more p{margin:4px 0;font-size:15px}
+.cr-more .tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.cr-more .vb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cr-more .vb h4{margin:0;font:600 18px Oswald}
+.cr-more .links{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.cr-more .go{display:inline-block;margin-top:8px;font:600 15px Oswald;background:var(--orange);color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none}
+.wk-list{display:block}
 </style>
 </head>
 <body>
@@ -340,7 +368,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="thisweek" data-page="thisweek" style="padding-top:110px">
   <div class="wrap">
     <h2>This week in Portland</h2>
-    <p style="max-width:48em">Stumpdown is a year-round idea: the festival week only works because these rooms are busy every other week too. Here's what's on at the venues on our radar, pulled from their own websites every morning. Click through for tickets and details.</p>
+    <p style="max-width:48em">Stumpdown is a year-round idea: the festival week only works because these rooms are busy every other week too. Here's what's on at the venues on our radar, pulled from their own websites every morning. Tap a show for venue details and the ticket link.</p>
     <div class="wk-days" id="wkdays" role="group" aria-label="Day"></div>
     <p class="count" id="wkcount" style="margin:0 0 12px"></p>
     <div class="wk-list" id="wklist"></div>
@@ -404,7 +432,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="calendar" data-page="festival">
   <div class="wrap">
     <div class="cal-head">
-      <div><h2>Sample festival calendar</h2><p class="note">Illustrative schedule: real Portland rooms, invented artist names, stages labeled with the festival we'd invite to curate them. Tap ☆ to build your plan.</p></div>
+      <div><h2>Sample festival calendar</h2><p class="note">Illustrative schedule: real Portland rooms, invented artist names, stages labeled with the festival we'd invite to curate them. Tap a show for details and the venue; tap ☆ to build your plan.</p></div>
       <div class="count" id="count" aria-live="polite"></div>
     </div>
     <div class="days" role="group" aria-label="Day" id="days"></div>
@@ -636,6 +664,15 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
  g.innerHTML=s;
 })();
 
+
+function venueByName(n){if(typeof RV==="undefined")return null;const k=String(n).toLowerCase().replace(/^the /,"").replace(/[^a-z0-9]/g,"");return RV.find(v=>v[0].toLowerCase().replace(/^the /,"").replace(/[^a-z0-9]/g,"")===k)||null}
+function venueHTML(v,fallback){if(!v)return fallback?`<div class="vb"><h5>Venue</h5><h4>${esc(fallback)}</h4></div>`:"";
+ const cap=v[5]?`${Number(v[5]).toLocaleString()} capacity`:"";const meta=[v[2],v[3],cap].filter(Boolean).join(" · ");
+ const map=v[4]?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v[0]+", "+v[4])}`:"";
+ return `<div class="vb"><h5>Venue</h5><h4>${esc(v[0])}</h4><p style="color:var(--muted);font-size:14px">${esc(meta)}</p>${v[4]?`<p style="font-size:14px">${esc(v[4])}</p>`:""}${v[13]&&v[13]!=="Open"?`<p style="font-size:14px">${esc(v[13])}</p>`:""}
+ <div class="links">${v[6]?`<a href="${esc(v[6])}" target="_blank" rel="noopener">Website</a>`:""}${v[7]?`<a href="${esc(v[7])}" target="_blank" rel="noopener">Full calendar</a>`:""}${map?`<a href="${map}" target="_blank" rel="noopener">Directions</a>`:""}${v[8]?`<a href="https://instagram.com/${esc(v[8])}" target="_blank" rel="noopener">Instagram</a>`:""}</div></div>`}
+function toggleRow(list,btn){const open=btn.getAttribute("aria-expanded")==="true";list.querySelectorAll('.cr-row[aria-expanded="true"]').forEach(b=>{b.setAttribute("aria-expanded","false");b.closest(".cr").querySelector(".cr-more").hidden=true});
+ if(!open){btn.setAttribute("aria-expanded","true");btn.closest(".cr").querySelector(".cr-more").hidden=false}}
 // calendar
 const st={day:store.get("sd-day","sat"),camp:"",genre:"",area:"",size:"",q:"",local:false,vis:false,aa:false,mine:false};
 let mine=new Set(store.get("sd-mine",[]));
@@ -659,15 +696,16 @@ function render(){
  const dayTotal=EVENTS.filter(e=>e.day===st.day).length;
  $("count").textContent=`${list.length} of ${dayTotal} events · ${new Set(list.map(e=>e.venue)).size} venues`;
  if(!list.length){$("list").innerHTML=`<div class="empty">${st.mine?"Nothing in your plan for this day yet. Tap ☆ on any event to add it.":"No events match these filters."}</div>`;return}
- const by={};list.forEach(e=>(by[e.t]=by[e.t]||[]).push(e));
- $("list").innerHTML=Object.keys(by).sort((a,b)=>a.padStart(5,"0").localeCompare(b.padStart(5,"0"))).map(t=>`<div class="slot"><div class="time">${fmt(t)}<small>${ampm(t)}</small></div><div class="evs">${by[t].map(card).join("")}</div></div>`).join("");
+ list.sort((a,b)=>a.t.padStart(5,"0").localeCompare(b.t.padStart(5,"0"))||a.venue.localeCompare(b.venue));
+ $("list").innerHTML=`<div class="cl">${list.map(card).join("")}</div>`;
 }
-function card(e){const[dc,dl]=door(e);const on=mine.has(e.id);
- return `<article class="ev"><button class="star" data-star="${e.id}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} my plan: ${esc(e.title)}">${on?"★":"☆"}</button>
- <h4>${esc(e.title)}</h4><div class="where">${esc(e.venue)} · ${esc(e.hood)} · until ${fmt(e.end)}${ampm(e.end)}</div>
- <div class="tags"><span class="tag">${esc(e.camp==="Music"?e.genre:e.camp)}</span>${e.origin?`<span class="tag ${e.origin==="Local"?"loc":"vis"}">${esc(e.origin)}</span>`:""}${e.allAges?'<span class="tag aa">All ages</span>':""}<span class="tag">${esc(e.size)}</span></div>
- ${e.curator?`<div class="cur">${esc(e.curator)}</div>`:""}${e.desc?`<div class="desc">${esc(e.desc)}</div>`:""}${e.note?`<div class="cur">${esc(e.note)}</div>`:""}
- <span class="door ${dc}"><i></i>${dl}</span></article>`}
+function card(e){const[dc,dl]=door(e);const on=mine.has(e.id);const g=e.camp==="Music"?e.genre:e.camp;
+ return `<div class="cr"><div class="cr-h"><button class="cr-row" aria-expanded="false" data-ev="${e.id}"><time>${fmt(e.t)}${ampm(e.t)}</time><span class="cr-main"><b>${esc(e.title)}</b><span class="cr-v">${esc(e.venue)} · ${esc(e.hood)}</span></span><span class="cr-side">${g?`<span class="tag">${esc(g)}</span>`:""}<i class="cr-dot ${dc}" title="${dl}"></i><span class="chev" aria-hidden="true">▼</span></span></button>
+ <button class="star" data-star="${e.id}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} my plan: ${esc(e.title)}">${on?"★":"☆"}</button></div>
+ <div class="cr-more" hidden><div><h5>${fmt(e.t)}${ampm(e.t)} – ${fmt(e.end)}${ampm(e.end)}</h5>
+ <div class="tags">${g?`<span class="tag">${esc(g)}</span>`:""}${e.origin?`<span class="tag ${e.origin==="Local"?"loc":"vis"}">${esc(e.origin)}</span>`:""}${e.allAges?'<span class="tag aa">All ages</span>':'<span class="tag">21+</span>'}<span class="tag">${esc(e.size)}</span></div>
+ ${e.desc?`<p>${esc(e.desc)}</p>`:""}${e.curator?`<p class="note" style="margin:4px 0">${esc(e.curator)}</p>`:""}${e.note?`<p class="note" style="margin:4px 0">${esc(e.note)}</p>`:""}
+ <span class="door ${dc}"><i></i>${dl}</span></div><div class="vslot" data-venue="${esc(e.venue)}"></div></div></div>`}
 $("days").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;st.day=b.dataset.day;store.set("sd-day",st.day);render()});
 $("camps-f").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;st.camp=b.dataset.camp;render()});
 ["genre","area","size"].forEach(k=>$(k).addEventListener("change",e=>{st[k]=e.target.value;render()}));
@@ -677,7 +715,9 @@ $("f-vis").onclick=()=>{st.vis=!st.vis;if(st.vis)st.local=false;render()};
 $("f-aa").onclick=()=>{st.aa=!st.aa;render()};
 $("f-mine").onclick=()=>{st.mine=!st.mine;render()};
 $("f-reset").onclick=()=>{Object.assign(st,{camp:"",genre:"",area:"",size:"",q:"",local:false,vis:false,aa:false,mine:false});$("genre").value=$("area").value=$("size").value=$("q").value="";render()};
-$("list").addEventListener("click",ev=>{const b=ev.target.closest("[data-star]");if(!b)return;const id=b.dataset.star;mine.has(id)?mine.delete(id):mine.add(id);store.set("sd-mine",[...mine]);render()});
+$("list").addEventListener("click",ev=>{const r=ev.target.closest(".cr-row");if(r){const vs=r.closest(".cr").querySelector(".vslot");if(vs&&!vs.innerHTML)vs.innerHTML=venueHTML(venueByName(vs.dataset.venue),vs.dataset.venue);toggleRow($("list"),r);return}
+ const b=ev.target.closest("[data-star]");if(!b)return;const id=b.dataset.star;mine.has(id)?mine.delete(id):mine.add(id);store.set("sd-mine",[...mine]);const op=$("list").querySelector('.cr-row[aria-expanded="true"]');render();
+ if(op){const r=$("list").querySelector(`.cr-row[data-ev="${op.dataset.ev}"]`);if(r)r.click()}});
 render();
 
 $("campgrid").innerHTML=CAMPS.map(([n,d,b])=>`<div class="camp"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="b">${esc(b)}</div></div>`).join("");
@@ -758,9 +798,14 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   $("wkdays").innerHTML=days.map((k,i)=>{const d=new Date(k+"T12:00:00");const n=data.events.filter(e=>e.s.slice(0,10)===k).length;return `<button data-wk="${k}" aria-pressed="${k===day}">${i===0?"Tonight":i===1?"Tomorrow":D[d.getDay()]+" "+M[d.getMonth()]+" "+d.getDate()} · ${n}</button>`}).join("");
   const ev=data.events.filter(e=>e.s.slice(0,10)===day);const by=new Map();ev.forEach(e=>{if(!by.has(e.v))by.set(e.v,[]);by.get(e.v).push(e)});
   $("wkcount").textContent=`${ev.length} listings at ${by.size} venues · updated ${new Date(data.updated).toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`;
-  $("wklist").innerHTML=[...by.entries()].map(([vi,es])=>{const v=RVN[vi]||["Venue","","","",""];const tm=s=>{const h=+s.slice(11,13),m=s.slice(14,16);return h===0&&m==="00"?"All day":`${(h%12)||12}${m!=="00"?":"+m:""}${h<12?"am":"pm"}`};
-   return `<div class="wk-v"><h3>${v[6]?`<a href="${esc(v[6])}" target="_blank" rel="noopener">${esc(v[0])}</a>`:esc(v[0])}</h3><div class="ar">${esc(v[3])} · ${esc(v[2])}</div><ul>${es.map(e=>`<li><time>${tm(e.s)}</time><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></li>`).join("")}</ul></div>`}).join("")||`<div class="wk-empty">No listings found for this day yet.</div>`}
+  const tm=s=>{const h=+s.slice(11,13),m=s.slice(14,16);return h===0&&m==="00"?"All day":`${(h%12)||12}${m!=="00"?":"+m:""}${h<12?"am":"pm"}`};
+  const sorted=ev.map((e,i)=>({...e,i})).sort((a,b)=>a.s.localeCompare(b.s));
+  const dl=new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  $("wklist").innerHTML=sorted.length?`<div class="cl">${sorted.map(e=>{const v=RVN[e.v]||null;const vn=v?v[0]:"Venue";const ar=v?v[3]:"";
+   return `<div class="cr"><button class="cr-row" aria-expanded="false"><time>${tm(e.s)}</time><span class="cr-main"><b>${esc(e.t)}</b><span class="cr-v">${esc(vn)}${ar?" · "+esc(ar):""}</span></span><span class="cr-side">${v&&v[2]?`<span class="tag">${esc(v[2])}</span>`:""}<span class="chev" aria-hidden="true">▼</span></span></button>
+   <div class="cr-more" hidden><div><h5>${esc(dl)} · ${tm(e.s)}</h5><p style="font:600 20px/1.25 Oswald">${esc(e.t)}</p><p class="note" style="margin:4px 0">Listing from ${esc(vn)}'s own calendar. Check their page for tickets, age limits and set times.</p>${e.u?`<a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Tickets &amp; details ↗</a>`:""}</div>${venueHTML(v,vn)}</div></div>`}).join("")}</div>`:`<div class="wk-empty">No listings found for this day yet.</div>`}
  $("wkdays").addEventListener("click",e=>{const b=e.target.closest("[data-wk]");if(b){day=b.dataset.wk;render()}});
+ $("wklist").addEventListener("click",e=>{const r=e.target.closest(".cr-row");if(r)toggleRow($("wklist"),r)});
  fetch("data/events-live.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{data=j;render()}).catch(()=>render());
 })();
 
