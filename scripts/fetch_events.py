@@ -141,6 +141,108 @@ def ics_events(text, page_url):
     return out
 
 
+
+# ---------- HTML listing adapter ----------
+# Many venue sites (often fed by Etix, AXS, TicketWeb or DICE) print their
+# show list as ordinary HTML: a repeated "event" block holding a date, a title
+# and a ticket link. This reads those blocks without following ticket links.
+MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec"
+DATE_RES = [
+    re.compile(r"\b(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)[a-z]*\.?,?\s+(" + MONTHS + r")[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?", re.I),
+    re.compile(r"\b(" + MONTHS + r")[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\b", re.I),
+    re.compile(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b"),
+]
+TIME_RE = re.compile(r"(?:show(?:time)?|starts?|music)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m", re.I)
+ANY_TIME_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b", re.I)
+EVENT_CLASS = re.compile(r"(^|[\s_-])(event|show|gig|listing|performance|concert)s?([\s_-]|item|card|row|$)", re.I)
+GENERIC = re.compile(r"^(buy )?tickets?|more info|details|rsvp|sold out|learn more|read more|view event|free$", re.I)
+MONTH_N = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+
+
+def _parse_date(text, now):
+    for rx in DATE_RES:
+        m = rx.search(text)
+        if not m:
+            continue
+        g = m.groups()
+        try:
+            if rx is DATE_RES[2]:
+                mo, d, y = int(g[0]), int(g[1]), g[2]
+                if not (1 <= mo <= 12 and 1 <= d <= 31):
+                    continue
+            else:
+                mo, d, y = MONTH_N[g[0][:3].lower()], int(g[1]), g[2]
+            y = int(y) + (2000 if y and len(y) == 2 else 0) if y else now.year
+            day = dt.date(y, mo, d)
+            if not g[2] and day < now.date() - dt.timedelta(days=60):
+                day = dt.date(y + 1, mo, d)
+            return day
+        except (ValueError, KeyError):
+            continue
+    return None
+
+
+def _parse_time(text):
+    m = TIME_RE.search(text) or ANY_TIME_RE.search(text)
+    if not m:
+        return dt.time(0, 0)
+    h, mi, ap = int(m.group(1)) % 12, int(m.group(2) or 0), m.group(3).lower()
+    return dt.time(h + (12 if ap == "p" else 0), mi)
+
+
+def html_events(soup, page_url):
+    if soup is None:
+        return []
+    now = dt.datetime.now(TZ)
+    cands = [el for el in soup.find_all(["li", "article", "div", "section", "tr"])
+             if EVENT_CLASS.search(" ".join(el.get("class") or []))]
+    out, used = [], set()
+    # innermost first: drop containers that hold another candidate
+    cset = set(map(id, cands))
+    for el in cands:
+        if any(id(c) in cset for c in el.find_all(["li", "article", "div", "section", "tr"])
+               if EVENT_CLASS.search(" ".join(c.get("class") or [])) and c.get_text(strip=True)):
+            inner = [c for c in el.find_all(["li", "article", "div", "section", "tr"])
+                     if EVENT_CLASS.search(" ".join(c.get("class") or []))]
+            # keep the outer block only if no inner block has its own date
+            if any(_parse_date(c.get_text(" ", strip=True), now) for c in inner):
+                continue
+        text = el.get_text(" ", strip=True)
+        if len(text) > 1500 or len(text) < 8:
+            continue
+        tnode = el.find(attrs={"datetime": True})
+        day = None
+        if tnode:
+            dd = to_local(tnode["datetime"])
+            day = dd.date() if dd else None
+        day = day or _parse_date(text, now)
+        if not day:
+            continue
+        title = None
+        for sel in ["[class*=title]", "h1", "h2", "h3", "h4", "[class*=name]", "[class*=headliner]", "a"]:
+            for node in el.select(sel):
+                t = clean(node.get_text(" ", strip=True))
+                if t and not GENERIC.search(t) and not _parse_date(t, now) and len(t) >= 3:
+                    title = t
+                    break
+            if title:
+                break
+        if not title:
+            continue
+        link = None
+        for a in el.find_all("a", href=True):
+            if not a["href"].startswith(("#", "mailto:", "tel:", "javascript")):
+                link = urljoin(page_url, a["href"])
+                break
+        start = dt.datetime.combine(day, _parse_time(text), TZ)
+        key = (day, title.lower())
+        if key in used:
+            continue
+        used.add(key)
+        out.append({"title": title, "start": start, "url": link or page_url, "_text": text[:600]})
+    return out if len(out) >= 2 else []   # one stray match is more likely noise
+
+
 def feed_candidates(soup, page_url):
     c = []
     if soup is not None:
@@ -194,6 +296,9 @@ def venue_events(v):
                 evs = ics_events(fr.text, page)
                 if evs:
                     return evs, "ics", feed
+        evs = html_events(soup, page)
+        if evs:
+            return evs, "html", page
         note = "no machine-readable listing"
     return [], None, note if pages else "no url"
 
@@ -215,7 +320,15 @@ def main():
         kept = 0
         for e in evs:
             if start_of_today <= e["start"] < horizon and e["title"]:
-                events.append({"v": v["id"], "t": e["title"], "s": e["start"].isoformat(), "u": e["url"]})
+                vid = v["id"]
+                txt = (e.get("_text") or e["title"]).lower()
+                if v["name"].lower() not in txt:
+                    for other in venues:
+                        n = other["name"].lower()
+                        if other["id"] != vid and len(n) > 7 and n in txt:
+                            vid = other["id"]
+                            break
+                events.append({"v": vid, "t": e["title"], "s": e["start"].isoformat(), "u": e["url"]})
                 kept += 1
         status.append({"v": v["id"], "method": method, "found": kept, "note": None if method else note})
         print(f"{v['name']:<40} {method or '-':<7} {kept:>3}  {'' if method else note}", flush=True)
