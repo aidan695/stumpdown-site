@@ -563,21 +563,20 @@ const PATCHES={
  "Music":{c:"#c2410c",r:"#f6c48a",i:'<path d="M46 30v32"/><path d="M46 30l20-5v30"/><circle cx="40" cy="63" r="7" fill="currentColor"/><circle cx="60" cy="56" r="7" fill="currentColor"/>'},
  "Roll Call":{c:"#1f5ba8",r:"#cfe0f5",i:'<path d="M30 46h8l22-12v32L38 54h-8z" fill="currentColor"/><path d="M38 54l4 12h6l-3-11"/><path d="M66 40c4 4 4 12 0 16M70 35c7 7 7 19 0 26"/>'},
  "Brew Camp":{c:"#b8782a",r:"#f3dcae",i:'<path d="M34 34h26v30a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4z"/><path d="M60 40h5a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-5"/><path d="M34 34c2-6 8-6 10-3 2-4 9-4 11 0 3-2 7 0 5 3" fill="currentColor"/><path d="M42 44v16M50 44v16"/>'},
- "Kids Camp":{c:"#3f8f4f",r:"#d5ecd0",i:'<path d="M50 28l14 14-14 14-14-14z" fill="currentColor"/><path d="M50 56c-2 6 4 8 0 14"/><path d="M47 62l-4 2M51 66l4 1"/>'},
+ "Kids Camp":{c:"#3f8f4f",r:"#d5ecd0",i:'<path d="M32 68V32M42 68V32M32 40h10M32 50h10M32 60h10"/><path d="M42 32h6c4 0 6 3 8 8l6 16c2 6 5 10 12 12"/><path d="M42 40h4c3 0 5 2 6 6l6 14c2 5 5 8 10 9"/>'},
  "Makers Market":{c:"#7a5ea8",r:"#e3d8f2",i:'<path d="M28 46l22-16 22 16z" fill="currentColor"/><path d="M32 46v20h36V46"/><path d="M44 66V54h12v12"/>'},
  "Art Camp":{c:"#b23a2a",r:"#f4cfc6",i:'<path d="M62 28L42 52"/><path d="M42 52c-6 0-9 4-9 10 0 3-2 5-4 6 8 2 16 0 17-8 0-3-1-6-4-8z" fill="currentColor"/><circle cx="60" cy="58" r="3" fill="currentColor"/><circle cx="66" cy="50" r="2.5" fill="currentColor"/>'},
- "Shop Talk":{c:"#2f6e8f",r:"#cde3ec",i:'<path d="M28 34h28v18H40l-8 6v-6h-4z" fill="currentColor"/><path d="M60 42h12v16h-4v6l-7-6H48v-4"/>'},
+ "Shop Talk":{c:"#2f6e8f",r:"#cde3ec",i:'<rect x="26" y="34" width="20" height="6" rx="3" fill="currentColor"/><path d="M30 40l-3 28M42 40l3 28M28 56h16"/><rect x="54" y="34" width="20" height="6" rx="3" fill="currentColor"/><path d="M58 40l-3 28M70 40l3 28M56 56h16"/>'},
  "Wellness Camp":{c:"#2e8a7a",r:"#cdebe4",i:'<circle cx="50" cy="38" r="7" fill="currentColor"/><path d="M50 68c-12-4-16-14-14-22 8 2 13 8 14 16 1-8 6-14 14-16 2 8-2 18-14 22z" fill="currentColor"/>'},
  "Crew":{c:"#1b2b22",r:"#e0a33a",i:'<path d="M58 30a10 10 0 0 0-12 13L30 59a4 4 0 0 0 6 6l16-16a10 10 0 0 0 13-12l-6 6-6-1-1-6z" fill="currentColor"/>'},
  "Volunteer Camp":{c:"#c0457a",r:"#f4d2e2",i:'<path d="M50 66s-18-10-18-22c0-6 5-10 10-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 10 4 10 10 0 12-18 22-18 22z" fill="currentColor"/>'}
 };
-function patchSVG(name,size){const p=PATCHES[name]||PATCHES["Music"];const id="pt"+Math.random().toString(36).slice(2,8);const label=String(name).toUpperCase();
- return `<svg class="patch" viewBox="0 0 100 100" width="${size||64}" height="${size||64}" role="img" aria-label="${label} patch"><defs><path id="${id}" d="M19 50a31 31 0 0 1 62 0"/></defs>
+function patchSVG(name,size){const p=PATCHES[name]||PATCHES["Music"];const id="pt"+Math.random().toString(36).slice(2,8);
+ return `<svg class="patch" viewBox="0 0 100 100" width="${size||64}" height="${size||64}" role="img" aria-label="${String(name)} patch"><defs><path id="${id}" d="M17 50a33 33 0 0 0 66 0"/></defs>
  <circle cx="50" cy="50" r="48" fill="${p.c}"/><circle cx="50" cy="50" r="44.5" fill="none" stroke="${p.r}" stroke-width="1.6" stroke-dasharray="2.6 2"/>
  <circle cx="50" cy="50" r="41" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
- <text font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="${Math.min(11,112/label.length).toFixed(1)}" letter-spacing="${label.length>11?0.6:1.2}" fill="${p.r}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${label}</textPath></text>
- <g transform="translate(0 6) scale(.82) translate(11 4)" fill="none" stroke="${p.r}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" color="${p.r}">${p.i}</g>
- <text x="50" y="86" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="7" letter-spacing="1.5" fill="${p.r}" text-anchor="middle" opacity=".85">STUMPDOWN</text></svg>`}
+ <g transform="translate(50 42) scale(.92) translate(-50 -49)" fill="none" stroke="${p.r}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" color="${p.r}">${p.i}</g>
+ <text font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="11" letter-spacing="2" fill="${p.r}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">STUMPDOWN</textPath></text></svg>`}
 
 // ---------- artists & stakeholders ----------
 const ART=DATA.ART||{};
