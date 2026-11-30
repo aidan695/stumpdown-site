@@ -31,7 +31,8 @@ nav.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;fon
 nav.top .links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav.top .links a{font:500 15px Oswald;text-decoration:none;padding:10px 12px;border-radius:8px}
 nav.top .links a:hover,nav.top .links a:focus-visible{background:var(--forest2)}
-nav.top .links a.cta{background:var(--orange);color:#1a0d05}
+nav.top .links a.on{color:var(--orange,#ff6a2b)}
+.links a.cta{background:var(--orange);color:#1a0d05}
 .hero{background:radial-gradient(1200px 600px at 80% 30%,#245a45 0%,var(--forest) 55%,#0b241b 100%);color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(78vh,640px)}
 .hero h1{font-size:clamp(64px,11vw,140px);line-height:.9}
@@ -152,6 +153,19 @@ legend{font:30px/1 "Bebas Neue";color:var(--forest2);margin-bottom:6px;padding:0
 .wk-v ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.wk-v li{display:flex;gap:10px;font-size:15px}
 .wk-v time{font:600 14px Oswald;color:var(--orange-ink);min-width:62px}.wk-v li a{color:var(--ink)}
 .wk-empty{padding:18px;border:2px dashed var(--line);border-radius:14px;color:var(--muted)}
+.stats4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:22px 0}
+.how3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.stg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.stg .when{font:600 12px Oswald;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stg h3{margin:0;font-size:22px}.stg b{font:600 28px Oswald;color:var(--orange-ink)}.stg p{margin:0;font-size:15px}
+.split{display:flex;border-radius:12px;overflow:hidden;min-height:46px;margin:10px 0 8px}
+.split span{display:flex;align-items:center;padding:0 10px;color:#fff;font:600 14px Oswald;white-space:nowrap;overflow:hidden}
+.checks{padding-left:1.1em;margin:0}.checks li{margin:0 0 10px}
+.cta-band{background:var(--forest);color:#fff}.cta-band h2{color:#fff}.cta-band p{color:#d6e6da}
+.btn.ghost-dark{border:2px solid currentColor;background:transparent}
+[data-page][hidden]{display:none!important}
+#model .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start}
 .rpins{position:absolute;inset:0;pointer-events:none}
 .rpin{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:2px solid #fff;pointer-events:auto;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .rpin.big{width:20px;height:20px}.rpin.sel{outline:3px solid var(--ink);z-index:3}
@@ -178,26 +192,26 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <div class="mock">Mockup for partner feedback. Dates, venues, artists and curators shown here are illustrative; nothing is booked or confirmed.</div>
 <nav class="top" aria-label="Main">
   <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 400 400" aria-hidden="true"><use href="#rec"/></svg>Stumpdown</a>
-  <div class="links"><a href="#here">Already here</a><a href="#thisweek">This week</a><a href="#calendar">Calendar</a><a href="#curators">Curators</a><a href="#camps">Camps</a><a href="#involved">Get involved</a><a href="#radar">On our radar</a><a class="cta" href="#survey">Give feedback</a></div>
+  <div class="links"><a href="#home" data-nav="home">The plan</a><a href="#thisweek" data-nav="thisweek">This week</a><a href="#radar" data-nav="radar">Venues</a><a href="#festival" data-nav="festival">Sample festival</a><a href="/app/">App demo</a><a class="cta" href="#involved" data-nav="involved">Get involved</a></div>
 </nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="rec"></g></defs></svg>
 
 <main id="mainview">
-<header class="hero band" id="home">
+<header class="hero band" id="home" data-page="home">
   <div class="wrap">
     <div>
       <h1>Stumpdown</h1>
       <div class="sub">Portland's citywide music &amp; culture festival. Four days, every scene, one wristband.</div>
       <p>For one long weekend the city books, pays and promotes the musicians, venues and makers who are already here, and brings in artists from out of town to play alongside them. Half local, half visiting, spread across clubs, halls, taverns and two park stages.</p>
       <div class="dates"><b>Proposed</b> Thu&nbsp;Sep&nbsp;14 – Sun&nbsp;Sep&nbsp;17, 2028</div>
-      <div class="btns"><a class="btn primary" href="#calendar">See the sample calendar</a><a class="btn ghost" href="#survey">Tell us what you think</a></div>
+      <div class="btns"><a class="btn primary" href="#case">Why Portland needs this</a><a class="btn ghost" href="#involved">Tell us what you think</a></div>
     </div>
     <div class="logo-big"><svg viewBox="0 0 400 400" role="img" aria-label="Stumpdown logo: a tree stump seen from above, its rings drawn as record grooves, roots radiating as volume bars"><g class="spin"><use href="#rec"/></g></svg></div>
   </div>
 </header>
 
-<section class="here band" id="here">
+<section class="here band" id="here" data-page="home">
   <div class="wrap grid">
     <div>
       <h2>We're already here</h2>
@@ -210,7 +224,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
         <div class="stat"><b>2,069</b><span>upcoming shows across 64 venues in one month's listings</span></div>
         <div class="stat"><b>17</b><span>venues closed or changed in recent years</span></div>
       </div>
-      <p style="margin:14px 0 0"><a class="btn primary" href="#radar" style="min-height:44px">See all 169 venues on the map</a></p>
+      <p style="margin:14px 0 0"><a class="btn primary" href="#radar" style="min-height:44px">See all 169 venues</a> <a class="btn ghost-dark" href="#thisweek" style="min-height:44px">What's on this week</a></p>
       <div class="src">Source: Stumpdown venue index and calendar scan, November 2026 (PDX After Dark listings, venue sites).</div>
     </div>
   </div>
@@ -223,7 +237,73 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="thisweek">
+<section class="band" id="case" data-page="home">
+  <div class="wrap">
+    <h2>The economic case</h2>
+    <p style="max-width:50em">Portland's music economy is already big. What it's missing is investment and a week that puts it on the map. Stumpdown keeps the money with the people and places that make the scene.</p>
+    <div class="stats stats4">
+      <div class="stat"><b>$3.8B</b><span>a year from Oregon's for-profit music sector, with 22,997 jobs; 80% are in Portland</span></div>
+      <div class="stat"><b>$350K</b><span>left in the City Arts Tax small-grants pool after a 35% cut</span></div>
+      <div class="stat"><b>$6 : $1</b><span>economic output per dollar spent, reported by Treefort in Boise, our closest model</span></div>
+      <div class="stat"><b>47%</b><span>of Treefort's audience travels 50+ miles: hotel nights, meals and shopping</span></div>
+    </div>
+    <div class="how how3">
+      <div><h3>Money stays local</h3>Every artist, crew member and curator is paid. Venues keep their bar and food sales and get a guarantee for each night.</div>
+      <div><h3>Visitors in the shoulder season</h3>Mid-September, after summer festivals and peak hotel season, brings visitors when rooms would otherwise sit empty.</div>
+      <div><h3>Honest numbers</h3>Year one will draw mostly locals, so we'll commission an independent impact study from day one instead of borrowing Treefort's multiplier.</div>
+    </div>
+    <div class="src">Sources: Portland City Councilor Dunphy (Aug 2025); City Auditor (Mar 2026); Treefort Music Fest impact reports. Details and citations are in the full plan.</div>
+  </div>
+</section>
+
+<section class="band here" id="budget" data-page="home">
+  <div class="wrap">
+    <h2>Start small, grow on results</h2>
+    <p style="max-width:50em">We don't need $6 million on day one. Each stage is paid for by what the one before it proved, with clear gates before moving up. All figures are planning estimates until real quotes replace them.</p>
+    <div class="stages">
+      <div class="stg"><span class="when">2027</span><h3>Feasibility</h3><b>$75–150K</b><p>A part-time lead, a fiscal sponsor, venue letters of intent and real quotes.</p></div>
+      <div class="stg"><span class="when">Fall 2027 or spring 2028</span><h3>Pilot</h3><b>$0.48M</b><p>3 nights, 8 venues, about 100 mostly local acts, 2,000 passes.</p></div>
+      <div class="stg"><span class="when">Sept 2028 at the earliest</span><h3>Year one</h3><b>$2.25M</b><p>4 days, 18 venues plus one outdoor stage, about 290 acts, half local, 4,750 passes.</p></div>
+      <div class="stg"><span class="when">Years 2–3</span><h3>Citywide</h3><b>$4.5M</b><p>5 days, 30 venues and two outdoor sites, about 600 acts, 9,000 passes.</p></div>
+      <div class="stg"><span class="when">Year 5 on</span><h3>Full scale</h3><b>$6.1M</b><p>30+ venues, bigger headliners, 12,000 passes; tickets cover about half the budget.</p></div>
+    </div>
+    <h3 style="margin-top:28px">Where the money comes from in year one ($2.25M)</h3>
+    <div class="split" role="img" aria-label="Year one funding: passes 38%, patrons and foundations 21%, corporate sponsors 19%, public sources 18%, merch and market 4%">
+      <span style="flex:38;background:#c2410c">Passes 38%</span><span style="flex:21;background:#6b4a2e">Patrons &amp; foundations 21%</span><span style="flex:19;background:#2f6e8f">Sponsors 19%</span><span style="flex:18;background:#3f7d3a">Public 18%</span><span style="flex:4;background:#7a5ea8" title="Merch and market 4%"></span>
+    </div>
+    <p class="note">Public money (City, Prosper Portland, Travel Portland, Travel Oregon) never tops about a fifth of the budget, and its share falls to about 11% at full scale as pass sales grow. City money is startup runway, not a permanent subsidy. In-kind help such as permits and transit comes on top.</p>
+  </div>
+</section>
+
+<section class="band" id="model" data-page="home">
+  <div class="wrap grid">
+    <div>
+      <h2>Curated by the scene</h2>
+      <p>Instead of one booker deciding what Portland sounds like, the city's existing festivals and collectives each curate a stage under their own name: jazz, roots, punk, hip-hop, all-ages and more. They get paid work and a citywide audience for their own events.</p>
+      <p><a class="btn primary" href="#festival">See the sample festival</a></p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">How we'll know it worked</h3>
+      <ul class="checks">
+        <li><b>Everyone working is paid</b>, with total payroll to local artists, curators and crew published every year.</li>
+        <li><b>Venues have their best week</b>, measured as door and bar revenue against a normal week.</li>
+        <li><b>It pays its own way</b>, with 10,000+ paid wristbands covering the core budget.</li>
+        <li><b>Talent stays</b>, tracked as local artists still based in Portland three years on.</li>
+        <li><b>Partners come back</b>: funders, venues and curators recommit for the next year.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band cta-band" id="next" data-page="home">
+  <div class="wrap">
+    <h2>Help shape it</h2>
+    <p style="max-width:44em">This is a proposal, and it's moving from research to conversations with venues, festivals, artists and the city. Tell us what you think, get the full plan, or poke around.</p>
+    <div class="btns"><a class="btn primary" href="#involved">Take the partner survey</a><a class="btn ghost" href="#thisweek">What's on this week</a><a class="btn ghost" href="#radar">The 169 venues</a><a class="btn ghost" href="/app/">Try the app demo</a></div>
+  </div>
+</section>
+
+<section class="band" id="thisweek" data-page="thisweek" style="padding-top:110px">
   <div class="wrap">
     <h2>This week in Portland</h2>
     <p style="max-width:48em">Stumpdown is a year-round idea: the festival week only works because these rooms are busy every other week too. Here's what's on at the venues on our radar, pulled from their own websites every morning. Click through for tickets and details.</p>
@@ -234,7 +314,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="calendar">
+<section class="band rhead" id="festival" data-page="festival"><div class="wrap"><h2>A sample festival</h2><p style="max-width:52em">What four days of Stumpdown could look like: a sample calendar in real Portland rooms (artist names are invented), stages curated by the city's own festivals, and camps for everything beyond music. Nothing here is booked; it's here so partners can react to something concrete.</p></div></section>
+
+<section class="band" id="calendar" data-page="festival">
   <div class="wrap">
     <div class="cal-head">
       <div><h2>Sample festival calendar</h2><p class="note">Illustrative schedule: real Portland rooms, invented artist names, stages labeled with the festival we'd invite to curate them. Tap ☆ to build your plan.</p></div>
@@ -260,7 +342,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="curators">
+<section class="band" id="curators" data-page="festival">
   <div class="wrap">
     <h2>Stages curated by Portland's festivals</h2>
     <p style="max-width:48em">Stumpdown doesn't hire one booker to decide what Portland sounds like. It invites the city's existing festivals and collectives to each curate a stage under their own name, using the shared wristband, fair-pay rule and production standards.</p>
@@ -275,7 +357,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band here" id="camps">
+<section class="band here" id="camps" data-page="festival">
   <div class="wrap">
     <h2>Camps</h2>
     <p style="max-width:44em">Big bands bring visitors to town. Camps give them, and everyone who lives here, the rest of Portland: brewers, makers, kids' programs, artists and the people who run the scene.</p>
@@ -283,7 +365,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="involved">
+<section class="band" id="involved" data-page="involved" style="padding-top:110px">
   <div class="wrap">
     <h2>Where you fit</h2>
     <p style="max-width:46em">Stumpdown would be run by a nonprofit with a board of local stakeholders, which hires a professional producer and approves the budget. These are the roles we're asking partners to consider. Nothing is set yet; your feedback shapes it.</p>
@@ -295,7 +377,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band survey" id="survey">
+<section class="band survey" id="survey" data-page="involved">
   <div class="wrap">
     <h2>Partner survey</h2>
     <p class="intro">Ten minutes. Tell us whether this is worth building, what you'd change, and whether you'd like a seat at the table. We publish a listening report after each round; we only name organizations that say we can.</p>
@@ -350,7 +432,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </section>
 </main>
-<main id="radarview" hidden>
+<main id="radarview" data-page="radar" hidden>
 <section class="band rhead">
   <div class="wrap">
     <a class="back" href="#home">← Back to the festival</a>
@@ -553,7 +635,16 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
 
 
 document.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=$("reqbox");box.hidden=false;box.scrollIntoView({block:"center",behavior:"smooth"})}));
-function route(){const r=location.hash==="#radar";const was=$("mainview").hidden;$("radarview").hidden=!r;$("mainview").hidden=r;if(r){window.scrollTo(0,0);radarInit()}else if(was){const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo(0,0)}}
+const PAGE_ALIAS={survey:"involved",gform:"involved"};
+function pageOf(h){if(!h)return"home";if(h==="radar")return"radar";const el=document.getElementById(h);const p=el&&el.closest("[data-page]");return p?p.dataset.page:(PAGE_ALIAS[h]||"home")}
+let curPage=null;
+function route(){const h=location.hash.slice(1);const pg=pageOf(h);const changed=pg!==curPage;curPage=pg;
+ document.querySelectorAll("#mainview [data-page]").forEach(el=>el.hidden=el.dataset.page!==pg);
+ $("radarview").hidden=pg!=="radar";$("mainview").hidden=pg==="radar";
+ document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===pg));
+ if(pg==="radar"){window.scrollTo(0,0);radarInit();return}
+ const t=h&&document.getElementById(h);const isPageTop=!t||t.dataset.page&&["home","thisweek","festival","involved"].includes(h);
+ if(t&&!isPageTop)requestAnimationFrame(()=>t.scrollIntoView());else if(changed||!h)window.scrollTo(0,0);else if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 window.addEventListener("hashchange",route);route();
 
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("dump").textContent);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select the text below and copy it"}});
