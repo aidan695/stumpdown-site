@@ -323,6 +323,32 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .wk-hide{font-size:13px}
 .wk-cats{margin:0 0 6px;gap:5px}.wk-cats .chip{min-height:28px;padding:3px 10px;font-size:12.5px;border-width:1px}
 .count{font-size:13px}
+
+.wk-dd{position:relative}
+.wk-dd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:500 13.5px Oswald,sans-serif;color:var(--ink);white-space:nowrap}
+.wk-dd summary::-webkit-details-marker{display:none}
+.wk-dd summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.wk-dd[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.wk-dd.filtered summary{border-color:var(--forest);background:var(--forest);color:#fff}
+.wk-ddp{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(330px,88vw);max-height:min(460px,70vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:10px 12px}
+.wk-ddp h4{margin:8px 0 4px;font:600 12px Oswald;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.wk-ddp h4:first-child{margin-top:0}
+.wk-ddp label{display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:14px;cursor:pointer}
+.wk-ddp label .n{margin-left:auto;color:var(--mute);font-size:12.5px}
+.wk-ddp input{accent-color:var(--forest);width:16px;height:16px}
+.wk-ddp .qk{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.wk-ddp .qk button{all:unset;cursor:pointer;font:500 12.5px Oswald;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.wk-ddp .qk button:hover{border-color:var(--forest)}
+.rpop{position:absolute;transform:translate(-50%,calc(-100% - 16px));width:min(270px,80%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:12px 14px 12px;z-index:6;pointer-events:auto;cursor:default;text-align:left}
+.rpop.below{transform:translate(-50%,16px)}
+.rpop::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.rpop.below::after{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
+.rpop b{display:block;font:600 16px/1.15 Oswald;padding-right:22px}
+.rpop .ty{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin:3px 0 6px}
+.rpop .ty .sw{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rpop p{margin:0 0 6px;font-size:13px;line-height:1.35}
+.rpop .lk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.rpop .x{all:unset;cursor:pointer;position:absolute;top:8px;right:10px;font-size:15px;color:var(--mute);padding:2px 4px}
 </style>
 </head>
 <body>
@@ -453,9 +479,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <div class="wk-days" id="wkdays" role="group" aria-label="Day"></div>
     <div class="wk-bar">
       <div class="seg" id="wkview" role="group" aria-label="View"><button data-view="list">List</button><button data-view="grid">Timeline</button><button data-view="venue">By venue</button></div>
+      <details class="wk-dd" id="wkdd"><summary id="wkddsum">Showing: everything</summary><div class="wk-ddp" id="wkcats"></div></details>
       <label class="wk-hide" id="wkhidebox"><input type="checkbox" id="wkhide"> Hide shows that have ended</label>
     </div>
-    <div class="chips wk-cats" id="wkcats" role="group" aria-label="Event types"></div>
     <p class="count" id="wkcount" style="margin:0 0 12px"></p>
     <div class="wk-list" id="wklist"></div>
     <dialog class="wkdlg" id="wkdlg" aria-label="Show details"><button class="wkdlg-x" aria-label="Close">✕</button><div id="wkdlgbody"></div></dialog>
@@ -1157,7 +1183,9 @@ function rlist(){const q=rst.q.trim().toLowerCase();return RV.map((v,i)=>({v,i})
 function rpins(){const w=$("rmap"),r=w.getBoundingClientRect();const s=Math.min(r.width/rvb[2],r.height/rvb[3]);const ox=(r.width-rvb[2]*s)/2,oy=(r.height-rvb[3]*s)/2;
  let h="";rlist().forEach(({v,i})=>{if(v[10]==null)return;const [x,y]=rpx(v[10],v[11]);const X=ox+(x-rvb[0])*s,Y=oy+(y-rvb[1])*s;if(X<-10||Y<-10||X>r.width+10||Y>r.height+10)return;
   h+=`<button class="rpin ${v[5]>=1000?"big":""} ${v[1]==="partner"?"sq":""} ${rst.sel===i?"sel":""}" style="left:${X}px;top:${Y}px;background:${RTYPES[v[1]][1]}" data-ri="${i}" aria-label="${esc(v[0])}"></button>`;
-  if(rst.sel===i)h+=`<div class="rtip" style="left:${X}px;top:${Y}px">${esc(v[0])}</div>`});$("rpins").innerHTML=h}
+  if(rst.sel===i)h+=rpop(v,X,Y)});$("rpins").innerHTML=h}
+function rpop(v,X,Y){const note=(v[13]||"").replace(/^Open;?\s*/,"");const links=[v[6]?`<a href="${esc(v[6])}" target="_blank" rel="noopener">Website</a>`:"",v[7]&&v[7]!==v[6]?`<a href="${esc(v[7])}" target="_blank" rel="noopener">Events</a>`:"",v[8]?`<a href="https://www.instagram.com/${esc(v[8].replace(/^@/,"").split(/[ /(]/)[0])}" target="_blank" rel="noopener">Instagram</a>`:""].filter(Boolean).join("");
+ const below=Y<190;return `<div class="rpop ${below?"below":""}" style="left:${Math.max(140,Math.min(X,$("rmap").clientWidth-140))}px;top:${Y}px" role="dialog" aria-label="${esc(v[0])}"><button class="x" data-rclose="1" aria-label="Close">✕</button><b>${esc(v[0])}</b><div class="ty"><span class="sw" style="background:${RTYPES[v[1]][1]}"></span>${esc(v[2])} · ${esc(v[3])}${v[5]?` · ${v[5].toLocaleString()} cap.`:""}</div>${v[4]?`<p>${esc(v[4])}</p>`:""}${note?`<p style="color:var(--mute)">${esc(note)}</p>`:""}${v[9]?`<p style="color:var(--mute)">${esc(v[9])}</p>`:""}${links?`<div class="lk">${links}</div>`:""}</div>`}
 function rtable(){const L=rlist();const k=rst.sort;L.sort((a,b)=>k==="cap"?(b.v[5]||0)-(a.v[5]||0):k==="area"?a.v[3].localeCompare(b.v[3])||a.v[0].localeCompare(b.v[0]):a.v[0].localeCompare(b.v[0]));
  $("rcount").textContent=`Showing ${L.length} of ${RV.length}`+(L.some(({v})=>v[10]==null)?" (some offices aren't on the map yet)":"");
  $("rtab").tBodies[0].innerHTML=L.map(({v,i})=>{const note=v[13].replace(/^Open;?\s*/,"");const links=[v[6]?`<a href="${esc(v[6])}" target="_blank" rel="noopener">Website</a>`:"",v[7]&&v[7]!==v[6]?`<a href="${esc(v[7])}" target="_blank" rel="noopener">Events</a>`:"",v[8]?`<a href="https://www.instagram.com/${esc(v[8].replace(/^@/,"").split(/[ /(]/)[0])}" target="_blank" rel="noopener">Instagram</a>`:""].filter(Boolean).join("");
@@ -1165,17 +1193,18 @@ function rtable(){const L=rlist();const k=rst.sort;L.sort((a,b)=>k==="cap"?(b.v[
 function rchips(){$("rtypes").innerHTML=Object.entries(RTYPES).map(([k,[n,c]])=>`<button class="chip" data-rt="${k}" aria-pressed="${rst.on.has(k)}"><span class="sw" style="background:${c}"></span>${n} · ${RV.filter(v=>v[1]===k).length}</button>`).join("")}
 function rsetvb(v){rvb=v;$("rsvg").setAttribute("viewBox",rvb.join(" "));rpins()}
 function rzoom(f){if(f==="fit")return rsetvb([...RFIT]);const c=[rvb[0]+rvb[2]/2,rvb[1]+rvb[3]/2],w=Math.max(60,Math.min(900,rvb[2]*f)),h=w*rvb[3]/rvb[2];rsetvb([c[0]-w/2,c[1]-h/2,w,h])}
-let rinit=false;
+let rinit=false,rmoved=false;
 function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rbase();$("rsvg").setAttribute("viewBox",rvb.join(" "));
  const cnt=k=>RV.filter(v=>v[1]===k).length;const NV=RV.filter(v=>v[1]!=="partner");$("rstats").innerHTML=`<span><b>${NV.length}</b> venues and stages</span><span><b>${RV.length-NV.length}</b> partner organizations</span><span><b>${new Set(NV.map(v=>v[3])).size}</b> neighborhoods</span>`;
  rchips();rtable();rpins();
  $("rtypes").addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;rst.on.has(k)&&rst.on.size>1?rst.on.delete(k):rst.on.add(k);rchips();rtable();rpins()});
  $("rq").addEventListener("input",e=>{rst.q=e.target.value;rtable();rpins()});$("rsort").addEventListener("change",e=>{rst.sort=e.target.value;rtable()});$("rsize").addEventListener("change",e=>{rst.size=e.target.value;rtable();rpins()});
  document.querySelector(".rbtns").addEventListener("click",e=>{const b=e.target.closest("[data-rz]");if(b)rzoom(b.dataset.rz==="fit"?"fit":+b.dataset.rz)});
- $("rpins").addEventListener("click",e=>{const b=e.target.closest("[data-ri]");if(!b)return;rst.sel=+b.dataset.ri;rtable();rpins();const row=$("rv"+rst.sel);if(row)row.scrollIntoView({block:"center",behavior:"smooth"})});
+ $("rpins").addEventListener("click",e=>{if(e.target.closest("[data-rclose]")){rst.sel=null;rtable();rpins();return}if(e.target.closest(".rpop"))return;const b=e.target.closest("[data-ri]");if(!b)return;const i=+b.dataset.ri;rst.sel=rst.sel===i?null:i;rtable();rpins()});
+ $("rmap").addEventListener("click",e=>{if(rst.sel!=null&&!e.target.closest(".rpop,[data-ri]")&&!rmoved){rst.sel=null;rtable();rpins()}});
  $("rtab").addEventListener("click",e=>{if(e.target.closest("a"))return;const tr=e.target.closest("tr[data-ri]");if(!tr)return;rst.sel=+tr.dataset.ri;const v=RV[rst.sel];rtable();if(v[10]==null){rpins();return}const [x,y]=rpx(v[10],v[11]);rsetvb([x-90,y-80,180,160]);$("rmap").scrollIntoView({block:"start",behavior:"smooth"})});
- const m=$("rmap");let drag=null;m.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;drag={x:e.clientX,y:e.clientY,vb:[...rvb]};m.setPointerCapture(e.pointerId)});
- m.addEventListener("pointermove",e=>{if(!drag)return;const r=m.getBoundingClientRect(),s=Math.min(r.width/rvb[2],r.height/rvb[3]);rsetvb([drag.vb[0]-(e.clientX-drag.x)/s,drag.vb[1]-(e.clientY-drag.y)/s,rvb[2],rvb[3]])});
+ const m=$("rmap");let drag=null;m.addEventListener("pointerdown",e=>{rmoved=false;if(e.target.closest("button,.rpop"))return;drag={x:e.clientX,y:e.clientY,vb:[...rvb]};m.setPointerCapture(e.pointerId)});
+ m.addEventListener("pointermove",e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)rmoved=true;const r=m.getBoundingClientRect(),s=Math.min(r.width/rvb[2],r.height/rvb[3]);rsetvb([drag.vb[0]-(e.clientX-drag.x)/s,drag.vb[1]-(e.clientY-drag.y)/s,rvb[2],rvb[3]])});
  const up=()=>drag=null;m.addEventListener("pointerup",up);m.addEventListener("pointercancel",up);m.addEventListener("wheel",e=>{e.preventDefault();rzoom(e.deltaY>0?1.12:.9)},{passive:false});
  new ResizeObserver(()=>rpins()).observe(m)}
 
@@ -1185,7 +1214,8 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
  const nowMin=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());return +p.find(x=>x.type==="hour").value*60+ +p.find(x=>x.type==="minute").value};
  const PXM=1.4,COLW=164;
  let data=null,day=null,view=store.get("sd-wk-view2","list"),hideEnded=store.get("sd-wk-hide",true),evs=[];
- let off=new Set(store.get("sd-wk-off",[]));
+ let off=new Set(store.get("sd-wk-off",[]));let voff=new Set(store.get("sd-wk-voff",[]));
+ const vtype=e=>e.vn?"shared":((RVN[e.v]||[])[1]||"shared");const VT=[...Object.entries(RTYPES).map(([k,[n]])=>[k,n]),["shared","Citywide & several locations"]];
  const CATS=[["music","Live music"],["comedy","Comedy"],["film","Film"],["dance","DJs & dance"],["drag","Drag & cabaret"],["open","Open mics & karaoke"],["theater","Theater & dance"],["talks","Talks & tours"],["art","Art & museums"],["make","Workshops"],["family","Family & holiday"],["outdoors","Outdoors"]];
  function cat(e){const t=e.t.toLowerCase(),k=((RVN[e.v]||[])[2]||"");
   if(/open mic|karaoke|(blues|jazz|people's|bluegrass|old-time|songwriter) jam|jam session/.test(t))return"open";
@@ -1202,7 +1232,7 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   if(k==="Performing arts")return /symphony|orchestra|quartet|gospel|concert|live|holiday|hawai/.test(t)?"music":"theater";
   return"music"}
  const tm=m=>{if(m==null)return"All day";const h=Math.floor(m/60)%24,mm=m%60;return `${(h%12)||12}${mm?":"+String(mm).padStart(2,"0"):""}${h<12?"am":"pm"}`};
- function prep(){const raw=data.events.filter(e=>e.s.slice(0,10)===day&&!off.has(cat(e)));
+ function prep(){const raw=data.events.filter(e=>e.s.slice(0,10)===day&&!off.has(cat(e))&&!voff.has(vtype(e)));
   const out=raw.map(e=>{const h=+e.s.slice(11,13),m=+e.s.slice(14,16);const allday=h===0&&m===0;let v=e.v;
    if(e.vn){let k=RVN.findIndex(r=>r[0]===e.vn&&r[1]==="shared");if(k<0){RVN.push([e.vn,"shared","Several locations","See listing","",0,"","","","",null,null,"",""]);k=RVN.length-1}v=k}
    return {...e,v,st:allday?null:h*60+m}});
@@ -1220,8 +1250,11 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   $("wkdays").innerHTML=days.map((k,i)=>{const d=new Date(k+"T12:00:00");const n=data.events.filter(e=>e.s.slice(0,10)===k).length;return `<button data-wk="${k}" aria-pressed="${k===day}" aria-label="${D[d.getDay()]} ${M[d.getMonth()]} ${d.getDate()}, ${n} listings"><b>${i===0?"Today":i===1?"Tomorrow":D[d.getDay()]}</b><span>${i<2?D[d.getDay()]+" ":""}${M[d.getMonth()]} ${d.getDate()}</span><i>${n}</i></button>`}).join("");
   document.querySelectorAll("#wkview button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
   $("wkhide").checked=hideEnded;$("wkhidebox").hidden=!isToday()||view==="grid";
-  const dayAll=data.events.filter(e=>e.s.slice(0,10)===day);const cnt={};dayAll.forEach(e=>{const c=cat(e);cnt[c]=(cnt[c]||0)+1});
-  $("wkcats").innerHTML=`<button class="chip" data-cats="all" aria-pressed="${!off.size}">All types</button><button class="chip" data-cats="music" aria-pressed="${off.size===CATS.length-1&&!off.has("music")}">Music only</button>`+CATS.filter(([k])=>cnt[k]).map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${!off.has(k)}">${l} <span class="n">${cnt[k]}</span></button>`).join("");
+  const dayAll=data.events.filter(e=>e.s.slice(0,10)===day);const cnt={},vc={};dayAll.forEach(e=>{const c=cat(e);cnt[c]=(cnt[c]||0)+1;const t=vtype(e);vc[t]=(vc[t]||0)+1});
+  const cOn=CATS.filter(([k])=>cnt[k]),vOn=VT.filter(([k])=>vc[k]);const nOffC=cOn.filter(([k])=>off.has(k)).length,nOffV=vOn.filter(([k])=>voff.has(k)).length;
+  $("wkddsum").textContent=!nOffC&&!nOffV?"Showing: everything":(nOffC===cOn.length-1&&!off.has("music")&&!nOffV?"Showing: live music":`Showing: ${cOn.length-nOffC} of ${cOn.length} types`+(nOffV?`, ${vOn.length-nOffV} of ${vOn.length} venue kinds`:""));
+  $("wkdd").classList.toggle("filtered",!!(nOffC||nOffV));
+  $("wkcats").innerHTML=`<div class="qk"><button data-cats="all">Show everything</button><button data-cats="music">Live music only</button></div><h4>What's on</h4>`+cOn.map(([k,l])=>`<label><input type="checkbox" data-cat="${k}" ${off.has(k)?"":"checked"}>${l}<span class="n">${cnt[k]}</span></label>`).join("")+`<h4>Kind of venue</h4>`+vOn.map(([k,l])=>`<label><input type="checkbox" data-vt="${k}" ${voff.has(k)?"":"checked"}>${l}<span class="n">${vc[k]}</span></label>`).join("");
   evs=prep();const nV=new Set(evs.map(e=>e.v)).size;const gone=evs.filter(ended).length;
   const hiddenN=dayAll.length-evs.length;
   $("wkcount").textContent=`${evs.length} listings at ${nV} venues${hiddenN?` (${hiddenN} filtered out)`:""}${isToday()&&gone?` · ${gone} already ended`:""} · updated ${new Date(data.updated).toLocaleString("en-US",{timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`;
@@ -1271,10 +1304,12 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   $("wkdlgbody").innerHTML=`<div class="cr-more">${detailHTML(e,dl)}</div>`;const d=$("wkdlg");if(d.showModal)d.showModal();else d.setAttribute("open","")}
  $("wkdays").addEventListener("click",e=>{const b=e.target.closest("[data-wk]");if(b){day=b.dataset.wk;render()}});
  $("wkview").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b){view=b.dataset.view;store.set("sd-wk-view2",view);render()}});
- $("wkcats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.cats==="all")off=new Set();else if(b.dataset.cats==="music")off=new Set(CATS.map(c=>c[0]).filter(k=>k!=="music"));
-  else{const k=b.dataset.cat;off.has(k)?off.delete(k):off.add(k)}
-  store.set("sd-wk-off",[...off]);render()});
+ const wkSave=()=>{store.set("sd-wk-off",[...off]);store.set("sd-wk-voff",[...voff]);render()};
+ $("wkcats").addEventListener("click",e=>{const b=e.target.closest("button[data-cats]");if(!b)return;
+  if(b.dataset.cats==="all"){off=new Set();voff=new Set()}else{off=new Set(CATS.map(c=>c[0]).filter(k=>k!=="music"));voff=new Set()}wkSave()});
+ $("wkcats").addEventListener("change",e=>{const i=e.target;if(i.dataset.cat){const k=i.dataset.cat;i.checked?off.delete(k):off.add(k)}else if(i.dataset.vt){const k=i.dataset.vt;i.checked?voff.delete(k):voff.add(k)}wkSave()});
+ document.addEventListener("click",e=>{const d=$("wkdd");if(d&&d.open&&!d.contains(e.target))d.open=false});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("wkdd");if(d&&d.open){d.open=false;d.querySelector("summary").focus()}}});
  $("wkhide").addEventListener("change",e=>{hideEnded=e.target.checked;store.set("sd-wk-hide",hideEnded);render()});
  $("wklist").addEventListener("click",e=>{if(e.target.id==="wkshowall"){hideEnded=false;store.set("sd-wk-hide",false);render();return}
   const r=e.target.closest(".cr-row");if(r){toggleRow($("wklist"),r);return}
