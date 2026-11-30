@@ -376,13 +376,24 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
  .mpie li{display:flex;align-items:center;gap:10px;font-size:15px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.08)}
  .mpie li i{width:14px;height:14px;border-radius:4px;flex:none}.mpie li b{margin-left:auto;font-family:Oswald,sans-serif}
 }
+
+nav.top{row-gap:6px}
+nav.top .links{margin-left:0;width:100%;flex-basis:100%;order:3}
+nav.top .calnav{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;padding:5px 12px 5px 6px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+nav.top .calnav:hover,nav.top .calnav:focus-visible{background:var(--forest2)}
+nav.top .calnav.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange) inset}
+nav.top .calico{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--orange);color:#1a0d05}
+nav.top .calico b{position:absolute;left:0;right:0;top:15px;text-align:center;font:700 10px/1 Oswald,sans-serif}
+nav.top .calt{display:flex;flex-direction:column;font:500 16px/1.05 Oswald,sans-serif}
+nav.top .calt small{font:400 11.5px/1.2 "Work Sans",sans-serif;opacity:.75}
 </style>
 </head>
 <body>
 <div class="mock">Mockup for partner feedback. Dates, venues, artists and curators shown here are illustrative; nothing is booked or confirmed.</div>
 <nav class="top" aria-label="Main">
   <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 400 400" aria-hidden="true"><use href="#rec"/></svg>Stumpdown</a>
-  <div class="links"><a href="#home" data-nav="home">The plan</a><a class="cta" href="#involved" data-nav="involved">Get involved</a><a href="#thisweek" data-nav="thisweek">This week</a><a href="#radar" data-nav="radar">Venues</a><a href="#festival" data-nav="festival">Sample festival</a><a href="/app/">App demo</a></div>
+  <a class="calnav" href="#thisweek" data-nav="thisweek" aria-label="Events calendar: what's on in Portland this week"><span class="calico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b id="calday"></b></span><span class="calt">Events<small>This week</small></span></a>
+  <div class="links"><a href="#home" data-nav="home">The plan</a><a class="cta" href="#involved" data-nav="involved">Get involved</a><a href="#radar" data-nav="radar">Venues</a><a href="#festival" data-nav="festival">Sample festival</a><a href="/app/">App demo</a></div>
 </nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="rec"></g></defs></svg>
@@ -1382,6 +1393,7 @@ function route(){const h=location.hash.slice(1);const pg=pageOf(h);const changed
  const t=h&&document.getElementById(h);const isPageTop=!t||t.dataset.page&&["home","thisweek","festival","involved"].includes(h);
  if(t&&!isPageTop)requestAnimationFrame(()=>t.scrollIntoView());else if(changed||!h)window.scrollTo(0,0);else if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 window.addEventListener("hashchange",route);route();
+(function(){const d=document.getElementById("calday");if(d)d.textContent=new Date().toLocaleDateString("en-US",{timeZone:"America/Los_Angeles",day:"numeric"})})();
 
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("dump").textContent);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select the text below and copy it"}});
 }
