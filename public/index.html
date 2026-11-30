@@ -354,6 +354,17 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .rdd summary{width:100%;box-sizing:border-box;justify-content:space-between;border-radius:10px;min-height:42px;font:400 15px "Work Sans",sans-serif}
 .rdd .wk-ddp{right:0;left:auto;width:min(300px,88vw)}
 .wk-ddp .sw{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+
+.applaunch{display:none}
+.appover{position:fixed;inset:0;z-index:9999;background:#F3EAD3}
+.appover iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.appx{position:absolute;z-index:2;left:10px;top:calc(4px + env(safe-area-inset-top));border:0;border-radius:999px;background:rgba(27,43,34,.9);color:#fff;font:600 13px Oswald,sans-serif;padding:5px 11px}
+@media(max-width:600px){.appframe{display:none}
+ .applaunch{display:flex;gap:16px;align-items:center;width:100%;margin-top:16px;text-align:left;background:var(--forest);color:#fff;border:0;border-radius:20px;padding:18px;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+ .applaunch b{display:block;font:600 20px Oswald,sans-serif}.applaunch span span{font-size:14px;opacity:.85}
+ .al-ph{flex:none;width:54px;height:96px;border-radius:12px;background:#0f1612;padding:4px;box-sizing:border-box}
+ .al-ph i{display:block;width:100%;height:100%;border-radius:8px;background:linear-gradient(#F3EAD3 0 18%,#d9c9a3 18% 22%,#F3EAD3 22% 80%,#2f5a44 80%)}
+}
 </style>
 </head>
 <body>
@@ -501,8 +512,10 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   <div class="wrap">
     <h2>Your festival, start to finish</h2>
     <p style="max-width:50em">Walk through it the way a festivalgoer would: buy a pass or sign up to volunteer, link your wristband, star the shows you want, share your location with friends and pick a pathway. Then run the weekend: rooms fill and empty, the app reroutes you when a room is full, and the Quests tab tracks your camp passport, scavenger hunt and community quests. Real Portland rooms and capacities; the lineup is the sample poster and everything else is simulated.</p>
-    <div class="appframe"><iframe src="/app/?embed=1" title="Stumpdown app demo" loading="lazy"></iframe></div>
-    <p class="note">Works on a phone too. <a href="/app/" target="_blank" rel="noopener">Open the app demo full screen ↗</a></p>
+    <div class="appframe"><iframe data-src="/app/?embed=1" title="Stumpdown app demo" loading="lazy"></iframe></div>
+    <button class="applaunch" id="applaunch"><span class="al-ph" aria-hidden="true"><i></i></span><span><b>Open the app demo</b><span>Takes over your screen like the real app. Tap Done or swipe back to return.</span></span></button>
+    <p class="note appnote">Prefer a separate tab? <a href="/app/" target="_blank" rel="noopener">Open the app demo full screen ↗</a></p>
+    <div class="appover" id="appover" hidden><button class="appx" id="appx" aria-label="Close the app demo">✕ Close</button></div>
   </div>
 </section>
 <section class="band here" id="poster" data-page="festival">
@@ -1360,5 +1373,14 @@ window.addEventListener("hashchange",route);route();
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("dump").textContent);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select the text below and copy it"}});
 }
 </script>
+
+<script>(function(){const f=document.querySelector(".appframe iframe");const wide=matchMedia("(min-width:601px)");
+ const load=()=>{if(wide.matches&&!f.src)f.src=f.dataset.src};load();wide.addEventListener?.("change",load);
+ const ov=document.getElementById("appover"),btn=document.getElementById("applaunch");if(!btn)return;
+ const close=()=>{if(ov.hidden)return;ov.hidden=true;const fr=ov.querySelector("iframe");if(fr)fr.remove();document.documentElement.style.overflow="";document.body.style.overflow=""};
+ btn.addEventListener("click",()=>{const fr=document.createElement("iframe");fr.src="/app/?embed=1";fr.title="Stumpdown app demo";fr.allow="fullscreen";ov.appendChild(fr);ov.hidden=false;document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";try{history.pushState({sdapp:1},"",location.href)}catch(e){};
+  const el=ov;if(el.requestFullscreen&&matchMedia("(pointer:coarse)").matches)el.requestFullscreen().catch(()=>{})});
+ document.getElementById("appx").addEventListener("click",()=>{if(history.state&&history.state.sdapp)history.back();else close();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})});
+ addEventListener("popstate",close);document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&!ov.hidden){}});})();</script>
 </body>
 </html>
