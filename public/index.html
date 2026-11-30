@@ -278,6 +278,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .tg-vh b{display:block;font:600 14px/1.15 Oswald;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tg-vh span{font-size:12px;color:var(--muted)}
 .tg-adl{position:sticky;left:0;z-index:2;background:var(--card);font:600 11px Oswald;color:var(--muted);padding:6px;border-bottom:1px solid var(--line)}
 .tg-adc{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:3px}
+.tg-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}.tg-adl2{font:600 12px Oswald;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
 .tg-ad{all:unset;cursor:pointer;font-size:12px;line-height:1.2;background:var(--chip);border-radius:6px;padding:4px 6px}
 .tg-axis{position:sticky;left:0;z-index:2;background:var(--card)}
 .tg-hr{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.tg-hr span{position:absolute;top:2px;right:6px;font:600 11px Oswald;color:var(--muted)}
@@ -1266,7 +1267,7 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
  }
  function grid(){const timed=evs.filter(e=>e.st!=null),allday=evs.filter(e=>e.st==null);
   const key=v=>{const l=evs.filter(e=>e.v===v);const live=l.filter(e=>!ended(e)&&e.st!=null);return [live.length?0:1,live.length?Math.min(...live.map(e=>e.st)):Math.min(...l.map(e=>e.st??9999))]};
-  const vs=[...new Set(evs.map(e=>e.v))].sort((a,b)=>{const ka=key(a),kb=key(b);return ka[0]-kb[0]||ka[1]-kb[1]||venueName(a).localeCompare(venueName(b))});
+  const vs=[...new Set(timed.map(e=>e.v))].sort((a,b)=>{const ka=key(a),kb=key(b);return ka[0]-kb[0]||ka[1]-kb[1]||venueName(a).localeCompare(venueName(b))});
   let t0=timed.length?Math.floor(Math.min(...timed.map(e=>e.st))/60)*60:600,t1=timed.length?Math.ceil(Math.max(...timed.map(e=>e.en))/60)*60:1380;
   if(isToday()){const n=nowMin();t0=Math.min(t0,Math.floor(n/60)*60);t1=Math.max(t1,Math.ceil((n+30)/60)*60)}
   const H=(t1-t0)*PXM;
@@ -1275,12 +1276,12 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
    // lanes for overlapping shows at one venue
    const lanes=[];mine.forEach(e=>{let k=lanes.findIndex(end=>end<=e.st);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=e.en;e.lane=k});const L=Math.max(1,lanes.length);
    const blocks=mine.map(e=>`<button class="tg-ev ${ended(e)?"past":""} ${onNow(e)?"now":""}" data-ei="${evs.indexOf(e)}" style="top:${(e.st-t0)*PXM}px;height:${Math.max(28,(e.en-e.st)*PXM-3)}px;left:${e.lane/L*100}%;width:calc(${100/L}% - 4px)"><time>${tm(e.st)}</time><b>${esc(e.t)}</b></button>`).join("");
-   const ad=allday.filter(e=>e.v===v).map(e=>`<button class="tg-ad ${""}" data-ei="${evs.indexOf(e)}">${esc(e.t)}</button>`).join("");
-   return {head:`<div class="tg-vh"><b>${esc(r?r[0]:"Venue")}</b><span>${esc(r?r[3]:"")}</span></div>`,ad,body:`<div class="tg-col" style="height:${H}px">${blocks}</div>`}});
-  const hasAD=allday.length>0;
-  $("wklist").innerHTML=`<div class="tg" id="tg" style="--cols:${vs.length};--colw:${COLW}px">
+   return {head:`<div class="tg-vh"><b>${esc(r?r[0]:"Venue")}</b><span>${esc(r?r[3]:"")}</span></div>`,body:`<div class="tg-col" style="height:${H}px">${blocks}</div>`}});
+  const hasAD=false;
+  const strip=allday.length?`<div class="tg-strip"><span class="tg-adl2">All day</span>${allday.map(e=>`<button class="tg-ad" data-ei="${evs.indexOf(e)}"><b>${esc(e.t)}</b> · ${esc(venueName(e.v))}</button>`).join("")}</div>`:"";
+  if(!vs.length){$("wklist").innerHTML=strip||`<div class="wk-empty">No timed listings for this day.</div>`;return}
+  $("wklist").innerHTML=strip+`<div class="tg" id="tg" style="--cols:${vs.length};--colw:${COLW}px">
    <div class="tg-corner"></div>${cols.map(c=>c.head).join("")}
-   ${hasAD?`<div class="tg-adl">All day</div>${cols.map(c=>`<div class="tg-adc">${c.ad}</div>`).join("")}`:""}
    <div class="tg-axis" style="height:${H}px">${rows}</div>${cols.map(c=>c.body).join("")}
    ${isToday()?`<div class="tg-now" id="tgnow" style="--h:${H}px"><span id="tgnowl"></span></div>`:""}
   </div>`;
