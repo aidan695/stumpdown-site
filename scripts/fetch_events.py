@@ -303,6 +303,64 @@ def venue_events(v):
     return [], None, note if pages else "no url"
 
 
+def _norm(t):
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+def resolve_shared(events, venues):
+    """One show listed under several venues (shared calendars such as Portland'5 or city parks)
+    is the same event. Keep it once, at the venue its own page names; otherwise at the first."""
+    by_id = {v["id"]: v for v in venues}
+    groups = {}
+    for e in events:
+        key = e["u"] if e.get("u") and urlparse(e["u"]).path not in ("", "/") else (e["s"][:16], e["t"].lower())
+        groups.setdefault((key, e["s"][:16]), []).append(e)
+    out, page_cache = [], {}
+    for (_, _), grp in groups.items():
+        vids = []
+        for e in grp:
+            if e["v"] not in vids:
+                vids.append(e["v"])
+        if len(vids) == 1:
+            out.extend(grp[:1] if len(grp) > 1 else grp)
+            continue
+        pick = None
+        url = grp[0].get("u")
+        if url:
+            if url not in page_cache:
+                r, _ = get(url)
+                txt = ""
+                if r is not None:
+                    soup = BeautifulSoup(r.text, "html.parser")
+                    for tag in soup.select("nav, header, footer, script, style, [class*=menu], [class*=Menu]"):
+                        tag.decompose()
+                    txt = re.sub(r"\s+", " ", soup.get_text(" ")).lower()
+                    m = re.search(r"\b(location|venue|where)\b[:\s]+(.{0,120})", txt)
+                    if m:  # the event's own "Location: …" line wins over anything else on the page
+                        txt = m.group(2) + " || " + txt
+                page_cache[url] = txt
+            text = page_cache[url]
+            hits = [(text.find(by_id[v]["name"].lower()), v) for v in vids if by_id[v]["name"].lower() in text]
+            if not hits:  # names like "Newmark Theatre (Hatfield Hall)": match the part before the bracket
+                hits = [(text.find(by_id[v]["name"].split(" (")[0].lower()), v) for v in vids if by_id[v]["name"].split(" (")[0].lower() in text]
+            if not hits:  # try the short form, e.g. "Schnitzer" or "Keller"
+                for v in vids:
+                    words = [w for w in re.findall(r"[a-z']+", by_id[v]["name"].lower()) if len(w) > 5 and w not in ("theatre", "theater", "auditorium", "concert", "center", "hatfield")]
+                    for w in words:
+                        if w in text:
+                            hits.append((text.find(w), v))
+                            break
+            if hits:
+                pick = sorted(hits)[0][1]
+        e = dict(grp[0])
+        e["v"] = pick if pick is not None else vids[0]
+        if pick is None:
+            host = urlparse(url or "").netloc.replace("www.", "")
+            e["vn"] = "Portland Parks & Recreation" if "portland.gov" in host and "/parks" in (url or "") else (host or "Several venues")
+        out.append(e)
+    return out
+
+
 def main():
     venues = json.load(open(ROOT / "data" / "venues.json"))
     fp = ROOT / "data" / "feeds.json"
@@ -332,6 +390,7 @@ def main():
                 kept += 1
         status.append({"v": v["id"], "method": method, "found": kept, "note": None if method else note})
         print(f"{v['name']:<40} {method or '-':<7} {kept:>3}  {'' if method else note}", flush=True)
+    events = resolve_shared(events, venues)
     events.sort(key=lambda e: (e["s"], e["v"]))
     # de-duplicate the same show listed twice
     seen, uniq = set(), []

@@ -1211,7 +1211,9 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   return"music"}
  const tm=m=>{if(m==null)return"All day";const h=Math.floor(m/60)%24,mm=m%60;return `${(h%12)||12}${mm?":"+String(mm).padStart(2,"0"):""}${h<12?"am":"pm"}`};
  function prep(){const raw=data.events.filter(e=>e.s.slice(0,10)===day&&!off.has(cat(e)));
-  const out=raw.map(e=>{const h=+e.s.slice(11,13),m=+e.s.slice(14,16);const allday=h===0&&m===0;return {...e,st:allday?null:h*60+m}});
+  const out=raw.map(e=>{const h=+e.s.slice(11,13),m=+e.s.slice(14,16);const allday=h===0&&m===0;let v=e.v;
+   if(e.vn){let k=RVN.findIndex(r=>r[0]===e.vn&&r[1]==="shared");if(k<0){RVN.push([e.vn,"shared","Several locations","See listing","",0,"","","","",null,null,"",""]);k=RVN.length-1}v=k}
+   return {...e,v,st:allday?null:h*60+m}});
   // end time: next show at the same venue, capped at 3h; otherwise 2.5h
   const byV={};out.forEach(e=>{(byV[e.v]=byV[e.v]||[]).push(e)});
   Object.values(byV).forEach(l=>{l.sort((a,b)=>(a.st??-1)-(b.st??-1));l.forEach((e,i)=>{if(e.st==null){e.en=null;return}const nx=l.slice(i+1).find(x=>x.st!=null&&x.st>e.st);e.en=Math.min(e.st+(nx?Math.max(45,Math.min(180,nx.st-e.st)):150),e.st+180)})});
