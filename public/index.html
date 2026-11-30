@@ -888,114 +888,126 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <h2>One wristband, every room</h2>
     <p style="max-width:48em">Every pass is a woven fabric wristband with an NFC chip and a barrel lock, the kind big multi-venue festivals use. One tap at any door gets you in and keeps each room's live count accurate, so the app can show where there's still space, even in clubs with bad signal.</p>
     <div class="wb-grid">
-      <figure class="wb" aria-label="Illustration of the Stumpdown wristband being tapped at a venue door"><svg class="wb-scene" viewBox="0 0 640 400" role="img" aria-label="Illustration: a wrist with a woven Stumpdown wristband taps the NFC reader at a venue door; the reader shows a green check and Welcome in.">
+      <figure class="wb" aria-label="Illustration of the Stumpdown wristband being tapped at a venue door"><svg class="wb-scene" viewBox="0 0 640 400" role="img" aria-label="A wrist wearing a woven Stumpdown wristband with a square NFC chip case taps a white door reader; the reader ring glows green.">
 <defs>
-<filter id="ws-hd" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="ws-grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<pattern id="ws-brick" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#8a4630"/><path d="M0 0.5H36M0 9.5H36M9 0V9M27 9V18" stroke="#5e2c1d" stroke-width="1.4"/></pattern>
-<pattern id="ws-weave" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="4" height="4" fill="#ff6b2c"/><rect width="2" height="4" fill="#ea5a1e"/></pattern>
-<pattern id="ws-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V5" stroke="#1d2a22" stroke-width=".9" opacity=".35"/></pattern>
-<radialGradient id="ws-glow" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#f29a3a"/><stop offset="1" stop-color="#7a3a17"/></radialGradient>
-<linearGradient id="ws-barrel" x1="0" x2="1"><stop offset="0" stop-color="#0d1410"/><stop offset=".4" stop-color="#5e6b63"/><stop offset=".55" stop-color="#1f2a24"/><stop offset="1" stop-color="#050807"/></linearGradient>
+<radialGradient id="wr-bg" cx=".3" cy=".4" r=".9"><stop offset="0" stop-color="#7c9a6a"/><stop offset=".55" stop-color="#3f5a43"/><stop offset="1" stop-color="#1c2b22"/></radialGradient>
+<filter id="wr-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="wr-soft" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="wr-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="6" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+<filter id="wr-sh2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter>
+<linearGradient id="wr-reader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef1f0"/><stop offset="1" stop-color="#c9d0cd"/></linearGradient>
+<linearGradient id="wr-readerEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d7dcda"/><stop offset="1" stop-color="#9aa39f"/></linearGradient>
+<radialGradient id="wr-glow" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#5fd17a" stop-opacity="0"/><stop offset=".8" stop-color="#5fd17a" stop-opacity=".55"/><stop offset="1" stop-color="#5fd17a" stop-opacity="0"/></radialGradient>
+<linearGradient id="wr-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c3a0"/><stop offset=".55" stop-color="#e2a982"/><stop offset="1" stop-color="#c88a64"/></linearGradient>
+<linearGradient id="wr-skinH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c7a6"/><stop offset=".6" stop-color="#e4ab85"/><stop offset="1" stop-color="#c4845d"/></linearGradient>
+<linearGradient id="wr-finger" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d79b74"/><stop offset=".45" stop-color="#efbf9b"/><stop offset="1" stop-color="#c9895f"/></linearGradient>
+<linearGradient id="wr-sleeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f2c"/><stop offset="1" stop-color="#0e1110"/></linearGradient>
+<pattern id="wr-print" width="44" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+ <rect width="44" height="22" fill="#ff6b2c"/>
+ <rect y="0" width="44" height="3.2" fill="#12362a"/><rect y="18.8" width="44" height="3.2" fill="#12362a"/>
+ <path d="M4 11 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5" fill="none" stroke="#9bc46a" stroke-width="2.2"/>
+ <circle cx="13" cy="11" r="1.4" fill="#f4efe4"/><circle cx="31" cy="11" r="1.4" fill="#f4efe4"/>
+</pattern>
+<pattern id="wr-weave" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="none"/><rect width="1.5" height="3" fill="#000" opacity=".08"/></pattern>
+<linearGradient id="wr-bandShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="wr-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f3c"/><stop offset=".5" stop-color="#1c201e"/><stop offset="1" stop-color="#0b0d0c"/></linearGradient>
+<linearGradient id="wr-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f4c"/><stop offset=".4" stop-color="#202422"/><stop offset="1" stop-color="#0c0e0d"/></linearGradient>
 </defs>
-<rect width="640" height="400" fill="#f4e6cc"/>
-<g filter="url(#ws-hd)">
-<rect x="250" y="20" width="390" height="300" fill="url(#ws-brick)" stroke="#1d2a22" stroke-width="2"/>
-<rect x="372" y="104" width="150" height="216" fill="url(#ws-glow)" stroke="#1d2a22" stroke-width="2.4"/>
-<path d="M385,320 L388,248.0 Q400,218 412,248.0 L415,320 Z" fill="#3b2216" opacity=".85"/>
-<circle cx="400" cy="228" r="9.3" fill="#3b2216" opacity=".85"/>
-<path d="M421,320 L424,237.2 Q438,204 452,237.2 L455,320 Z" fill="#3b2216" opacity=".85"/>
-<circle cx="438" cy="214" r="10.5" fill="#3b2216" opacity=".85"/>
-<path d="M467,320 L470,244.0 Q482,214 494,244.0 L497,320 Z" fill="#3b2216" opacity=".85"/>
-<circle cx="482" cy="224" r="9.3" fill="#3b2216" opacity=".85"/>
-<path d="M492,320 L495,256.8 Q505,230 515,256.8 L518,320 Z" fill="#3b2216" opacity=".85"/>
-<circle cx="505" cy="240" r="8.1" fill="#3b2216" opacity=".85"/>
-<rect x="360" y="92" width="174" height="14" fill="#2a1a12" stroke="#1d2a22" stroke-width="2"/>
-<rect x="330" y="34" width="234" height="54" rx="6" fill="#12362a" stroke="#1d2a22" stroke-width="2.4"/>
-<circle cx="340.0" cy="40" r="2.2" fill="#ffd27a"/><circle cx="340.0" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="350.4" cy="40" r="2.2" fill="#ffd27a"/><circle cx="350.4" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="360.8" cy="40" r="2.2" fill="#ffd27a"/><circle cx="360.8" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="371.2" cy="40" r="2.2" fill="#ffd27a"/><circle cx="371.2" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="381.6" cy="40" r="2.2" fill="#ffd27a"/><circle cx="381.6" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="392.0" cy="40" r="2.2" fill="#ffd27a"/><circle cx="392.0" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="402.4" cy="40" r="2.2" fill="#ffd27a"/><circle cx="402.4" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="412.8" cy="40" r="2.2" fill="#ffd27a"/><circle cx="412.8" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="423.2" cy="40" r="2.2" fill="#ffd27a"/><circle cx="423.2" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="433.6" cy="40" r="2.2" fill="#ffd27a"/><circle cx="433.6" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="444.0" cy="40" r="2.2" fill="#ffd27a"/><circle cx="444.0" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="454.4" cy="40" r="2.2" fill="#ffd27a"/><circle cx="454.4" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="464.8" cy="40" r="2.2" fill="#ffd27a"/><circle cx="464.8" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="475.2" cy="40" r="2.2" fill="#ffd27a"/><circle cx="475.2" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="485.6" cy="40" r="2.2" fill="#ffd27a"/><circle cx="485.6" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="496.0" cy="40" r="2.2" fill="#ffd27a"/><circle cx="496.0" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="506.4" cy="40" r="2.2" fill="#ffd27a"/><circle cx="506.4" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="516.8" cy="40" r="2.2" fill="#ffd27a"/><circle cx="516.8" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="527.2" cy="40" r="2.2" fill="#ffd27a"/><circle cx="527.2" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="537.6" cy="40" r="2.2" fill="#ffd27a"/><circle cx="537.6" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="548.0" cy="40" r="2.2" fill="#ffd27a"/><circle cx="548.0" cy="82" r="2.2" fill="#ffd27a"/>
-<circle cx="558.4" cy="40" r="2.2" fill="#ffd27a"/><circle cx="558.4" cy="82" r="2.2" fill="#ffd27a"/>
-<text x="447" y="69" font-family="Bebas Neue, Impact, sans-serif" font-size="25" letter-spacing="2" fill="#ff6b2c" text-anchor="middle">STUMPDOWN · LIVE</text>
-<g transform="translate(276 128) rotate(-4)"><rect width="58" height="82" fill="#f4efe4" stroke="#1d2a22" stroke-width="1.6"/><circle cx="29" cy="30" r="17" fill="#f0b35e" stroke="#1d2a22" stroke-width="1.2"/><circle cx="29" cy="30" r="10" fill="none" stroke="#8a4a1e" stroke-width="1"/><circle cx="29" cy="30" r="5" fill="none" stroke="#8a4a1e" stroke-width="1"/><rect x="9" y="56" width="40" height="5" fill="#1d2a22"/><rect x="13" y="66" width="32" height="3" fill="#ff6b2c"/></g>
-<path d="M250 22 Q330 54 380 26 Q450 58 520 24 Q580 50 640 26" fill="none" stroke="#2a1a12" stroke-width="1.5"/>
-<circle cx="262" cy="36.0" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="289" cy="45.3" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="316" cy="42.8" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="343" cy="31.6" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="370" cy="26.0" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="397" cy="33.2" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="424" cy="43.9" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="451" cy="44.5" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="478" cy="34.3" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="505" cy="26.2" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="532" cy="30.6" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="559" cy="41.9" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="586" cy="45.7" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<circle cx="613" cy="37.1" r="3.2" fill="#ffe08a" stroke="#1d2a22" stroke-width=".8"/>
-<path d="M0 320 H640 V400 H0 Z" fill="#c9b591" stroke="#1d2a22" stroke-width="2"/>
-<path d="M0 352 H640 M120 320 L96 400 M300 320 L292 400 M480 320 L494 400" stroke="#a8936d" stroke-width="1.4"/>
+<rect width="640" height="400" fill="url(#wr-bg)"/>
+<g filter="url(#wr-blur)" opacity=".75">
+<circle cx="145" cy="385" r="26" fill="#a7c48b" opacity="0.34"/>
+<circle cx="158" cy="400" r="30" fill="#a7c48b" opacity="0.53"/>
+<circle cx="290" cy="198" r="30" fill="#2f4532" opacity="0.34"/>
+<circle cx="150" cy="8" r="33" fill="#2f4532" opacity="0.54"/>
+<circle cx="583" cy="290" r="53" fill="#a7c48b" opacity="0.80"/>
+<circle cx="40" cy="248" r="39" fill="#a7c48b" opacity="0.47"/>
+<circle cx="442" cy="199" r="52" fill="#5f7d55" opacity="0.59"/>
+<circle cx="91" cy="26" r="67" fill="#2f4532" opacity="0.65"/>
+<circle cx="95" cy="344" r="43" fill="#8fae7b" opacity="0.74"/>
+<circle cx="183" cy="143" r="64" fill="#5f7d55" opacity="0.38"/>
+<circle cx="385" cy="213" r="36" fill="#c9d6a8" opacity="0.77"/>
+<circle cx="540" cy="201" r="30" fill="#5f7d55" opacity="0.48"/>
+<circle cx="182" cy="263" r="60" fill="#8fae7b" opacity="0.76"/>
+<circle cx="349" cy="138" r="65" fill="#c9d6a8" opacity="0.47"/>
 </g>
-<g filter="url(#ws-hd)">
-<rect x="548" y="196" width="14" height="124" fill="#2b3530" stroke="#1d2a22" stroke-width="2"/>
-<ellipse cx="555" cy="322" rx="28" ry="6" fill="#2b3530" stroke="#1d2a22" stroke-width="2"/>
-<g transform="translate(555 186) rotate(-14)"><rect x="-44" y="-58" width="88" height="112" rx="14" fill="#1b241f" stroke="#1d2a22" stroke-width="2.4"/><rect x="-36" y="-50" width="72" height="62" rx="8" fill="#0f2a1d"/><circle cx="0" cy="-26" r="15" fill="#3fa34d" stroke="#9bc46a" stroke-width="2"/><path d="M-7 -26 l5 6 l10 -12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="0" y="2" font-family="Bebas Neue, Impact, sans-serif" font-size="11" fill="#e8f3df" text-anchor="middle" letter-spacing="1">WELCOME IN</text><rect x="-30" y="20" width="60" height="22" rx="6" fill="none" stroke="#9bc46a" stroke-width="1.6" stroke-dasharray="3 2"/><g transform="translate(-14 31)" fill="none" stroke="#9bc46a" stroke-width="1.8" stroke-linecap="round"><path d="M-2 -4 A5 5 0 0 1 -2 4"/><path d="M2 -7 A9 9 0 0 1 2 7"/></g><text x="8" y="35" font-family="Bebas Neue, Impact, sans-serif" font-size="10" fill="#9bc46a" text-anchor="middle">TAP</text><text x="0" y="50" font-family="Oswald, sans-serif" font-size="6.5" fill="#cfd8cc" text-anchor="middle">212 / 300 INSIDE</text></g>
+<g filter="url(#wr-soft)" opacity=".9"><path d="M300 372 L640 300 L640 330 L300 402 Z" fill="url(#wr-rail)"/><rect x="420" y="300" width="18" height="110" fill="#151816"/><rect x="560" y="290" width="18" height="120" fill="#151816"/></g>
+<g filter="url(#wr-sh)" transform="translate(470 182) rotate(8)">
+<rect x="-122" y="-150" width="244" height="292" rx="40" fill="url(#wr-readerEdge)"/>
+<rect x="-122" y="-150" width="232" height="286" rx="38" fill="url(#wr-reader)"/>
+<circle cx="-8" cy="-50" r="66" fill="url(#wr-glow)"/>
+<circle cx="-8" cy="-50" r="52" fill="none" stroke="#3fae5c" stroke-width="7"/>
+<circle cx="-8" cy="-50" r="52" fill="none" stroke="#c8f5d2" stroke-width="2" opacity=".7"/>
+<path d="M-24 -50 l11 12 l22 -26" fill="none" stroke="#3fae5c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82" cy="-30" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="-30" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="-30" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="-21" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="-21" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="-21" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="-12" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="-12" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="-12" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="-3" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="-3" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="-3" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="6" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="6" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="6" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="15" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="15" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="15" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="24" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="24" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="24" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="33" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="33" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="33" r="1.9" fill="#8d9692"/>
+<circle cx="82" cy="42" r="1.9" fill="#8d9692"/>
+<circle cx="89" cy="42" r="1.9" fill="#8d9692"/>
+<circle cx="96" cy="42" r="1.9" fill="#8d9692"/>
+<text x="-8" y="-118" font-family="Oswald, sans-serif" font-size="12" letter-spacing="3" fill="#7d8783" text-anchor="middle">STUMPDOWN</text>
+<text x="-8" y="22" font-family="Oswald, sans-serif" font-weight="600" font-size="12" letter-spacing="2" fill="#3fae5c" text-anchor="middle">WELCOME IN</text>
+<path d="M-108 -128 Q-60 -146 40 -142" fill="none" stroke="#fff" stroke-width="6" opacity=".8" stroke-linecap="round"/>
 </g>
-<path d="M488.8 214 A14 14 0 0 1 488.8 242" fill="none" stroke="#3fa34d" stroke-width="3" stroke-linecap="round" opacity="0.90"/>
-<path d="M491.2 202 A26 26 0 0 1 491.2 254" fill="none" stroke="#3fa34d" stroke-width="3" stroke-linecap="round" opacity="0.68"/>
-<path d="M493.6 190 A38 38 0 0 1 493.6 266" fill="none" stroke="#3fa34d" stroke-width="3" stroke-linecap="round" opacity="0.46"/>
-<g filter="url(#ws-hd)">
-<path d="M-20,400 C80,350 220,282 352,226 L376,288 C260,332 140,380 70,400 Z" fill="#e3ac84" stroke="#1d2a22" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M40,400 C130,356 250,304 370,270 L376,288 C260,332 140,380 70,400 Z" fill="url(#ws-hatch)"/>
-<path d="M-20,400 C40,372 90,348 150,322" fill="none" stroke="#ffd9bd" stroke-width="3" opacity=".6" stroke-linecap="round"/>
-<path d="M-20,400 C10,384 40,370 66,356 L104,396 L104,400 Z" fill="#2f4c3b" stroke="#1d2a22" stroke-width="2.2"/>
-<path d="M352,226 C380,206 414,190 450,188 C478,186 500,198 506,220 C512,246 500,270 474,282 C444,296 404,298 376,288 Z" fill="#e3ac84" stroke="#1d2a22" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M380,286 C410,294 450,292 476,280 C496,270 506,252 506,236 C496,256 470,272 440,278 C420,282 398,284 380,286 Z" fill="url(#ws-hatch)"/>
-<path d="M445,191 Q452,184 459,192" fill="none" stroke="#1d2a22" stroke-width="1.6"/>
-<path d="M465,195 Q472,188 479,196" fill="none" stroke="#1d2a22" stroke-width="1.6"/>
-<path d="M482,204 Q489,197 496,205" fill="none" stroke="#1d2a22" stroke-width="1.6"/>
-<path d="M493,218 Q500,211 507,219" fill="none" stroke="#1d2a22" stroke-width="1.6"/>
-<path d="M460,206 C466,226.0 458,240 452,246" fill="none" stroke="#1d2a22" stroke-width="1.5" opacity=".8"/>
-<path d="M478,210 C484,231.0 478,246 472,252" fill="none" stroke="#1d2a22" stroke-width="1.5" opacity=".8"/>
-<path d="M494,220 C500,239.0 494,252 488,258" fill="none" stroke="#1d2a22" stroke-width="1.5" opacity=".8"/>
-<path d="M444,250 C458,262 482,264 498,252" fill="none" stroke="#1d2a22" stroke-width="1.6"/>
-<path d="M396,228 C418,220 446,222 462,234 C470,240 466,250 456,250 C436,250 414,246 400,242 Z" fill="#e3ac84" stroke="#1d2a22" stroke-width="2"/>
-<path d="M452,236 q7,3 6,10" fill="none" stroke="#1d2a22" stroke-width="1.2"/>
+<path d="M-20 120 C60 120 120 128 180 140 L196 252 C130 270 60 284 -20 300 Z" fill="url(#wr-sleeve)"/>
+<path d="M40 150 C80 150 120 160 160 170" stroke="#3a403c" stroke-width="3" fill="none" opacity=".6"/>
+<path d="M176 140 C230 150 280 160 320 170 L326 248 C280 252 236 254 192 254 Z" fill="url(#wr-skin)"/>
+<g filter="url(#wr-sh2)">
+<path d="M404.1,212.1 L408.4,214.9 L412.4,217.8 L416.2,220.9 L419.8,224.1 L423.1,227.4 L426.2,230.8 L429.0,234.3 L431.6,238.0 L434.0,241.7 L436.1,245.6 L438.1,249.5 L439.8,253.6 L441.2,257.8 L442.5,262.1 L443.5,266.5 L444.3,270.9 L445.3,275.5 L447.8,280.1 L446.7,280.2 L447.1,281.8 L448.1,283.2 L449.5,284.1 L451.2,284.3 L452.8,283.9 L454.2,282.9 L455.1,281.5 L455.3,279.8 L454.2,279.9 L456.1,274.6 L456.0,269.4 L455.3,264.2 L454.3,259.2 L453.0,254.2 L451.5,249.3 L449.7,244.6 L447.6,239.9 L445.3,235.3 L442.7,230.8 L439.8,226.5 L436.6,222.2 L433.2,218.1 L429.4,214.2 L425.5,210.4 L421.2,206.7 L416.7,203.2 L411.9,199.9Z" fill="url(#wr-finger)" stroke="#b9774f" stroke-width="1.2"/>
+<ellipse cx="450.3" cy="273.1" rx="3.4" ry="4.8" fill="#f7dccb" stroke="#d6a183" stroke-width=".8"/>
+<path d="M432.7,234.8 q4.6,3 9.3,0" fill="none" stroke="#c4855f" stroke-width="1" opacity=".6"/>
+<path d="M391.3,224.3 L395.5,228.1 L399.4,231.9 L403.0,235.8 L406.4,239.8 L409.5,243.9 L412.4,248.0 L415.0,252.3 L417.4,256.6 L419.5,261.0 L421.4,265.5 L423.1,270.0 L424.5,274.7 L425.7,279.4 L426.7,284.1 L427.4,288.9 L427.9,293.8 L428.7,298.8 L431.2,303.9 L429.9,303.9 L430.3,305.8 L431.4,307.5 L433.0,308.6 L434.9,309.1 L436.8,308.7 L438.5,307.6 L439.6,306.0 L440.1,304.1 L438.8,304.1 L441.4,298.6 L441.8,293.0 L441.4,287.4 L440.8,281.9 L439.9,276.4 L438.7,271.0 L437.2,265.6 L435.5,260.2 L433.5,255.0 L431.2,249.8 L428.6,244.7 L425.8,239.7 L422.6,234.7 L419.2,229.9 L415.5,225.2 L411.5,220.5 L407.2,216.0 L402.7,211.7Z" fill="url(#wr-finger)" stroke="#b9774f" stroke-width="1.2"/>
+<ellipse cx="434.9" cy="296.5" rx="4.0" ry="5.7" fill="#f7dccb" stroke="#d6a183" stroke-width=".8"/>
+<path d="M419.1,253.7 q5.4,3 10.9,0" fill="none" stroke="#c4855f" stroke-width="1" opacity=".6"/>
+<path d="M374.3,232.4 L378.2,236.4 L381.8,240.6 L385.3,244.8 L388.4,249.1 L391.4,253.5 L394.2,258.0 L396.7,262.6 L399.0,267.2 L401.1,272.0 L402.9,276.8 L404.6,281.7 L406.0,286.6 L407.2,291.7 L408.1,296.8 L408.9,301.9 L409.4,307.2 L410.2,312.4 L412.9,317.9 L411.6,317.9 L411.9,320.0 L413.1,321.8 L414.8,323.0 L416.9,323.4 L419.0,323.1 L420.8,321.9 L422.0,320.2 L422.4,318.1 L421.1,318.1 L423.8,312.3 L424.3,306.3 L424.0,300.4 L423.4,294.6 L422.5,288.8 L421.4,283.0 L420.0,277.3 L418.3,271.6 L416.4,266.0 L414.3,260.5 L411.9,255.1 L409.2,249.7 L406.2,244.4 L403.0,239.3 L399.6,234.2 L395.9,229.2 L391.9,224.3 L387.7,219.6Z" fill="url(#wr-finger)" stroke="#b9774f" stroke-width="1.2"/>
+<ellipse cx="416.9" cy="309.9" rx="4.3" ry="6.1" fill="#f7dccb" stroke="#d6a183" stroke-width=".8"/>
+<path d="M400.9,264.4 q5.9,3 11.8,0" fill="none" stroke="#c4855f" stroke-width="1" opacity=".6"/>
+<path d="M357.4,238.1 L361.1,242.1 L364.6,246.2 L367.8,250.3 L370.8,254.5 L373.6,258.8 L376.1,263.0 L378.4,267.4 L380.5,271.7 L382.4,276.1 L384.1,280.5 L385.5,284.9 L386.8,289.3 L387.8,293.7 L388.6,298.1 L389.3,302.6 L389.7,307.0 L390.5,311.4 L393.1,315.9 L391.8,315.9 L392.1,317.9 L393.2,319.6 L394.9,320.8 L396.9,321.2 L398.9,320.9 L400.6,319.8 L401.8,318.1 L402.2,316.1 L400.9,316.1 L403.6,311.3 L404.1,306.2 L403.9,301.2 L403.4,296.1 L402.7,290.9 L401.7,285.8 L400.5,280.7 L399.0,275.6 L397.4,270.4 L395.4,265.3 L393.2,260.2 L390.8,255.2 L388.1,250.2 L385.1,245.2 L381.9,240.3 L378.4,235.4 L374.6,230.6 L370.6,225.9Z" fill="url(#wr-finger)" stroke="#b9774f" stroke-width="1.2"/>
+<ellipse cx="397.0" cy="309.5" rx="4.2" ry="5.9" fill="#f7dccb" stroke="#d6a183" stroke-width=".8"/>
+<path d="M382.4,269.0 q5.8,3 11.5,0" fill="none" stroke="#c4855f" stroke-width="1" opacity=".6"/>
+<path d="M329.2,232.0 L330.4,236.4 L331.6,240.6 L332.9,244.6 L334.1,248.4 L335.4,252.1 L336.7,255.6 L337.9,259.0 L339.2,262.3 L340.4,265.5 L341.6,268.6 L342.8,271.6 L343.9,274.5 L345.0,277.4 L346.1,280.3 L347.1,283.1 L348.0,285.8 L349.3,288.5 L352.4,290.8 L351.2,291.1 L352.0,292.8 L353.4,294.1 L355.2,294.8 L357.1,294.8 L358.8,294.0 L360.1,292.6 L360.8,290.8 L360.8,288.9 L359.6,289.2 L361.2,285.5 L361.1,282.3 L360.3,279.2 L359.5,276.1 L358.7,273.0 L357.8,269.9 L356.9,266.8 L356.0,263.7 L355.1,260.5 L354.1,257.3 L353.2,254.0 L352.2,250.6 L351.3,247.1 L350.3,243.6 L349.4,239.9 L348.5,236.1 L347.6,232.1 L346.8,228.0Z" fill="url(#wr-finger)" stroke="#b9774f" stroke-width="1.2"/>
+<ellipse cx="354.7" cy="286.6" rx="4" ry="5.5" fill="#f7dccb" stroke="#d6a183" stroke-width=".8"/>
+<path d="M316 168 C344 172 372 182 396 198 C416 210 428 226 424 240 C406 250 380 252 356 252 C340 256 330 252 324 248 Z" fill="url(#wr-skinH)"/>
+<path d="M352 190 C368 196 384 204 398 214" stroke="#f8d3b6" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+<path d="M330 186 Q353.0 202.0 376 230" stroke="#c98d68" stroke-width="1.4" fill="none" opacity=".5"/>
+<path d="M334 200 Q363.0 205.0 392 222" stroke="#c98d68" stroke-width="1.4" fill="none" opacity=".5"/>
 </g>
-<g filter="url(#ws-hd)">
-<path d="M332,226 C336,224 344,220 352,217 C358,240 366,262 378,294 C370,298 362,300 354,302 C344,276 336,252 332,226 Z" fill="url(#ws-weave)" stroke="#1d2a22" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M335,226 C340,250 348,276 357,301" fill="none" stroke="#12362a" stroke-width="2.6"/>
-<path d="M349,218 C356,242 364,266 374,296" fill="none" stroke="#12362a" stroke-width="2.6"/>
-<path d="M342,224 C347,246 354,268 364,298" fill="none" stroke="#fff" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>
-<text font-family="Bebas Neue, Impact, sans-serif" font-size="9" fill="#12362a" letter-spacing="1" transform="translate(343 236) rotate(70)">STUMPDOWN</text>
-<g transform="translate(338 214) rotate(-22)"><rect x="-14" y="-10" width="28" height="18" rx="5" fill="#16201b" stroke="#9bc46a" stroke-width="1.4"/><g transform="translate(-3 -1)" fill="none" stroke="#9bc46a" stroke-width="1.4" stroke-linecap="round"><path d="M-2 -3 A4 4 0 0 1 -2 3"/><path d="M2 -5 A7 7 0 0 1 2 5"/></g><rect x="-12" y="-8" width="10" height="3" rx="1.5" fill="#fff" opacity=".35"/></g>
-<path d="M360,300 C362,318 360,336 352,352 L362,356 C372,340 374,320 370,300 Z" fill="url(#ws-weave)" stroke="#1d2a22" stroke-width="1.8"/>
-<path d="M352,352 L355,360 L362,356" fill="#ff6b2c" stroke="#1d2a22" stroke-width="1.4"/>
-<g transform="translate(365 312) rotate(14)"><rect x="-8" y="-13" width="16" height="26" rx="6" fill="url(#ws-barrel)" stroke="#1d2a22" stroke-width="1.6"/><path d="M-7 -5 H7 M-7 5 H7" stroke="#000" stroke-opacity=".6"/><rect x="-5" y="-11" width="2.5" height="22" rx="1" fill="#fff" opacity=".25"/></g>
+<g filter="url(#wr-sh2)">
+<path d="M262 154 C270 156 280 157 290 158 C292 186 294 222 296 254 C286 255 276 255 266 255 C264 222 263 186 262 154 Z" fill="url(#wr-print)"/>
+<path d="M262 154 C270 156 280 157 290 158 C292 186 294 222 296 254 C286 255 276 255 266 255 C264 222 263 186 262 154 Z" fill="url(#wr-weave)"/>
+<path d="M262 154 C270 156 280 157 290 158 C292 186 294 222 296 254 C286 255 276 255 266 255 C264 222 263 186 262 154 Z" fill="url(#wr-bandShade)"/>
+<text font-family="Oswald, sans-serif" font-weight="600" font-size="8.5" letter-spacing="1.6" fill="#f4efe4" transform="translate(275 172) rotate(90)">STUMPDOWN</text>
+<path d="M268 252 C266 284 264 318 262 360 L284 362 C286 320 290 286 292 252 Z" fill="url(#wr-print)"/><path d="M268 252 C266 284 264 318 262 360 L284 362 C286 320 290 286 292 252 Z" fill="url(#wr-weave)"/><path d="M268 252 C266 284 264 318 262 360 L284 362 C286 320 290 286 292 252 Z" fill="url(#wr-bandShade)"/>
+<path d="M262 360 L273 372 L284 362 Z" fill="#ff6b2c"/><path d="M262 360 L273 372 L284 362" fill="none" stroke="#12362a" stroke-width="1.2"/>
+<g transform="translate(276 270)"><rect x="-17" y="-12" width="34" height="24" rx="6" fill="url(#wr-case)"/><rect x="-14" y="-9" width="28" height="4" rx="2" fill="#fff" opacity=".18"/><path d="M-12 4 H12" stroke="#000" stroke-opacity=".5"/></g>
 </g>
-<path d="M150,300 h60" stroke="#1d2a22" stroke-width="2" stroke-linecap="round" opacity=".45" filter="url(#ws-hd)"/>
-<path d="M120,318 h52" stroke="#1d2a22" stroke-width="2" stroke-linecap="round" opacity=".45" filter="url(#ws-hd)"/>
-<path d="M190,282 h46" stroke="#1d2a22" stroke-width="2" stroke-linecap="round" opacity=".45" filter="url(#ws-hd)"/>
-<rect width="640" height="400" filter="url(#ws-grain)" opacity=".45"/>
-</svg><figcaption>Illustration: a woven band with a one-time barrel lock and a sealed NFC tag, tapped at the door reader. The access-control vendor supplies and pre-encodes the real bands.</figcaption></figure>
+<g filter="url(#wr-sh2)" transform="translate(276 150) rotate(4)">
+<rect x="-26" y="-22" width="52" height="40" rx="8" fill="url(#wr-case)"/>
+<rect x="-22" y="-18" width="44" height="32" rx="6" fill="none" stroke="#000" stroke-opacity=".5"/>
+<g transform="translate(-6 -2)" fill="none" stroke="#9bc46a" stroke-width="2.4" stroke-linecap="round"><path d="M0 -5 A6 6 0 0 1 0 5"/><path d="M5 -9 A11 11 0 0 1 5 9"/><path d="M10 -13 A16 16 0 0 1 10 13"/></g>
+<rect x="-22" y="-19" width="30" height="5" rx="2.5" fill="#fff" opacity=".2"/>
+</g>
+</svg><figcaption>Illustration: a woven printed band with a square NFC chip case and a one-time locking slider, tapped at the door reader. The access-control vendor supplies and pre-encodes the real bands.</figcaption></figure>
       <ol class="wb-steps">
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M19 24l4 4 8-9"/></svg></span><div><h3>Register it</h3><p>Tap the band to the back of your phone. It opens the Stumpdown app and links the band to your pass, so you can lock it if it's ever lost.</p></div></li>
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="22" height="32" rx="4"/><circle cx="17" cy="16" r="3" class="g"/><path d="M34 18a8 8 0 0 1 0 12M39 13a15 15 0 0 1 0 22"/></svg></span><div><h3>Tap in at the door</h3><p>Hold the tag to the door reader for a second. Green light, you're in. Amber means the room is at capacity, and the app points you to the nearest room with space.</p></div></li>
