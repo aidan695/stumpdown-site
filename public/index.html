@@ -349,6 +349,11 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .rpop p{margin:0 0 6px;font-size:13px;line-height:1.35}
 .rpop .lk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
 .rpop .x{all:unset;cursor:pointer;position:absolute;top:8px;right:10px;font-size:15px;color:var(--mute);padding:2px 4px}
+
+.rdd-l{font:500 13px Oswald;color:var(--muted);display:grid;gap:4px;align-content:start}
+.rdd summary{width:100%;box-sizing:border-box;justify-content:space-between;border-radius:10px;min-height:42px;font:400 15px "Work Sans",sans-serif}
+.rdd .wk-ddp{right:0;left:auto;width:min(300px,88vw)}
+.wk-ddp .sw{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 </style>
 </head>
 <body>
@@ -1022,8 +1027,8 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <label>Search<input type="search" id="rq" placeholder="Name, neighborhood, address"></label>
       <label>Sort by<select id="rsort"><option value="name">Name</option><option value="cap">Capacity, largest first</option><option value="area">Neighborhood</option></select></label>
       <label>Size<select id="rsize"><option value="">Any size</option><option value="s">Under 200</option><option value="m">200–999</option><option value="l">1,000+</option></select></label>
+      <div class="rdd-l"><span>Show</span><details class="wk-dd rdd" id="rdd"><summary id="rddsum">All types</summary><div class="wk-ddp" id="rtypes"></div></details></div>
     </div>
-    <div class="chips" id="rtypes" role="group" aria-label="Venue type"></div>
     <p class="count" id="rcount" style="margin:14px 0 6px"></p>
     <div class="scroll"><table class="rtab stack" id="rtab"><thead><tr><th>Name</th><th>Type</th><th>Neighborhood</th><th class="num">Capacity</th><th>Links</th></tr></thead><tbody></tbody></table></div>
     <p class="note">Source: Stumpdown venue index and partner list, November 2026 (venue and organization websites, PDX After Dark, city records). Square pins are partner organizations' offices; some offices aren't mapped yet. Capacities are approximate; blank where we haven't confirmed one.</p>
@@ -1190,14 +1195,19 @@ function rtable(){const L=rlist();const k=rst.sort;L.sort((a,b)=>k==="cap"?(b.v[
  $("rcount").textContent=`Showing ${L.length} of ${RV.length}`+(L.some(({v})=>v[10]==null)?" (some offices aren't on the map yet)":"");
  $("rtab").tBodies[0].innerHTML=L.map(({v,i})=>{const note=v[13].replace(/^Open;?\s*/,"");const links=[v[6]?`<a href="${esc(v[6])}" target="_blank" rel="noopener">Website</a>`:"",v[7]&&v[7]!==v[6]?`<a href="${esc(v[7])}" target="_blank" rel="noopener">Events</a>`:"",v[8]?`<a href="https://www.instagram.com/${esc(v[8].replace(/^@/,"").split(/[ /(]/)[0])}" target="_blank" rel="noopener">Instagram</a>`:""].filter(Boolean).join("");
   return `<tr id="rv${i}" class="${rst.sel===i?"sel":""}" data-ri="${i}"><td><div class="vn">${esc(v[0])}</div><div class="ad">${esc(v[4])}${note?" · "+esc(note):""}</div></td><td><span class="sw" style="background:${RTYPES[v[1]][1]}"></span>${esc(v[2])}</td><td>${esc(v[3])}</td><td class="num">${v[5]?v[5].toLocaleString():""}</td><td><div class="lk">${links}${v[9]?`<span class="note">${esc(v[9])}</span>`:""}</div></td></tr>`}).join("")}
-function rchips(){$("rtypes").innerHTML=Object.entries(RTYPES).map(([k,[n,c]])=>`<button class="chip" data-rt="${k}" aria-pressed="${rst.on.has(k)}"><span class="sw" style="background:${c}"></span>${n} · ${RV.filter(v=>v[1]===k).length}</button>`).join("")}
+function rchips(){const all=Object.keys(RTYPES),n=rst.on.size;$("rddsum").textContent=n===all.length?"All types":n===1?RTYPES[[...rst.on][0]][0]:`${n} of ${all.length} types`;$("rdd").classList.toggle("filtered",n<all.length);
+ $("rtypes").innerHTML=`<div class="qk"><button data-rall="1">All types</button><button data-ronly="music">Music venues only</button><button data-rall="v">Venues, no partners</button></div>`+Object.entries(RTYPES).map(([k,[nm,c]])=>`<label><input type="checkbox" data-rt="${k}" ${rst.on.has(k)?"checked":""}><span class="sw" style="background:${c}"></span>${nm}<span class="n">${RV.filter(v=>v[1]===k).length}</span></label>`).join("")}
 function rsetvb(v){rvb=v;$("rsvg").setAttribute("viewBox",rvb.join(" "));rpins()}
 function rzoom(f){if(f==="fit")return rsetvb([...RFIT]);const c=[rvb[0]+rvb[2]/2,rvb[1]+rvb[3]/2],w=Math.max(60,Math.min(900,rvb[2]*f)),h=w*rvb[3]/rvb[2];rsetvb([c[0]-w/2,c[1]-h/2,w,h])}
 let rinit=false,rmoved=false;
 function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rbase();$("rsvg").setAttribute("viewBox",rvb.join(" "));
  const cnt=k=>RV.filter(v=>v[1]===k).length;const NV=RV.filter(v=>v[1]!=="partner");$("rstats").innerHTML=`<span><b>${NV.length}</b> venues and stages</span><span><b>${RV.length-NV.length}</b> partner organizations</span><span><b>${new Set(NV.map(v=>v[3])).size}</b> neighborhoods</span>`;
  rchips();rtable();rpins();
- $("rtypes").addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;rst.on.has(k)&&rst.on.size>1?rst.on.delete(k):rst.on.add(k);rchips();rtable();rpins()});
+ const rupd=()=>{rchips();rtable();rpins()};
+ $("rtypes").addEventListener("change",e=>{const i=e.target;if(!i.dataset.rt)return;const k=i.dataset.rt;if(i.checked)rst.on.add(k);else if(rst.on.size>1)rst.on.delete(k);rupd()});
+ $("rtypes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const K=Object.keys(RTYPES);rst.on=new Set(b.dataset.ronly?[b.dataset.ronly]:b.dataset.rall==="v"?K.filter(k=>k!=="partner"):K);rupd()});
+ document.addEventListener("click",e=>{const d=$("rdd");if(d.open&&e.target.isConnected&&!d.contains(e.target))d.open=false});
+ document.addEventListener("keydown",e=>{const d=$("rdd");if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}});
  $("rq").addEventListener("input",e=>{rst.q=e.target.value;rtable();rpins()});$("rsort").addEventListener("change",e=>{rst.sort=e.target.value;rtable()});$("rsize").addEventListener("change",e=>{rst.size=e.target.value;rtable();rpins()});
  document.querySelector(".rbtns").addEventListener("click",e=>{const b=e.target.closest("[data-rz]");if(b)rzoom(b.dataset.rz==="fit"?"fit":+b.dataset.rz)});
  $("rpins").addEventListener("click",e=>{if(e.target.closest("[data-rclose]")){rst.sel=null;rtable();rpins();return}if(e.target.closest(".rpop"))return;const b=e.target.closest("[data-ri]");if(!b)return;const i=+b.dataset.ri;rst.sel=rst.sel===i?null:i;rtable();rpins()});
