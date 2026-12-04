@@ -389,6 +389,45 @@ nav.top .calt small{font:400 11.5px/1.2 "Work Sans",sans-serif;opacity:.75}
 
 .camp .ch{display:flex;align-items:center;gap:14px}.camp .ch .patch{flex:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
 .camp.crewc{background:#14241b;border:1px dashed rgba(224,163,58,.5)}
+
+.wk-bar{align-items:center}
+.wk-date summary{font-weight:600}
+.wk-date .wk-ddp{width:min(250px,88vw);padding:6px}
+.wk-date .wk-ddp button{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:8px;width:100%;padding:8px 10px;border-radius:9px;cursor:pointer;font:500 14.5px Oswald,sans-serif;color:var(--ink)}
+.wk-date .wk-ddp button span{font:400 13.5px "Work Sans",sans-serif;color:var(--muted)}
+.wk-date .wk-ddp button i{margin-left:auto;font:500 12.5px "Work Sans",sans-serif;font-style:normal;color:var(--muted)}
+.wk-date .wk-ddp button:hover,.wk-date .wk-ddp button:focus-visible{background:color-mix(in srgb,var(--forest) 12%,transparent)}
+.wk-date .wk-ddp button[aria-pressed=true]{background:var(--forest);color:#fff}
+.wk-date .wk-ddp button[aria-pressed=true] span,.wk-date .wk-ddp button[aria-pressed=true] i{color:#fff;opacity:.85}
+.tm-btn{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 13px;border-radius:999px;border:1px solid var(--forest);color:var(--forest);background:none;font:600 13.5px Oswald,sans-serif;text-decoration:none;white-space:nowrap;margin-left:auto}
+:root[data-theme=dark] .tm-btn{color:var(--moss);border-color:var(--moss)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tm-btn{color:var(--moss);border-color:var(--moss)}}
+.tm-btn:hover,.tm-btn:focus-visible{background:var(--forest);color:#fff}
+@media(max-width:600px){.tm-btn{margin-left:0}}
+.tm-bar{margin:0 0 12px;font:500 13.5px Oswald,sans-serif}
+.tm-bar select{font:500 14px "Work Sans",sans-serif;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-left:6px}
+.tm-wk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.tm-wkh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px}
+.tm-wkh h3{margin:0;font:600 20px Oswald,sans-serif}
+.tm-wkh .n{color:var(--muted);font-size:13.5px}
+.tm-play{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 12px;border-radius:999px;background:var(--forest);color:#fff;font:600 13px Oswald,sans-serif}
+.tm-play.sm{min-height:26px;padding:1px 10px;font-size:12px}
+.tm-play:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tm-wkh .tm-play{margin-left:auto}
+.tm-emb{margin:4px 0 10px}
+.tm-emb a{font-size:13px}
+.tm-day{border-top:1px solid var(--line)}
+.tm-day summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 2px;font:600 15px Oswald,sans-serif}
+.tm-day summary::-webkit-details-marker{display:none}
+.tm-day summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex:none;opacity:.6}
+.tm-day[open] summary::before{transform:rotate(45deg)}
+.tm-day summary .n{font:400 13px "Work Sans",sans-serif;color:var(--muted)}
+.tm-day summary .tm-play{margin-left:auto}
+.tm-day ul{list-style:none;margin:0 0 10px;padding:0 0 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.tm-day li{padding:4px 0;font-size:14.5px;line-height:1.3}
+.tm-day li small{display:block;color:var(--muted);font-size:12.5px}
+.tm-day.none summary{cursor:default;opacity:.6}.tm-day.none summary::before{visibility:hidden}
+.tm-more{all:unset;cursor:pointer;display:block;margin:4px auto 0;padding:8px 18px;border-radius:999px;border:1px solid var(--line);font:600 14px Oswald,sans-serif}
 </style>
 </head>
 <body>
@@ -519,17 +558,30 @@ nav.top .calt small{font:400 11.5px/1.2 "Work Sans",sans-serif;opacity:.75}
         <p class="note" id="plnote" style="margin:10px 0 0"></p></div>
       <div id="plembed"></div>
     </div>
-    <div class="wk-days" id="wkdays" role="group" aria-label="Day"></div>
     <div class="wk-bar">
-      <div class="seg" id="wkview" role="group" aria-label="View"><button data-view="list">List</button><button data-view="grid">Timeline</button><button data-view="venue">By venue</button></div>
+      <details class="wk-dd wk-date" id="wkdate"><summary id="wkdatesum">Today</summary><div class="wk-ddp" id="wkdays" role="group" aria-label="Day"></div></details>
       <details class="wk-dd" id="wkdd"><summary id="wkddsum">Showing: everything</summary><div class="wk-ddp" id="wkcats"></div></details>
-      <label class="wk-hide" id="wkhidebox"><input type="checkbox" id="wkhide"> Hide shows that have ended</label>
+      <div class="seg" id="wkview" role="group" aria-label="View"><button data-view="list">List</button><button data-view="grid">Timeline</button><button data-view="venue">By venue</button></div>
+      <label class="wk-hide" id="wkhidebox"><input type="checkbox" id="wkhide"> Hide ended</label>
+      <a class="tm-btn" href="#timemachine"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg>Time Machine</a>
     </div>
     <p class="count" id="wkcount" style="margin:0 0 12px"></p>
     <div class="wk-list" id="wklist"></div>
     <dialog class="wkdlg" id="wkdlg" aria-label="Show details"><button class="wkdlg-x" aria-label="Close">✕</button><div id="wkdlgbody"></div></dialog>
 
     <p class="note" id="wknote" style="margin-top:14px">Listings come from each venue's public calendar and update daily; check the venue's site before you go. Venue missing or wrong? <a href="#survey">Tell us</a>. Not every venue publishes a calendar we can read yet; the <a href="#radar">full venue list</a> links to all of them.</p>
+  </div>
+</section>
+
+<section class="band" id="timemachine" data-page="timemachine" style="padding-top:110px">
+  <div class="wrap">
+    <p style="margin:0 0 6px"><a href="#thisweek">← This week</a></p>
+    <h2>Time Machine</h2>
+    <p style="max-width:48em">A running record of who played Portland. Every morning we save the acts listed at the city's music rooms, along with that day's and that week's playlist. Wind back by week or by day, press play, and hear what the city sounded like.</p>
+    <p class="count" id="tmcount" style="margin:0 0 12px"></p>
+    <div class="tm-bar" id="tmbar" hidden><label>Jump to <select id="tmjump"></select></label></div>
+    <div id="tmlist"><div class="wk-empty">Loading the archive…</div></div>
+    <p class="note" style="margin-top:14px">Names come straight from venue calendars, so some entries are event titles, not bands. Playlists match by artist name on Spotify; the odd namesake may sneak in. The archive starts November 29, 2026.</p>
   </div>
 </section>
 
@@ -1317,10 +1369,10 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
  const ended=e=>isToday()&&e.en!=null&&e.en<=nowMin();
  const onNow=e=>isToday()&&e.st!=null&&e.st<=nowMin()&&nowMin()<e.en;
  function venueName(v){const r=RVN[v];return r?r[0]:"Venue"}
- function render(){if(!data||!data.events.length){$("wklist").innerHTML=`<div class="wk-empty">The live calendar fills in once the site is running at stumpdown.org; it refreshes every morning from venue websites.</div>`;$("wkdays").innerHTML="";$("wkcount").textContent="";return}
+ function render(){if(!data||!data.events.length){$("wklist").innerHTML=`<div class="wk-empty">The live calendar fills in once the site is running at stumpdown.org; it refreshes every morning from venue websites.</div>`;$("wkdays").innerHTML="";$("wkdatesum").textContent="Today";$("wkcount").textContent="";return}
   const days=[];const t0=new Date();for(let i=0;i<7;i++){const d=new Date(t0.getTime()+i*864e5);days.push(ymd(d))}
   if(!day||!days.includes(day))day=days[0];
-  $("wkdays").innerHTML=days.map((k,i)=>{const d=new Date(k+"T12:00:00");const n=data.events.filter(e=>e.s.slice(0,10)===k).length;return `<button data-wk="${k}" aria-pressed="${k===day}" aria-label="${D[d.getDay()]} ${M[d.getMonth()]} ${d.getDate()}, ${n} listings"><b>${i===0?"Today":i===1?"Tomorrow":D[d.getDay()]}</b><span>${i<2?D[d.getDay()]+" ":""}${M[d.getMonth()]} ${d.getDate()}</span><i>${n}</i></button>`}).join("");
+  $("wkdays").innerHTML=days.map((k,i)=>{const d=new Date(k+"T12:00:00");const n=data.events.filter(e=>e.s.slice(0,10)===k).length;const dl=`${D[d.getDay()]} ${M[d.getMonth()]} ${d.getDate()}`;if(k===day)$("wkdatesum").textContent=i===0?`Today · ${dl}`:i===1?`Tomorrow · ${dl}`:dl;return `<button data-wk="${k}" aria-pressed="${k===day}" aria-label="${dl}, ${n} listings"><b>${i===0?"Today":i===1?"Tomorrow":D[d.getDay()]}</b><span>${i<2?D[d.getDay()]+" ":""}${M[d.getMonth()]} ${d.getDate()}</span><i>${n}</i></button>`}).join("");
   document.querySelectorAll("#wkview button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
   $("wkhide").checked=hideEnded;$("wkhidebox").hidden=!isToday()||view==="grid";
   const dayAll=data.events.filter(e=>e.s.slice(0,10)===day);const cnt={},vc={};dayAll.forEach(e=>{const c=cat(e);cnt[c]=(cnt[c]||0)+1;const t=vtype(e);vc[t]=(vc[t]||0)+1});
@@ -1375,7 +1427,10 @@ function radarInit(){if(rinit){rpins();return}rinit=true;$("rsvg").innerHTML=rba
   return `<div><h5>${esc(dl)} · ${tm(e.st)}</h5><p style="font:600 20px/1.25 Oswald">${esc(e.t)}</p><p class="note" style="margin:4px 0">Listing from ${esc(vn)}'s own calendar. End times are estimated; check their page for tickets, age limits and set times.</p>${e.u?`<a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Tickets &amp; details ↗</a>`:""}</div>${venueHTML(v,vn)}`}
  function openDetail(e){const dl=new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   $("wkdlgbody").innerHTML=`<div class="cr-more">${detailHTML(e,dl)}</div>`;const d=$("wkdlg");if(d.showModal)d.showModal();else d.setAttribute("open","")}
- $("wkdays").addEventListener("click",e=>{const b=e.target.closest("[data-wk]");if(b){day=b.dataset.wk;render()}});
+ $("wkdays").addEventListener("click",e=>{const b=e.target.closest("[data-wk]");if(b){day=b.dataset.wk;$("wkdate").open=false;render()}});
+ document.addEventListener("click",e=>{const d=$("wkdate");if(d&&d.open&&e.target.isConnected&&!d.contains(e.target))d.open=false});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("wkdate");if(d&&d.open){d.open=false;d.querySelector("summary").focus()}}});
+ $("wkdate").addEventListener("toggle",()=>{if($("wkdate").open)$("wkdd").open=false});$("wkdd").addEventListener("toggle",()=>{if($("wkdd").open)$("wkdate").open=false});
  $("wkview").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b){view=b.dataset.view;store.set("sd-wk-view2",view);render()}});
  const wkSave=()=>{store.set("sd-wk-off",[...off]);store.set("sd-wk-voff",[...voff]);render()};
  $("wkcats").addEventListener("click",e=>{const b=e.target.closest("button[data-cats]");if(!b)return;
@@ -1402,18 +1457,59 @@ fetch("data/playlist.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(
  let cur=lists.today&&new Date().getHours()>=10?"today":"week";
  const show=k=>{cur=k;document.querySelectorAll("#plseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pl===k));
   $("plembed").innerHTML=`<iframe title="${k==="today"?"Today":"This week"} in Portland playlist on Spotify" src="https://open.spotify.com/embed/playlist/${lists[k]}?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:12px"></iframe>`;
-  $("plnote").innerHTML=`${k==="today"?"Today's artists":"Updated weekly"} · <a href="https://open.spotify.com/playlist/${lists[k]}" target="_blank" rel="noopener">Follow on Spotify</a>`};
+  const esc=x=>String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("plnote").innerHTML=`${k==="today"?"Today's artists"+(p.todayLabel?" · "+esc(p.todayLabel):""):(p.playlistLabel?"Week of "+esc(p.playlistLabel):"This week")}${p.mode==="auto"?" · refreshed every morning":""} · <a href="https://open.spotify.com/playlist/${lists[k]}" target="_blank" rel="noopener">Open in Spotify</a> · <a href="#timemachine">Past days and weeks</a>`};
  $("playlist").hidden=false;show(cur);
  $("plseg").addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b)show(b.dataset.pl)})}).catch(()=>{});
+
+// Time Machine: archive of each day's and week's artists and playlists (written by scripts/update_playlist.py)
+const TM=(function(){let loaded=false,weeks=[],shown=0;const STEP=12;
+ const D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ML=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ const esc=x=>String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const ok=x=>/^[A-Za-z0-9]{10,}$/.test(x||"");const dt=k=>new Date(k+"T12:00:00");
+ const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+ const wkOf=k=>{const d=dt(k);d.setDate(d.getDate()-d.getDay());return key(d)};
+ const wkLabel=k=>{const a=dt(k),b=dt(k);b.setDate(b.getDate()+6);return `${M[a.getMonth()]} ${a.getDate()}–${a.getMonth()===b.getMonth()?"":M[b.getMonth()]+" "}${b.getDate()}, ${b.getFullYear()}`};
+ const safe=u=>/^https?:\/\//.test(u||"")?esc(u):"";
+ function weekHTML(w){const names=new Set();w.days.forEach(d=>d.artists.forEach(a=>names.add(a.n.toLowerCase())));
+  const days=w.days.slice().sort((a,b)=>a.d<b.d?1:-1).map(d=>{const x=dt(d.d),lbl=`${D[x.getDay()]} ${M[x.getMonth()]} ${x.getDate()}`;
+   const play=ok(d.pl)?`<button class="tm-play sm" data-pl="${d.pl}" data-t="${esc(lbl)}">▶ Play</button>`:"";
+   if(!d.artists.length)return `<details class="tm-day none"><summary onclick="return false">${lbl} <span class="n">no list saved</span>${play}</summary></details>`;
+   return `<details class="tm-day"><summary>${lbl} <span class="n">${d.artists.length} listed</span>${play}</summary><ul>${d.artists.map(a=>{const sp=safe(a.sp),u=safe(a.u);
+    return `<li>${sp?`<a href="${sp}" target="_blank" rel="noopener">${esc(a.n)}</a>`:esc(a.n)}<small>${esc(a.v)}${u?` · <a href="${u}" target="_blank" rel="noopener">listing</a>`:""}</small></li>`}).join("")}</ul></details>`}).join("");
+  return `<article class="tm-wk" id="tm-${w.k}" data-month="${w.k.slice(0,7)}"><div class="tm-wkh"><h3>${wkLabel(w.k)}</h3><span class="n">${names.size} listed · ${w.days.length} day${w.days.length===1?"":"s"}</span>${ok(w.pl)?`<button class="tm-play" data-pl="${w.pl}" data-t="Week of ${esc(wkLabel(w.k))}">▶ Play the week</button>`:""}</div><div class="tm-emb" hidden></div>${days}</article>`}
+ function more(){const next=weeks.slice(shown,shown+STEP);shown+=next.length;const b=document.getElementById("tmmore");if(b)b.remove();
+  $("tmlist").insertAdjacentHTML("beforeend",next.map(weekHTML).join("")+(shown<weeks.length?`<button class="tm-more" id="tmmore">Show earlier weeks</button>`:""))}
+ function build(years){const W={};years.forEach(y=>{Object.entries(y.weeks||{}).forEach(([k,w])=>{(W[k]=W[k]||{k,days:[]}).pl=w.pl});
+   Object.entries(y.days||{}).forEach(([d,v])=>{const k=wkOf(d);(W[k]=W[k]||{k,days:[]}).days.push({d,pl:v.pl,artists:v.artists||[]})})});
+  weeks=Object.values(W).sort((a,b)=>a.k<b.k?1:-1);
+  if(!weeks.length){$("tmlist").innerHTML=`<div class="wk-empty">Nothing saved yet. The archive fills in a day at a time.</div>`;return}
+  const all=new Set();let nd=0,npl=0;weeks.forEach(w=>{if(ok(w.pl))npl++;w.days.forEach(d=>{nd++;if(ok(d.pl))npl++;d.artists.forEach(a=>all.add(a.n.toLowerCase()))})});
+  $("tmcount").textContent=`${all.size} acts listed across ${nd} day${nd===1?"":"s"} and ${weeks.length} week${weeks.length===1?"":"s"} so far · ${npl} playlist${npl===1?"":"s"} saved`;
+  const months=[...new Set(weeks.map(w=>w.k.slice(0,7)))];
+  if(months.length>2){$("tmbar").hidden=false;$("tmjump").innerHTML=months.map(m=>`<option value="${m}">${ML[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("")}
+  $("tmlist").innerHTML="";shown=0;more()}
+ function init(){if(loaded)return;loaded=true;
+  fetch("data/timemachine/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{years:[]}).then(ix=>Promise.all((ix.years||[]).map(y=>fetch(`data/timemachine/${y}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null))))
+   .then(ys=>build(ys.filter(Boolean))).catch(()=>{loaded=false;$("tmlist").innerHTML=`<div class="wk-empty">Couldn't load the archive. Try again in a moment.</div>`})}
+ document.addEventListener("click",e=>{if(e.target.id==="tmmore"){more();return}
+  const b=e.target.closest("#tmlist .tm-play");if(!b)return;e.preventDefault();const box=b.closest(".tm-wk").querySelector(".tm-emb");const id=b.dataset.pl;
+  if(!box.hidden&&box.dataset.pl===id){box.hidden=true;box.innerHTML="";return}
+  box.dataset.pl=id;box.hidden=false;box.innerHTML=`<iframe title="${esc(b.dataset.t)} playlist on Spotify" src="https://open.spotify.com/embed/playlist/${id}?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:12px"></iframe><a href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener">${esc(b.dataset.t)} · open in Spotify</a>`;
+  box.scrollIntoView({block:"nearest",behavior:"smooth"})});
+ document.addEventListener("change",e=>{if(e.target.id!=="tmjump")return;const m=e.target.value;while(shown<weeks.length&&!document.querySelector(`.tm-wk[data-month="${m}"]`))more();
+  const t=document.querySelector(`.tm-wk[data-month="${m}"]`);if(t)t.scrollIntoView({block:"start",behavior:"smooth"})});
+ return{init}})();
 const PAGE_ALIAS={survey:"involved",gform:"involved"};
 function pageOf(h){if(!h)return"home";if(h==="radar")return"radar";const el=document.getElementById(h);const p=el&&el.closest("[data-page]");return p?p.dataset.page:(PAGE_ALIAS[h]||"home")}
 let curPage=null;
 function route(){const h=location.hash.slice(1);const pg=pageOf(h);const changed=pg!==curPage;curPage=pg;
  document.querySelectorAll("#mainview [data-page]").forEach(el=>el.hidden=el.dataset.page!==pg);
  $("radarview").hidden=pg!=="radar";$("mainview").hidden=pg==="radar";
- document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===pg));
+ document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===pg||(pg==="timemachine"&&a.dataset.nav==="thisweek")));
+ if(pg==="timemachine")TM.init();
  if(pg==="radar"){window.scrollTo(0,0);radarInit();return}
- const t=h&&document.getElementById(h);const isPageTop=!t||t.dataset.page&&["home","thisweek","festival","involved"].includes(h);
+ const t=h&&document.getElementById(h);const isPageTop=!t||t.dataset.page&&["home","thisweek","timemachine","festival","involved"].includes(h);
  if(t&&!isPageTop)requestAnimationFrame(()=>t.scrollIntoView());else if(changed||!h)window.scrollTo(0,0);else if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 window.addEventListener("hashchange",route);route();
 (function(){const d=document.getElementById("calday");if(d)d.textContent=new Date().toLocaleDateString("en-US",{timeZone:"America/Los_Angeles",day:"numeric"})})();

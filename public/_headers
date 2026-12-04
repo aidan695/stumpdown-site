@@ -6,3 +6,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /data/*
   Cache-Control: public, max-age=900
+/spotify-setup*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY

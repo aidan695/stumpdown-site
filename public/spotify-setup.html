@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Connect Spotify · Stumpdown</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:22px;color:#1b2a22;background:#f7f5ef}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 6px}p{margin:6px 0}
+ol{padding-left:1.3em}li{margin:6px 0}
+.box{background:#fff;border:1px solid #dfe3dc;border-radius:12px;padding:14px;margin:14px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input{width:100%;box-sizing:border-box;font:15px ui-monospace,monospace;padding:10px;border:1px solid #c9d0c6;border-radius:9px}
+button{font:600 15px system-ui;padding:10px 16px;border-radius:999px;border:0;background:#1f5a3d;color:#fff;cursor:pointer;margin-top:12px}
+button.sm{padding:5px 12px;font-size:13px;margin:0 0 0 8px}
+code{background:#eef3e8;padding:2px 6px;border-radius:5px;word-break:break-all}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #eceee8}
+.row b{font:600 14px ui-monospace,monospace}.row span{color:#5d6b63;font-size:13px}
+.err{color:#a3261a;font-weight:600}.ok{color:#1f5a3d;font-weight:600}.w{color:#5d6b63;font-size:14px}
+</style></head><body>
+<h1>Connect Spotify to the daily playlists</h1>
+<p class="w">A one-time setup for the Stumpdown account. Everything on this page runs in your browser; nothing you type is sent to stumpdown.org or saved.</p>
+
+<div id="step1">
+<div class="box">
+<h2 style="margin-top:0">Before you start</h2>
+<ol>
+<li>The Stumpdown Spotify account (hello@stumpdown.org) needs <b>Premium</b>. Spotify requires it for any account that owns a developer app.</li>
+<li>Signed in as that account, go to <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> and choose <b>Create app</b>. Name it "Stumpdown playlists", tick <b>Web API</b>, and set the Redirect URI to exactly:<br><code id="redir"></code> <button class="sm" data-copy="redir">Copy</button></li>
+<li>Open the app's Settings and copy its <b>Client ID</b> and <b>Client secret</b> into the boxes below.</li>
+</ol>
+</div>
+<label for="cid">Client ID</label><input id="cid" autocomplete="off" spellcheck="false">
+<label for="sec">Client secret</label><input id="sec" type="password" autocomplete="off" spellcheck="false">
+<button id="go">Connect Spotify</button>
+<p class="err" id="err1"></p>
+</div>
+
+<div id="step2" hidden>
+<p class="ok" id="okmsg">Connected. Now save these three values as GitHub secrets.</p>
+<div class="box">
+<p>Open <a href="https://github.com/aidan695/stumpdown-site/settings/secrets/actions" target="_blank" rel="noopener">the site repo's Actions secrets</a>, choose <b>New repository secret</b>, and add each one. The name must match exactly.</p>
+<div class="row"><div><b>SPOTIFY_CLIENT_ID</b><br><span id="v1s"></span></div><button class="sm" data-val="cid">Copy value</button></div>
+<div class="row"><div><b>SPOTIFY_CLIENT_SECRET</b><br><span>hidden</span></div><button class="sm" data-val="sec">Copy value</button></div>
+<div class="row"><div><b>SPOTIFY_REFRESH_TOKEN</b><br><span>hidden</span></div><button class="sm" data-val="ref">Copy value</button></div>
+<p class="w" style="margin-top:10px">Then go to the repo's <a href="https://github.com/aidan695/stumpdown-site/actions/workflows/daily-calendar.yml" target="_blank" rel="noopener">Daily venue calendar</a> action and press <b>Run workflow</b> to build the first playlists. After that it runs every morning. Close this tab when you're done; the values disappear with it.</p>
+</div>
+</div>
+<p class="err" id="err2"></p>
+
+<script>
+const $=id=>document.getElementById(id);
+const REDIR=location.origin+location.pathname;
+$("redir").textContent=REDIR;
+const vals={};
+const SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-copy],button[data-val]");if(!b)return;
+ const t=b.dataset.copy?$(b.dataset.copy).textContent:vals[b.dataset.val];
+ navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent="Copied";setTimeout(()=>b.textContent=o,1500)}).catch(()=>{window.prompt("Copy this value:",t)})});
+$("go").addEventListener("click",()=>{const cid=$("cid").value.trim(),sec=$("sec").value.trim();
+ if(!/^[0-9a-f]{32}$/i.test(cid)||!/^[0-9a-f]{32}$/i.test(sec)){$("err1").textContent="Both values should be 32 letters and numbers. Check for a missing or extra character.";return}
+ const st=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
+ SS.set("sd-sp",JSON.stringify({cid,sec,st}));
+ location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:cid,response_type:"code",redirect_uri:REDIR,scope:"playlist-modify-public playlist-modify-private",state:st,show_dialog:"true"})});
+(async function(){const q=new URLSearchParams(location.search);if(!q.has("code")&&!q.has("error"))return;
+ history.replaceState(null,"",location.pathname);
+ let saved=null;try{saved=JSON.parse(SS.get("sd-sp")||"null")}catch(e){}SS.del("sd-sp");
+ if(q.has("error")){$("err2").textContent="Spotify didn't connect ("+q.get("error")+"). Try again.";return}
+ if(!saved||saved.st!==q.get("state")){$("err2").textContent="This page lost track of the request (it must start and finish in the same browser tab). Enter the two values and try again.";return}
+ try{const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+   body:new URLSearchParams({grant_type:"authorization_code",code:q.get("code"),redirect_uri:REDIR,client_id:saved.cid,client_secret:saved.sec})});
+  const j=await r.json();if(!r.ok||!j.refresh_token)throw new Error(j.error_description||j.error||("HTTP "+r.status));
+  vals.cid=saved.cid;vals.sec=saved.sec;vals.ref=j.refresh_token;$("v1s").textContent=saved.cid.slice(0,6)+"…";
+  $("step1").hidden=true;$("step2").hidden=false}
+ catch(e){$("err2").textContent="Spotify refused the last step: "+e.message+". Check the Client secret and that the Redirect URI in the Spotify app matches this page exactly.";$("cid").value=saved.cid}
+})();
+</script>
+</body></html>
