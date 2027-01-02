@@ -2,5 +2,11 @@
  "_note": "Optional: venue name -> list of extra URLs to try first (an .ics feed, or a ticketing page with schema.org event data such as a DICE or Etix venue page). Add entries as venues share feeds.",
  "Crystal Ballroom": [
   "https://www.crystalballroompdx.com/events/?ical=1"
+ ],
+ "The 1905": [
+  "https://the1905.turntabletickets.com/"
+ ],
+ "Stumptown Music Hall": [
+  "https://aegwebprod.blob.core.windows.net/json/events/415/events.json"
  ]
 }

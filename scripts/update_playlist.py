@@ -221,7 +221,8 @@ def main():
     ws = week_start(today)
     we_end = dt.datetime.combine(ws + dt.timedelta(days=7), dt.time(0), TZ)
     data = json.loads((ROOT / "public/data/events-live.json").read_text())
-    venues = json.loads((ROOT / "data/venues.json").read_text())
+    from fetch_events import sync_ids   # ids follow the site's venue table
+    venues = sync_ids(json.loads((ROOT / "data/venues.json").read_text()))
     manual = {}
     try:
         manual = json.loads((ROOT / "data/spotify.json").read_text())

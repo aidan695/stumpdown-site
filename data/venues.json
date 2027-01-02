@@ -118,6 +118,15 @@
  },
  {
   "id": 13,
+  "name": "Stumptown Music Hall",
+  "layer": "music",
+  "kind": "Music venue",
+  "area": "Lloyd District (NE)",
+  "web": "https://www.stumptownmusichall.com",
+  "events": "https://www.stumptownmusichall.com/calendar"
+ },
+ {
+  "id": 14,
   "name": "Doug Fir Lounge",
   "layer": "music",
   "kind": "Music venue",
@@ -126,7 +135,7 @@
   "events": "https://dougfirlounge.com/events"
  },
  {
-  "id": 14,
+  "id": 15,
   "name": "Holocene",
   "layer": "music",
   "kind": "Music venue",
@@ -135,7 +144,7 @@
   "events": "https://www.holocene.org/calendar"
  },
  {
-  "id": 15,
+  "id": 16,
   "name": "Old Church Concert Hall",
   "layer": "music",
   "kind": "Music venue",
@@ -144,7 +153,7 @@
   "events": "https://www.tocportland.org/upcoming-shows"
  },
  {
-  "id": 16,
+  "id": 17,
   "name": "Mississippi Studios",
   "layer": "music",
   "kind": "Music venue",
@@ -153,7 +162,7 @@
   "events": "https://mississippistudios.com/shows"
  },
  {
-  "id": 17,
+  "id": 18,
   "name": "Bunk Bar",
   "layer": "music",
   "kind": "Music venue",
@@ -162,7 +171,7 @@
   "events": "https://shows.bunksandwiches.com"
  },
  {
-  "id": 18,
+  "id": 19,
   "name": "Jack London Revue",
   "layer": "music",
   "kind": "Music venue",
@@ -171,7 +180,7 @@
   "events": "https://www.jacklondonrevue.com/calendar"
  },
  {
-  "id": 19,
+  "id": 20,
   "name": "Polaris Hall",
   "layer": "music",
   "kind": "Music venue",
@@ -180,7 +189,7 @@
   "events": "https://polarishall.com/shows"
  },
  {
-  "id": 20,
+  "id": 21,
   "name": "High Water Mark",
   "layer": "music",
   "kind": "Music venue",
@@ -189,7 +198,7 @@
   "events": "https://highwatermarklounge.com/calendar"
  },
  {
-  "id": 21,
+  "id": 22,
   "name": "Twilight Cafe & Bar",
   "layer": "music",
   "kind": "Music venue",
@@ -198,7 +207,7 @@
   "events": "https://twilightcafeandbar.com/calendar"
  },
  {
-  "id": 22,
+  "id": 23,
   "name": "White Eagle Saloon",
   "layer": "music",
   "kind": "Music venue",
@@ -207,7 +216,7 @@
   "events": "https://www.mcmenamins.com/white-eagle-saloon-hotel/saloon-music-event-calendar"
  },
  {
-  "id": 23,
+  "id": 24,
   "name": "Kelly's Olympian",
   "layer": "music",
   "kind": "Music venue",
@@ -216,7 +225,7 @@
   "events": "https://kellysolympian.com/shows"
  },
  {
-  "id": 24,
+  "id": 25,
   "name": "Laurelthirst Public House",
   "layer": "music",
   "kind": "Music venue",
@@ -225,7 +234,7 @@
   "events": "https://laurelthirst.com"
  },
  {
-  "id": 25,
+  "id": 26,
   "name": "Turn! Turn! Turn!",
   "layer": "music",
   "kind": "Music venue",
@@ -234,7 +243,7 @@
   "events": "https://turnturnturnpdx.com/events"
  },
  {
-  "id": 26,
+  "id": 27,
   "name": "Clyde's Prime Rib",
   "layer": "music",
   "kind": "Music venue",
@@ -243,16 +252,16 @@
   "events": "https://www.clydesprimerib.com/live-music"
  },
  {
-  "id": 27,
+  "id": 28,
   "name": "The 1905",
   "layer": "music",
   "kind": "Music venue",
   "area": "Boise (N)",
   "web": "https://the1905.org",
-  "events": "https://the1905.org/live-music-tickets/"
+  "events": "https://the1905.turntabletickets.com/"
  },
  {
-  "id": 28,
+  "id": 29,
   "name": "Alberta Abbey",
   "layer": "music",
   "kind": "Music venue",
@@ -261,7 +270,7 @@
   "events": "https://www.albertaabbey.org/calendar"
  },
  {
-  "id": 29,
+  "id": 30,
   "name": "Ethos Music Center (The Venue)",
   "layer": "music",
   "kind": "Music venue",
@@ -270,7 +279,7 @@
   "events": "https://ethos.org/event-calendar"
  },
  {
-  "id": 30,
+  "id": 31,
   "name": "Keller Auditorium",
   "layer": "stage",
   "kind": "Performing arts",
@@ -279,7 +288,7 @@
   "events": "https://www.portland5.com/events"
  },
  {
-  "id": 31,
+  "id": 32,
   "name": "Arlene Schnitzer Concert Hall",
   "layer": "stage",
   "kind": "Performing arts",
@@ -288,7 +297,7 @@
   "events": "https://www.portland5.com/events"
  },
  {
-  "id": 32,
+  "id": 33,
   "name": "Newmark Theatre (Hatfield Hall)",
   "layer": "stage",
   "kind": "Performing arts",
@@ -297,7 +306,7 @@
   "events": "https://www.portland5.com/events"
  },
  {
-  "id": 33,
+  "id": 34,
   "name": "Winningstad Theatre (Hatfield Hall)",
   "layer": "stage",
   "kind": "Performing arts",
@@ -306,7 +315,7 @@
   "events": "https://www.portland5.com/events"
  },
  {
-  "id": 34,
+  "id": 35,
   "name": "Portland Center Stage at The Armory",
   "layer": "stage",
   "kind": "Performing arts",
@@ -315,7 +324,7 @@
   "events": "https://www.pcs.org/shows"
  },
  {
-  "id": 35,
+  "id": 36,
   "name": "Artists Repertory Theatre",
   "layer": "stage",
   "kind": "Performing arts",
@@ -324,7 +333,7 @@
   "events": "https://artistsrep.org/season-tickets/2026-27-season/"
  },
  {
-  "id": 36,
+  "id": 37,
   "name": "Milagro Theatre",
   "layer": "stage",
   "kind": "Performing arts",
@@ -333,7 +342,7 @@
   "events": "https://milagro.org/events/"
  },
  {
-  "id": 37,
+  "id": 38,
   "name": "Curious Comedy Theater",
   "layer": "stage",
   "kind": "Comedy",
@@ -342,7 +351,7 @@
   "events": "https://www.curiouscomedy.org/shows"
  },
  {
-  "id": 38,
+  "id": 39,
   "name": "Siren Theater",
   "layer": "stage",
   "kind": "Comedy",
@@ -351,7 +360,7 @@
   "events": "https://www.sirentheater.com/show-calendar.html"
  },
  {
-  "id": 39,
+  "id": 40,
   "name": "Hollywood Theatre",
   "layer": "film",
   "kind": "Cinema",
@@ -360,7 +369,7 @@
   "events": "https://hollywoodtheatre.org/showtimes/"
  },
  {
-  "id": 40,
+  "id": 41,
   "name": "Clinton Street Theater",
   "layer": "film",
   "kind": "Cinema",
@@ -369,7 +378,7 @@
   "events": "https://cstpdx.com/events/"
  },
  {
-  "id": 41,
+  "id": 42,
   "name": "Cinema 21",
   "layer": "film",
   "kind": "Cinema",
@@ -378,7 +387,7 @@
   "events": "https://www.cinema21.com"
  },
  {
-  "id": 42,
+  "id": 43,
   "name": "Portland Art Museum",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -387,7 +396,7 @@
   "events": "https://portlandartmuseum.org/calendar/"
  },
  {
-  "id": 43,
+  "id": 44,
   "name": "PICA",
   "layer": "art",
   "kind": "Visual & contemporary art",
@@ -396,7 +405,7 @@
   "events": "https://pica.org/whats-on"
  },
  {
-  "id": 44,
+  "id": 45,
   "name": "Oregon Contemporary",
   "layer": "art",
   "kind": "Visual & contemporary art",
@@ -405,7 +414,7 @@
   "events": "https://www.oregoncontemporary.org/programs"
  },
  {
-  "id": 45,
+  "id": 46,
   "name": "Oregon Historical Society Museum",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -414,7 +423,7 @@
   "events": "https://www.ohs.org/events/"
  },
  {
-  "id": 46,
+  "id": 47,
   "name": "Japanese American Museum of Oregon",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -423,7 +432,7 @@
   "events": "https://jamo.org/events/"
  },
  {
-  "id": 47,
+  "id": 48,
   "name": "Portland Chinatown Museum",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -432,7 +441,7 @@
   "events": "https://www.portlandchinatownmuseum.org/programs-events/"
  },
  {
-  "id": 48,
+  "id": 49,
   "name": "Oregon Jewish Museum (OJMCHE)",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -441,7 +450,7 @@
   "events": "https://www.ojmche.org/events/"
  },
  {
-  "id": 49,
+  "id": 50,
   "name": "Lan Su Chinese Garden",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -450,7 +459,7 @@
   "events": "https://lansugarden.org/things-to-do/events/"
  },
  {
-  "id": 50,
+  "id": 51,
   "name": "Portland Japanese Garden",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -459,7 +468,7 @@
   "events": "https://japanesegarden.org/events/"
  },
  {
-  "id": 51,
+  "id": 52,
   "name": "OMSI",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -468,7 +477,7 @@
   "events": "https://omsi.edu/events-calendar/"
  },
  {
-  "id": 52,
+  "id": 53,
   "name": "Pioneer Courthouse Square",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -477,7 +486,7 @@
   "events": "https://www.thesquarepdx.org/events/"
  },
  {
-  "id": 53,
+  "id": 54,
   "name": "Tom McCall Waterfront Park",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -486,7 +495,7 @@
   "events": "https://www.portland.gov/parks/events"
  },
  {
-  "id": 54,
+  "id": 55,
   "name": "Cathedral Park",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -495,7 +504,7 @@
   "events": "https://www.portland.gov/parks/events"
  },
  {
-  "id": 55,
+  "id": 56,
   "name": "Overlook Park",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -504,7 +513,7 @@
   "events": "https://www.portland.gov/parks/events"
  },
  {
-  "id": 56,
+  "id": 57,
   "name": "Laurelhurst Park",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -513,7 +522,7 @@
   "events": "https://www.portland.gov/parks/events"
  },
  {
-  "id": 57,
+  "id": 58,
   "name": "Mt. Tabor Park",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -522,7 +531,7 @@
   "events": "https://www.portland.gov/parks/events"
  },
  {
-  "id": 58,
+  "id": 59,
   "name": "Peninsula Park",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -531,7 +540,7 @@
   "events": "https://www.portland.gov/parks/events"
  },
  {
-  "id": 59,
+  "id": 60,
   "name": "Moda Center / Veterans Memorial Coliseum",
   "layer": "music",
   "kind": "Arena",
@@ -540,7 +549,7 @@
   "events": "https://www.rosequarter.com/events"
  },
  {
-  "id": 60,
+  "id": 61,
   "name": "45 East",
   "layer": "music",
   "kind": "Music venue",
@@ -549,7 +558,7 @@
   "events": "https://www.45eastpdx.com"
  },
  {
-  "id": 61,
+  "id": 62,
   "name": "Al's Den (Crystal Hotel)",
   "layer": "music",
   "kind": "Music venue",
@@ -558,7 +567,7 @@
   "events": "https://www.mcmenamins.com/crystal-hotel/als-den"
  },
  {
-  "id": 62,
+  "id": 63,
   "name": "Alberta Street Pub",
   "layer": "music",
   "kind": "Music venue",
@@ -567,7 +576,7 @@
   "events": "https://albertastreetpub.com"
  },
  {
-  "id": 63,
+  "id": 64,
   "name": "Artichoke Community Music",
   "layer": "music",
   "kind": "Music venue",
@@ -576,7 +585,7 @@
   "events": "https://www.artichokemusic.org"
  },
  {
-  "id": 64,
+  "id": 65,
   "name": "Atlantis Lounge (Mississippi Pizza)",
   "layer": "music",
   "kind": "Music venue",
@@ -585,7 +594,7 @@
   "events": "https://www.mississippipizza.com"
  },
  {
-  "id": 65,
+  "id": 66,
   "name": "Black Water Bar",
   "layer": "music",
   "kind": "Music venue",
@@ -594,7 +603,7 @@
   "events": "https://bar.blackwaterpdx.com"
  },
  {
-  "id": 66,
+  "id": 67,
   "name": "Nova Ballroom (formerly Bossanova)",
   "layer": "music",
   "kind": "Music venue",
@@ -603,7 +612,7 @@
   "events": "https://novapdx.com"
  },
  {
-  "id": 67,
+  "id": 68,
   "name": "Buffalo Gap Saloon",
   "layer": "music",
   "kind": "Music venue",
@@ -612,7 +621,7 @@
   "events": "https://buffalogap.com"
  },
  {
-  "id": 68,
+  "id": 69,
   "name": "The Goodfoot",
   "layer": "music",
   "kind": "Music venue",
@@ -621,7 +630,7 @@
   "events": "https://thegoodfoot.com"
  },
  {
-  "id": 69,
+  "id": 70,
   "name": "World Famous Kenton Club",
   "layer": "music",
   "kind": "Music venue",
@@ -630,7 +639,7 @@
   "events": "https://kentonclub.com"
  },
  {
-  "id": 70,
+  "id": 71,
   "name": "Mock Crest Tavern",
   "layer": "music",
   "kind": "Music venue",
@@ -639,7 +648,7 @@
   "events": "https://mockcrest.com"
  },
  {
-  "id": 71,
+  "id": 72,
   "name": "No Fun",
   "layer": "music",
   "kind": "Music venue",
@@ -648,7 +657,7 @@
   "events": "https://devilsdill.com/no-fun-bar"
  },
  {
-  "id": 72,
+  "id": 73,
   "name": "Rontoms",
   "layer": "music",
   "kind": "Music venue",
@@ -657,7 +666,7 @@
   "events": "https://rontoms.net"
  },
  {
-  "id": 73,
+  "id": 74,
   "name": "The Spare Room",
   "layer": "music",
   "kind": "Music venue",
@@ -666,7 +675,7 @@
   "events": "https://spareroomrestaurantandlounge.com"
  },
  {
-  "id": 74,
+  "id": 75,
   "name": "Starday Tavern",
   "layer": "music",
   "kind": "Music venue",
@@ -675,7 +684,7 @@
   "events": "https://stardaytavern.com"
  },
  {
-  "id": 75,
+  "id": 76,
   "name": "The Showdown",
   "layer": "music",
   "kind": "Music venue",
@@ -684,7 +693,7 @@
   "events": "https://showdownpdx.com"
  },
  {
-  "id": 76,
+  "id": 77,
   "name": "High Limit Room",
   "layer": "music",
   "kind": "Music venue",
@@ -693,7 +702,7 @@
   "events": "https://highlimitroompdx.com"
  },
  {
-  "id": 77,
+  "id": 78,
   "name": "Swan Dive",
   "layer": "music",
   "kind": "Music venue",
@@ -702,7 +711,7 @@
   "events": "https://swandivepdx.com"
  },
  {
-  "id": 78,
+  "id": 79,
   "name": "Switchback Saloon",
   "layer": "music",
   "kind": "Music venue",
@@ -711,7 +720,7 @@
   "events": "https://switchbacksaloon.com"
  },
  {
-  "id": 79,
+  "id": 80,
   "name": "Mono Space",
   "layer": "music",
   "kind": "Music venue",
@@ -720,7 +729,7 @@
   "events": "https://mono-space.org"
  },
  {
-  "id": 80,
+  "id": 81,
   "name": "The Downbeat",
   "layer": "music",
   "kind": "Music venue",
@@ -729,7 +738,7 @@
   "events": "https://www.thedownbeatbar.com"
  },
  {
-  "id": 81,
+  "id": 82,
   "name": "Wyrd Hut",
   "layer": "music",
   "kind": "Music venue",
@@ -738,7 +747,7 @@
   "events": "https://wyrdhut.com"
  },
  {
-  "id": 82,
+  "id": 83,
   "name": "The Snug",
   "layer": "music",
   "kind": "Music venue",
@@ -747,7 +756,7 @@
   "events": "https://snugpdx.com"
  },
  {
-  "id": 83,
+  "id": 84,
   "name": "Atlas Pizza (Foster)",
   "layer": "music",
   "kind": "Music venue",
@@ -756,7 +765,7 @@
   "events": "https://www.atlaspizzapdx.com"
  },
  {
-  "id": 84,
+  "id": 85,
   "name": "The Hallowed Halls",
   "layer": "music",
   "kind": "Music venue",
@@ -765,7 +774,7 @@
   "events": "https://thehallowedhalls.com"
  },
  {
-  "id": 85,
+  "id": 86,
   "name": "Havalina",
   "layer": "music",
   "kind": "Music venue",
@@ -774,7 +783,7 @@
   "events": "https://www.havalinapdx.com"
  },
  {
-  "id": 86,
+  "id": 87,
   "name": "Arbor Beer Lodge",
   "layer": "music",
   "kind": "Music venue",
@@ -783,7 +792,7 @@
   "events": "https://arborbeerlodge.com"
  },
  {
-  "id": 87,
+  "id": 88,
   "name": "Xport Lounge (Porter Hotel)",
   "layer": "music",
   "kind": "Music venue",
@@ -792,7 +801,7 @@
   "events": "https://www.xportpdx.com"
  },
  {
-  "id": 88,
+  "id": 89,
   "name": "Keys Lounge",
   "layer": "music",
   "kind": "Music venue",
@@ -801,7 +810,7 @@
   "events": "https://www.keyspdx.com"
  },
  {
-  "id": 89,
+  "id": 90,
   "name": "Jo Bar & Rotisserie",
   "layer": "music",
   "kind": "Music venue",
@@ -810,7 +819,7 @@
   "events": "https://www.papahaydn.com/pages/jo-bar"
  },
  {
-  "id": 90,
+  "id": 91,
   "name": "Radio Room",
   "layer": "music",
   "kind": "Music venue",
@@ -819,7 +828,7 @@
   "events": "https://www.radioroompdx.com"
  },
  {
-  "id": 91,
+  "id": 92,
   "name": "Blue Diamond Bar & Grill",
   "layer": "music",
   "kind": "Music venue",
@@ -828,7 +837,7 @@
   "events": "https://bluediamondpdx.net"
  },
  {
-  "id": 92,
+  "id": 93,
   "name": "LaVerne's",
   "layer": "music",
   "kind": "Music venue",
@@ -837,7 +846,7 @@
   "events": "https://www.lavernespdx.com"
  },
  {
-  "id": 93,
+  "id": 94,
   "name": "Ponderosa Lounge (Jubitz)",
   "layer": "music",
   "kind": "Music venue",
@@ -846,7 +855,7 @@
   "events": "https://jubitz.com/ponderosa-lounge-grill/"
  },
  {
-  "id": 94,
+  "id": 95,
   "name": "REALM",
   "layer": "music",
   "kind": "Music venue",
@@ -855,7 +864,7 @@
   "events": "https://realmpdx.com"
  },
  {
-  "id": 95,
+  "id": 96,
   "name": "Midtown Beer Garden",
   "layer": "music",
   "kind": "Music venue",
@@ -864,7 +873,7 @@
   "events": "https://midtownbeergarden.com"
  },
  {
-  "id": 96,
+  "id": 97,
   "name": "McMenamins Mission Theater",
   "layer": "music",
   "kind": "Music venue",
@@ -873,7 +882,7 @@
   "events": "https://www.mcmenamins.com/mission-theater"
  },
  {
-  "id": 97,
+  "id": 98,
   "name": "Barrel Room",
   "layer": "music",
   "kind": "Music venue",
@@ -882,7 +891,7 @@
   "events": "https://www.barrelroompdx.com"
  },
  {
-  "id": 98,
+  "id": 99,
   "name": "Blue Butler Studio",
   "layer": "music",
   "kind": "Music venue",
@@ -891,7 +900,7 @@
   "events": "https://www.bluebutlerstudios.com"
  },
  {
-  "id": 99,
+  "id": 100,
   "name": "Copeland Commons at TaborSpace",
   "layer": "music",
   "kind": "Music venue",
@@ -900,7 +909,7 @@
   "events": "https://taborspace.org"
  },
  {
-  "id": 100,
+  "id": 101,
   "name": "McMenamins Kennedy School",
   "layer": "music",
   "kind": "Music venue",
@@ -909,7 +918,7 @@
   "events": "https://www.mcmenamins.com/kennedy-school"
  },
  {
-  "id": 101,
+  "id": 102,
   "name": "Wilf's (Union Station)",
   "layer": "music",
   "kind": "Music venue",
@@ -918,7 +927,7 @@
   "events": "https://www.wilfsrestaurant.com"
  },
  {
-  "id": 102,
+  "id": 103,
   "name": "Barn Radio",
   "layer": "music",
   "kind": "Music venue",
@@ -927,7 +936,7 @@
   "events": "https://ra.co/clubs/217983"
  },
  {
-  "id": 103,
+  "id": 104,
   "name": "Firkin Tavern",
   "layer": "music",
   "kind": "Music venue",
@@ -936,7 +945,7 @@
   "events": "https://thefirkintavern.com"
  },
  {
-  "id": 104,
+  "id": 105,
   "name": "Hawthorne Hideaway",
   "layer": "music",
   "kind": "Music venue",
@@ -945,7 +954,7 @@
   "events": "https://www.hawthornehideaway.com"
  },
  {
-  "id": 105,
+  "id": 106,
   "name": "Hoku",
   "layer": "music",
   "kind": "Music venue",
@@ -954,7 +963,7 @@
   "events": "https://www.hoku-events.com"
  },
  {
-  "id": 106,
+  "id": 107,
   "name": "Process PDX",
   "layer": "music",
   "kind": "Music venue",
@@ -963,7 +972,7 @@
   "events": "https://www.processpdx.club"
  },
  {
-  "id": 107,
+  "id": 108,
   "name": "The Coffin Club",
   "layer": "music",
   "kind": "Music venue",
@@ -972,7 +981,7 @@
   "events": "https://thecoffinclubpdx.com"
  },
  {
-  "id": 108,
+  "id": 109,
   "name": "The Den",
   "layer": "music",
   "kind": "Music venue",
@@ -981,7 +990,7 @@
   "events": "https://www.thedenpdx.com"
  },
  {
-  "id": 109,
+  "id": 110,
   "name": "The Six Below",
   "layer": "music",
   "kind": "Music venue",
@@ -990,7 +999,7 @@
   "events": "https://themidnightsocietypdx.net"
  },
  {
-  "id": 110,
+  "id": 111,
   "name": "Tomorrow's Verse",
   "layer": "music",
   "kind": "Music venue",
@@ -999,7 +1008,7 @@
   "events": "https://www.tomorrowsversepdx.com"
  },
  {
-  "id": 111,
+  "id": 112,
   "name": "White Owl Social Club",
   "layer": "music",
   "kind": "Music venue",
@@ -1008,7 +1017,7 @@
   "events": "https://whiteowlsocialclub.com"
  },
  {
-  "id": 112,
+  "id": 113,
   "name": "Vino Veritas",
   "layer": "music",
   "kind": "Music venue",
@@ -1017,7 +1026,7 @@
   "events": "https://vinoveritaspdx.com"
  },
  {
-  "id": 113,
+  "id": 114,
   "name": "Darcelle XV Showplace",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1026,7 +1035,7 @@
   "events": "https://www.darcellexv.com"
  },
  {
-  "id": 114,
+  "id": 115,
   "name": "Lincoln Performance Hall (PSU)",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1035,7 +1044,7 @@
   "events": "https://www.pdx.edu/music-theater"
  },
  {
-  "id": 115,
+  "id": 116,
   "name": "First United Methodist Church",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1044,7 +1053,7 @@
   "events": "https://fumcpdx.org"
  },
  {
-  "id": 116,
+  "id": 117,
   "name": "First Congregational UCC",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1053,7 +1062,7 @@
   "events": "https://uccportland.org"
  },
  {
-  "id": 117,
+  "id": 118,
   "name": "Stage 722 (Morrison Market)",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1062,7 +1071,7 @@
   "events": "https://www.mmstage722.com"
  },
  {
-  "id": 118,
+  "id": 119,
   "name": "Headwaters Theatre",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1071,7 +1080,7 @@
   "events": ""
  },
  {
-  "id": 119,
+  "id": 120,
   "name": "CoHo Theatre",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1080,7 +1089,7 @@
   "events": "https://cohoproductions.org"
  },
  {
-  "id": 120,
+  "id": 121,
   "name": "Imago Theatre",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1089,7 +1098,7 @@
   "events": "https://www.imagotheatre.com"
  },
  {
-  "id": 121,
+  "id": 122,
   "name": "New Expressive Works",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1098,7 +1107,7 @@
   "events": "https://www.newexpressiveworks.org"
  },
  {
-  "id": 122,
+  "id": 123,
   "name": "Northwest Children's Theater (The Judy)",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1107,7 +1116,7 @@
   "events": "https://nwcts.org"
  },
  {
-  "id": 123,
+  "id": 124,
   "name": "Portland Playhouse",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1116,7 +1125,7 @@
   "events": "https://portlandplayhouse.org"
  },
  {
-  "id": 124,
+  "id": 125,
   "name": "Shaking the Tree Theatre",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1125,7 +1134,7 @@
   "events": "https://www.shaking-the-tree.com"
  },
  {
-  "id": 125,
+  "id": 126,
   "name": "21ten Theatre",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1134,7 +1143,7 @@
   "events": "https://21ten.org"
  },
  {
-  "id": 126,
+  "id": 127,
   "name": "Triangle Productions (The Sanctuary)",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1143,7 +1152,7 @@
   "events": "https://trianglepro.org"
  },
  {
-  "id": 127,
+  "id": 128,
   "name": "BodyVox Dance Center",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1152,7 +1161,7 @@
   "events": "https://bodyvox.org"
  },
  {
-  "id": 128,
+  "id": 129,
   "name": "Kickstand Comedy",
   "layer": "stage",
   "kind": "Comedy",
@@ -1161,7 +1170,7 @@
   "events": "https://www.kickstandcomedy.org"
  },
  {
-  "id": 129,
+  "id": 130,
   "name": "Funhouse Lounge",
   "layer": "stage",
   "kind": "Comedy",
@@ -1170,7 +1179,7 @@
   "events": "https://funhouselounge.com"
  },
  {
-  "id": 130,
+  "id": 131,
   "name": "Laurelhurst Theater",
   "layer": "film",
   "kind": "Cinema",
@@ -1179,7 +1188,7 @@
   "events": "https://laurelhursttheater.com"
  },
  {
-  "id": 131,
+  "id": 132,
   "name": "Living Room Theaters",
   "layer": "film",
   "kind": "Cinema",
@@ -1188,7 +1197,7 @@
   "events": "https://pdx.livingroomtheaters.com"
  },
  {
-  "id": 132,
+  "id": 133,
   "name": "Interstate Firehouse Cultural Center",
   "layer": "art",
   "kind": "Literary & community",
@@ -1197,7 +1206,7 @@
   "events": "https://www.portland.gov/parks/interstate-firehouse-cultural-center"
  },
  {
-  "id": 133,
+  "id": 134,
   "name": "Powell's City of Books",
   "layer": "art",
   "kind": "Literary & community",
@@ -1206,7 +1215,7 @@
   "events": "https://www.powells.com"
  },
  {
-  "id": 134,
+  "id": 135,
   "name": "Literary Arts",
   "layer": "art",
   "kind": "Literary & community",
@@ -1215,7 +1224,7 @@
   "events": "https://literary-arts.org"
  },
  {
-  "id": 135,
+  "id": 136,
   "name": "Mother Foucault's Bookshop",
   "layer": "art",
   "kind": "Literary & community",
@@ -1224,7 +1233,7 @@
   "events": "https://www.motherfoucaultsbookshop.com"
  },
  {
-  "id": 136,
+  "id": 137,
   "name": "Music Millennium",
   "layer": "art",
   "kind": "Literary & community",
@@ -1233,7 +1242,7 @@
   "events": "https://musicmillennium.com"
  },
  {
-  "id": 137,
+  "id": 138,
   "name": "Pittock Mansion",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -1242,7 +1251,7 @@
   "events": "https://pittockmansion.org"
  },
  {
-  "id": 138,
+  "id": 139,
   "name": "Architectural Heritage Center",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -1251,7 +1260,7 @@
   "events": "https://visitahc.org"
  },
  {
-  "id": 139,
+  "id": 140,
   "name": "Oregon Maritime Museum",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -1260,7 +1269,7 @@
   "events": "https://oregonmaritimemuseum.org"
  },
  {
-  "id": 140,
+  "id": 141,
   "name": "World Forestry Center",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -1269,7 +1278,7 @@
   "events": "https://worldforestry.org"
  },
  {
-  "id": 141,
+  "id": 142,
   "name": "Oregon Rail Heritage Center",
   "layer": "art",
   "kind": "Museum & heritage",
@@ -1278,7 +1287,7 @@
   "events": "https://orhf.org"
  },
  {
-  "id": 142,
+  "id": 143,
   "name": "Blue Sky Gallery",
   "layer": "art",
   "kind": "Visual & contemporary art",
@@ -1287,7 +1296,7 @@
   "events": "https://www.blueskygallery.org"
  },
  {
-  "id": 143,
+  "id": 144,
   "name": "PNCA Schnitzer Center",
   "layer": "art",
   "kind": "Visual & contemporary art",
@@ -1296,7 +1305,7 @@
   "events": "https://pnca.willamette.edu"
  },
  {
-  "id": 144,
+  "id": 145,
   "name": "Oregon Zoo (concerts)",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -1305,7 +1314,7 @@
   "events": "https://www.oregonzoo.org/events"
  },
  {
-  "id": 145,
+  "id": 146,
   "name": "Providence Park",
   "layer": "music",
   "kind": "Arena",
@@ -1314,7 +1323,7 @@
   "events": "https://www.providenceparkpdx.com"
  },
  {
-  "id": 146,
+  "id": 147,
   "name": "13th Moon Gravity Well",
   "layer": "music",
   "kind": "Music venue",
@@ -1323,7 +1332,7 @@
   "events": "https://www.pdxafterdark.com/venues/13th-moon-gravity-well"
  },
  {
-  "id": 147,
+  "id": 148,
   "name": "Alibi Tiki Lounge",
   "layer": "music",
   "kind": "Music venue",
@@ -1332,7 +1341,7 @@
   "events": "https://www.pdxafterdark.com/venues/alibi-tiki-lounge"
  },
  {
-  "id": 148,
+  "id": 149,
   "name": "Brunish Theatre (Hatfield Hall)",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1341,7 +1350,7 @@
   "events": "https://www.portland5.com"
  },
  {
-  "id": 149,
+  "id": 150,
   "name": "Covert Cafe",
   "layer": "music",
   "kind": "Music venue",
@@ -1350,7 +1359,7 @@
   "events": "https://www.pdxafterdark.com/venues/covert-cafe"
  },
  {
-  "id": 150,
+  "id": 151,
   "name": "Creepy's",
   "layer": "music",
   "kind": "Music venue",
@@ -1359,7 +1368,7 @@
   "events": "https://www.pdxafterdark.com/venues/creepy-s"
  },
  {
-  "id": 151,
+  "id": 152,
   "name": "Green Anchors",
   "layer": "outdoor",
   "kind": "Outdoor site",
@@ -1368,7 +1377,7 @@
   "events": "https://www.pdxafterdark.com/venues/green-anchors"
  },
  {
-  "id": 152,
+  "id": 153,
   "name": "Haymaker",
   "layer": "music",
   "kind": "Music venue",
@@ -1377,7 +1386,7 @@
   "events": "https://www.pdxafterdark.com/venues/haymaker"
  },
  {
-  "id": 153,
+  "id": 154,
   "name": "Helium Comedy Club",
   "layer": "stage",
   "kind": "Comedy",
@@ -1386,7 +1395,7 @@
   "events": "https://portland.heliumcomedy.com"
  },
  {
-  "id": 154,
+  "id": 155,
   "name": "JaJa PDX",
   "layer": "stage",
   "kind": "Performing arts",
@@ -1395,7 +1404,7 @@
   "events": "https://www.pdxafterdark.com/venues/jaja-pdx"
  },
  {
-  "id": 155,
+  "id": 156,
   "name": "Kells Irish Pub",
   "layer": "music",
   "kind": "Music venue",
@@ -1404,7 +1413,7 @@
   "events": "https://www.pdxafterdark.com/venues/kells-irish-pub"
  },
  {
-  "id": 156,
+  "id": 157,
   "name": "Memento Mori Café",
   "layer": "music",
   "kind": "Music venue",
@@ -1413,7 +1422,7 @@
   "events": "https://www.pdxafterdark.com/venues/memento-mori-caf"
  },
  {
-  "id": 157,
+  "id": 158,
   "name": "Montavilla Station",
   "layer": "music",
   "kind": "Music venue",
@@ -1422,7 +1431,7 @@
   "events": "https://www.pdxafterdark.com/venues/montavilla-station"
  },
  {
-  "id": 158,
+  "id": 159,
   "name": "Raven's Manor",
   "layer": "music",
   "kind": "Music venue",
@@ -1431,7 +1440,7 @@
   "events": "https://www.pdxafterdark.com/venues/raven-s-manor"
  },
  {
-  "id": 159,
+  "id": 160,
   "name": "Rose City Book Pub",
   "layer": "art",
   "kind": "Literary & community",
@@ -1440,7 +1449,7 @@
   "events": "https://www.pdxafterdark.com/venues/rose-city-book-pub"
  },
  {
-  "id": 160,
+  "id": 161,
   "name": "Sad Valley",
   "layer": "music",
   "kind": "Music venue",
@@ -1449,7 +1458,7 @@
   "events": "https://www.pdxafterdark.com/venues/sad-valley"
  },
  {
-  "id": 161,
+  "id": 162,
   "name": "Shanghai Tunnel Bar",
   "layer": "music",
   "kind": "Music venue",
@@ -1458,7 +1467,7 @@
   "events": "https://www.pdxafterdark.com/venues/shanghai-tunnel-bar"
  },
  {
-  "id": 162,
+  "id": 163,
   "name": "Slim's",
   "layer": "music",
   "kind": "Music venue",
@@ -1467,7 +1476,7 @@
   "events": "https://www.pdxafterdark.com/venues/slims"
  },
  {
-  "id": 163,
+  "id": 164,
   "name": "Star Bar",
   "layer": "music",
   "kind": "Music venue",
@@ -1476,7 +1485,7 @@
   "events": "https://www.pdxafterdark.com/venues/star-bar"
  },
  {
-  "id": 164,
+  "id": 165,
   "name": "The Panther Club",
   "layer": "music",
   "kind": "Music venue",
@@ -1485,7 +1494,7 @@
   "events": "https://www.pdxafterdark.com/venues/the-panther-club"
  },
  {
-  "id": 165,
+  "id": 166,
   "name": "The Uncanny",
   "layer": "music",
   "kind": "Music venue",
@@ -1494,7 +1503,7 @@
   "events": "https://www.pdxafterdark.com/venues/the-uncanny"
  },
  {
-  "id": 166,
+  "id": 167,
   "name": "The Waypost",
   "layer": "music",
   "kind": "Music venue",
@@ -1503,7 +1512,7 @@
   "events": "https://www.pdxafterdark.com/venues/the-waypost"
  },
  {
-  "id": 167,
+  "id": 168,
   "name": "Theater of the Clouds",
   "layer": "music",
   "kind": "Arena",
@@ -1512,7 +1521,7 @@
   "events": "https://www.rosequarter.com"
  },
  {
-  "id": 168,
+  "id": 169,
   "name": "Wonderlove",
   "layer": "music",
   "kind": "Music venue",

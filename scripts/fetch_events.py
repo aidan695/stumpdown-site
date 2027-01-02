@@ -6,6 +6,8 @@ listings only:
   1. schema.org Event data (JSON-LD) embedded in the page
   2. iCalendar feeds the site advertises, or common feed URLs
      (WordPress "The Events Calendar" ?ical=1, Squarespace ?format=ical)
+  3. the show list printed on the page by common ticketing plugins
+     (Etix/RHP, TicketWeb, Turntable), or a venue's own JSON calendar feed
 
 It respects robots.txt, identifies itself, waits between requests, and never
 copies descriptions or images: each listing is just title, date and a link
@@ -33,6 +35,7 @@ ROOT = __import__("pathlib").Path(__file__).resolve().parent.parent
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "en-US"})
 _robots = {}
+_delay = {}
 
 
 def allowed(url):
@@ -42,7 +45,11 @@ def allowed(url):
         rp = robotparser.RobotFileParser()
         try:
             r = S.get(base + "/robots.txt", timeout=TIMEOUT)
-            rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+            txt = r.text if r.status_code == 200 else ""
+            rp.parse(txt.splitlines())
+            m = re.search(r"(?im)^\s*crawl-delay:\s*(\d+(?:\.\d+)?)", txt)
+            if m:   # honoured wherever it appears in the file, capped so one site can't stall the run
+                _delay[base] = min(float(m.group(1)), 10.0)
         except requests.RequestException:
             rp.parse([])
         _robots[base] = rp
@@ -54,7 +61,8 @@ def get(url):
         return None, "robots"
     try:
         r = S.get(url, timeout=TIMEOUT)
-        time.sleep(DELAY)
+        p = urlparse(url)
+        time.sleep(max(DELAY, _delay.get(f"{p.scheme}://{p.netloc}", 0)))
         if r.status_code != 200:
             return None, f"http {r.status_code}"
         return r, None
@@ -243,6 +251,114 @@ def html_events(soup, page_url):
     return out if len(out) >= 2 else []   # one stray match is more likely noise
 
 
+# --- Ticketing-platform page layouts -----------------------------------------
+# Several Portland rooms use the same few ticketing plugins, each with a fixed
+# page layout. These read title, date, time and the venue's own link only.
+
+def rhp_events(soup, page_url):
+    """Rockhouse Partners / Etix "RHP Events" WordPress plugin (Doug Fir Lounge)."""
+    now, out = dt.datetime.now(TZ), []
+    for el in soup.select(".rhpSingleEvent, .eventWrapper"):
+        dnode = el.select_one(".singleEventDate, .eventMonth, #eventDate")
+        tnode = el.select_one("#eventTitle, .rhp-event__title--list")
+        if not dnode or not tnode:
+            continue
+        day = _parse_date(dnode.get_text(" ", strip=True), now)
+        title = clean(tnode.get("title") or tnode.get_text(" ", strip=True))
+        if not day or not title:
+            continue
+        tm = el.select_one(".rhp-event__time-text--list, .eventDoorStartDate")
+        a = el.select_one("a.url[href], .eventMoreInfo a[href]")
+        out.append({"title": title,
+                    "start": dt.datetime.combine(day, _parse_time(tm.get_text(" ", strip=True) if tm else ""), TZ),
+                    "url": urljoin(page_url, a["href"]) if a else page_url,
+                    "_text": el.get_text(" ", strip=True)[:600]})
+    return out
+
+
+def ticketweb_events(soup, page_url):
+    """TicketWeb WordPress plugin, "tw-" classes (The Showdown)."""
+    now, out = dt.datetime.now(TZ), []
+    for name in soup.select(".tw-name"):
+        el = name
+        for _ in range(6):
+            if el.parent is None:
+                break
+            el = el.parent
+            if el.select_one(".tw-event-date"):
+                break
+        dnode = el.select_one(".tw-event-date")
+        title = clean(name.get_text(" ", strip=True))
+        day = _parse_date(dnode.get_text(" ", strip=True), now) if dnode else None
+        if not day or not title:
+            continue
+        tm = el.select_one(".tw-event-time")
+        a = name.find("a", href=True)
+        out.append({"title": title,
+                    "start": dt.datetime.combine(day, _parse_time(tm.get_text(" ", strip=True) if tm else ""), TZ),
+                    "url": urljoin(page_url, a["href"]) if a else page_url,
+                    "_text": el.get_text(" ", strip=True)[:600]})
+    return out
+
+
+def turntable_events(soup, page_url):
+    """Turntable Tickets show list (The 1905)."""
+    out = []
+    for el in soup.select("div.performances"):
+        a = el.select_one('a[href*="/shows/"]')
+        h = el.find(["h2", "h3"])
+        m = re.search(r"/shows/\d+/(\d{4})-(\d{2})-(\d{2})", a["href"]) if a else None
+        if not m or not h:
+            continue
+        btn = el.select_one("button[aria-label]")
+        t = _parse_time(btn["aria-label"] if btn else "")
+        out.append({"title": clean(h.get_text(" ", strip=True)),
+                    "start": dt.datetime.combine(dt.date(*map(int, m.groups())), t, TZ),
+                    "url": urljoin(page_url, a["href"])})
+    return out
+
+
+def platform_events(soup, page_url):
+    """Return (events, method) from a known ticketing-plugin layout, else ([], None)."""
+    if soup is None:
+        return [], None
+    for fn, label in ((rhp_events, "rhp"), (ticketweb_events, "ticketweb"), (turntable_events, "turntable")):
+        evs = fn(soup, page_url)
+        if evs:
+            return evs, label
+    return [], None
+
+
+def aeg_events(text, page_url):
+    """AEG Presents venue sites publish their calendar as a JSON feed
+    (Stumptown Music Hall). Title, start time and ticket link only."""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return []
+    out = []
+    for e in (data.get("events") if isinstance(data, dict) else None) or []:
+        if not isinstance(e, dict) or e.get("private") or e.get("active") is False:
+            continue
+        title = (e.get("title") or {}).get("eventTitleText") or (e.get("title") or {}).get("headlinersText")
+        start = to_local(e.get("eventDateTimeISO") or e.get("eventDateTime"))
+        if not title or not start:
+            continue
+        out.append({"title": clean(title), "start": start,
+                    "url": (e.get("ticketing") or {}).get("url") or page_url})
+    return out
+
+
+def next_page(soup, page_url, n=2):
+    """Link to page n of a paginated show list on the same site, if the page offers one."""
+    host = urlparse(page_url).netloc.replace("www.", "")
+    for a in soup.find_all("a", href=True):
+        u = urljoin(page_url, a["href"])
+        if urlparse(u).netloc.replace("www.", "") == host and re.search(rf"/page/{n}/?$", urlparse(u).path):
+            return u
+    return None
+
+
 def feed_candidates(soup, page_url):
     c = []
     if soup is not None:
@@ -269,18 +385,27 @@ OVERRIDES = {}
 
 def venue_events(v):
     """Return (events, method, note) for one venue."""
+    horizon = dt.datetime.now(TZ) + dt.timedelta(days=DAYS_AHEAD + 1)
     for feed in OVERRIDES.get(v["name"], []):
         r, err = get(feed)
         if not r:
             continue
-        if "BEGIN:VCALENDAR" in r.text[:2000]:
+        head = r.text[:2000].lstrip()
+        if "BEGIN:VCALENDAR" in head:
             evs = ics_events(r.text, v["events"] or feed)
             if evs:
                 return evs, "ics", feed
+        elif head.startswith("{"):
+            evs = aeg_events(r.text, v["events"] or feed)
+            if evs:
+                return evs, "json", feed
         else:
-            evs, _ = jsonld_events(r.text, feed)
+            evs, soup = jsonld_events(r.text, feed)
             if evs:
                 return evs, "jsonld", feed
+            evs, label = platform_events(soup, feed)
+            if evs:
+                return evs, label, feed
     pages = [u for u in dict.fromkeys([v["events"], v["web"]]) if u]
     for page in pages:
         r, err = get(page)
@@ -296,6 +421,15 @@ def venue_events(v):
                 evs = ics_events(fr.text, page)
                 if evs:
                     return evs, "ics", feed
+        evs, label = platform_events(soup, page)
+        if evs:
+            # a short first page (ten shows at a nightly room) can stop inside our window
+            if max(e["start"] for e in evs) < horizon:
+                nxt = next_page(soup, page)
+                r2 = get(nxt)[0] if nxt else None
+                if r2:
+                    evs += platform_events(BeautifulSoup(r2.text, "html.parser"), nxt)[0]
+            return evs, label, page
         evs = html_events(soup, page)
         if evs:
             return evs, "html", page
@@ -361,8 +495,31 @@ def resolve_shared(events, venues):
     return out
 
 
+def sync_ids(venues):
+    """The site looks a show's venue up by its row number in the RV table in
+    public/index.html. Take each venue's id from that table by name, so a row
+    added or removed on the site can't shift shows onto the wrong venue."""
+    try:
+        html = (ROOT / "public" / "index.html").read_text()
+        rows, _ = json.JSONDecoder().raw_decode(html[html.index("const RV=[[") + 9:])
+    except (OSError, ValueError):
+        print("WARNING: could not read the venue table in public/index.html; keeping ids from venues.json")
+        return venues
+    pos = {r[0]: i for i, r in enumerate(rows) if r[1] != "partner"}
+    kept = []
+    for v in venues:
+        if v["name"] in pos:
+            v["id"] = pos.pop(v["name"])
+            kept.append(v)
+        else:
+            print(f"WARNING: {v['name']} is not in the site's venue table; skipped")
+    for name in pos:
+        print(f"WARNING: {name} is on the site but not in data/venues.json; add it there to fetch its shows")
+    return kept
+
+
 def main():
-    venues = json.load(open(ROOT / "data" / "venues.json"))
+    venues = sync_ids(json.load(open(ROOT / "data" / "venues.json")))
     fp = ROOT / "data" / "feeds.json"
     if fp.exists():
         OVERRIDES.update({k: v for k, v in json.load(open(fp)).items() if not k.startswith("_")})
